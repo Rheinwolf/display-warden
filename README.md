@@ -6,7 +6,7 @@
 **English** · [简体中文](translations/zh-Hans/README.md) · [हिन्दी](translations/hi/README.md) · [Español](translations/es/README.md) · [العربية](translations/ar/README.md) · [Français](translations/fr/README.md) · [বাংলা](translations/bn/README.md) · [Português](translations/pt/README.md) · [Русский](translations/ru/README.md) · [Bahasa Indonesia](translations/id/README.md) · [اردو](translations/ur/README.md) · [Deutsch](translations/de/README.md) · [日本語](translations/ja/README.md) · [Italiano](translations/it/README.md) · [Polski](translations/pl/README.md) · [Nederlands](translations/nl/README.md)
 <!-- /languages -->
 
-**Version 0.2.0** · MIT license · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Accessibility](ACCESSIBILITY.md) · [Wiki](wiki/Home.md)
+**Version 0.2.1** · MIT license · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Accessibility](ACCESSIBILITY.md) · [Wiki](wiki/Home.md)
 
 A small tray program for Windows that remembers your display layout, mirroring included, and puts it
 back when a monitor or TV that was switched off comes back on.
@@ -31,7 +31,7 @@ If you want Windows to never notice at all, see [Without any software](#without-
 
 ## How to use it
 
-1. Download `DisplayWarden-setup.exe` from the [latest release](https://github.com/Rheinwolf/display-warden/releases/latest).
+1. Download `DisplayWarden-<version>-setup.exe` from the [latest release](https://github.com/Rheinwolf/display-warden/releases/latest).
    Windows SmartScreen may warn you because the program is not code-signed: choose
    **More info → Run anyway**. The release lists the SHA256 checksums, so you can check that your
    download is the one built from this repository (see [SECURITY.md](SECURITY.md)).
@@ -45,9 +45,9 @@ If you want Windows to never notice at all, see [Without any software](#without-
 
 <img src="docs/setup.png" width="480" alt="The setup: the install folder, the switches Start with Windows, Start menu entry and Desktop shortcut, and the Install button">
 
-You can also skip the setup: `DisplayWarden.exe` from the same release is the program on its own. Put it
-in a folder that stays, for example `C:\Tools`, and start it; **Start with Windows** is then a switch in
-the window.
+You can also skip the setup: `DisplayWarden-<version>-portable.exe` from the same release is the program
+on its own. Put it in a folder that stays, for example `C:\Tools`, and start it; **Start with Windows** is
+then a switch in the window.
 
 From then on:
 
@@ -111,7 +111,7 @@ screen moved to another port counts as a different screen: save the layout again
 | `DisplayWarden.exe --restore` | Sets the saved layout once and quits (exit code 0 = done). |
 | `DisplayWarden.exe --lang de` | Starts in another language than the one of Windows (or the one chosen in the window). |
 | `DisplayWarden.exe --autostart` | Starts in the notification area without opening the window. **Start with Windows** uses this. |
-| `DisplayWarden-setup.exe --quiet` | Installs without a window (exit code 0 = done). Add `--dir <folder>`, `--no-startup`, `--no-menu`, `--desktop` or `--lang <code>` as needed. |
+| `DisplayWarden-<version>-setup.exe --quiet` | Installs without a window (exit code 0 = done). Add `--dir <folder>`, `--no-startup`, `--no-menu`, `--desktop` or `--lang <code>` as needed. |
 | `uninstall.exe --uninstall --quiet` | In the install folder: removes Display Warden without a window. Add `--purge` to delete the saved layout and the log as well. |
 
 ## Without any software
@@ -167,14 +167,14 @@ How big Display Warden has grown, counted from the files in this repository.
 <!-- stats -->
 | | |
 |---|---|
-| **Program** | 5,600 lines of C in 7 files: 5,177 lines of code in 210 functions, 144 lines of comments and 279 blank lines, plus 399 lines in 7 headers |
+| **Program** | 5,616 lines of C in 7 files: 5,190 lines of code in 211 functions, 146 lines of comments and 280 blank lines, plus 402 lines in 7 headers |
 | **Texts** | 16 languages with 97 texts each, 1552 in all |
 | **Tests** | 42 checks in 702 lines, run on Linux (with AddressSanitizer) and on Windows |
-| **Checks** | what GitHub runs on every push, the same as [`.github/check.py`](.github/check.py) on a PC: 846 lines in 5 files |
-| **Documentation** | 1,060 lines in 15 files, forms and wiki pages (the README alone has 1,764 words); also in 15 more languages (10,220 lines in 120 files) |
-| **Repository** | 169 files, 1,920 KB |
+| **Checks** | what GitHub runs on every push, the same as [`.github/check.py`](.github/check.py) on a PC: 869 lines in 5 files |
+| **Documentation** | 1,078 lines in 15 files, forms and wiki pages (the README alone has 1,768 words); also in 15 more languages (10,229 lines in 120 files) |
+| **Repository** | 169 files, 1,930 KB |
 
-*As of v0.2.0. Counted by [`.github/project-stats.py`](.github/project-stats.py).*
+*As of v0.2.1. Counted by [`.github/project-stats.py`](.github/project-stats.py).*
 <!-- /stats -->
 
 ## Building it yourself

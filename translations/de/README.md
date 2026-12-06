@@ -1,4 +1,4 @@
-<!-- translation: README.md 223a9620a7908f14 -->
+<!-- translation: README.md 08ad73af119cb583 -->
 <img src="../../res/app.ico" width="64" alt="Display-Warden-Symbol">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Diese Übersetzung wurde mit Hilfe von KI erstellt. Maßgeblich ist das [englische Original](../../README.md).
 
-**Version 0.2.0** · MIT-Lizenz · [Changelog](../../CHANGELOG.md) · [Sicherheit](SECURITY.md) · [Mitmachen](CONTRIBUTING.md) · [Barrierefreiheit](ACCESSIBILITY.md) · [Wiki](../../wiki/de/Home-de.md)
+**Version 0.2.1** · MIT-Lizenz · [Changelog](../../CHANGELOG.md) · [Sicherheit](SECURITY.md) · [Mitmachen](CONTRIBUTING.md) · [Barrierefreiheit](ACCESSIBILITY.md) · [Wiki](../../wiki/de/Home-de.md)
 
 Ein kleines Programm für den Infobereich von Windows, das sich deine Bildschirmanordnung merkt,
 Spiegelung inklusive, und sie zurückbaut, sobald ein ausgeschalteter Monitor oder Fernseher wieder an ist.
@@ -37,7 +37,7 @@ ist, stellt es die gespeicherte Anordnung wieder ein. Wenn Windows es gar nicht 
 
 ## So benutzt du es
 
-1. Lade `DisplayWarden-setup.exe` aus dem [neuesten Release](https://github.com/Rheinwolf/display-warden/releases/latest)
+1. Lade `DisplayWarden-<version>-setup.exe` aus dem [neuesten Release](https://github.com/Rheinwolf/display-warden/releases/latest)
    herunter. Windows SmartScreen warnt eventuell, weil das Programm nicht signiert ist: wähle
    **Weitere Informationen → Trotzdem ausführen**. Im Release stehen die SHA256-Prüfsummen, damit du
    prüfen kannst, dass dein Download der aus diesem Repository gebaute ist (siehe [SECURITY.md](SECURITY.md)).
@@ -51,7 +51,7 @@ ist, stellt es die gespeicherte Anordnung wieder ein. Wenn Windows es gar nicht 
 
 <img src="../../docs/setup.png" width="480" alt="Das Setup: der Installationsordner, die Schalter Mit Windows starten, Eintrag im Startmenü und Verknüpfung auf dem Desktop, und der Knopf Installieren">
 
-Du kannst das Setup auch überspringen: `DisplayWarden.exe` aus demselben Release ist das Programm für sich
+Du kannst das Setup auch überspringen: `DisplayWarden-<version>-portable.exe` aus demselben Release ist das Programm für sich
 allein. Leg es in einen Ordner, der bleibt, zum Beispiel `C:\Tools`, und starte es; **Mit Windows starten**
 ist dann ein Schalter im Fenster.
 
@@ -122,7 +122,7 @@ nach dem Umstecken neu.
 | `DisplayWarden.exe --restore` | Stellt die gespeicherte Anordnung einmal ein und beendet sich (Exit-Code 0 = erledigt). |
 | `DisplayWarden.exe --lang de` | Startet in einer anderen Sprache als der von Windows (oder der im Fenster gewählten). |
 | `DisplayWarden.exe --autostart` | Startet im Infobereich, ohne das Fenster zu öffnen. **Mit Windows starten** nutzt das. |
-| `DisplayWarden-setup.exe --quiet` | Installiert ohne Fenster (Exit-Code 0 = erledigt). Je nach Bedarf `--dir <Ordner>`, `--no-startup`, `--no-menu`, `--desktop` oder `--lang <Code>` dazu. |
+| `DisplayWarden-<version>-setup.exe --quiet` | Installiert ohne Fenster (Exit-Code 0 = erledigt). Je nach Bedarf `--dir <Ordner>`, `--no-startup`, `--no-menu`, `--desktop` oder `--lang <Code>` dazu. |
 | `uninstall.exe --uninstall --quiet` | Im Installationsordner: entfernt Display Warden ohne Fenster. Mit `--purge` werden auch die gespeicherte Anordnung und das Log gelöscht. |
 
 ## Ganz ohne Software

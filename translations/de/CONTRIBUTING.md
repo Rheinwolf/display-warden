@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
+<!-- translation: CONTRIBUTING.md 6dc0f0f6e7b44021 -->
 # Mitmachen
 
 <!-- languages -->
@@ -19,7 +19,7 @@ Bitte halte dich in Issues, Diskussionen und Pull Requests an den [Verhaltenskod
 **Bug report** und gib an:
 
 - die Version von Display Warden (neben dem Titel im Fenster, oder Maus über das Symbol im Infobereich halten),
-- ob du es mit dem Setup installiert hast oder `DisplayWarden.exe` allein benutzt,
+- ob du es mit dem Setup installiert hast oder `DisplayWarden-<version>-portable.exe` allein benutzt,
 - deine Windows-Version und Grafikkarte,
 - deine Bildschirme und wie sie angeschlossen sind (zum Beispiel „4K-Monitor über DisplayPort, Fernseher über einen AV-Receiver per HDMI“),
 - was du getan hast, was passiert ist und was du erwartet hast; ein Screenshot hilft, wenn etwas falsch aussieht,
@@ -133,8 +133,9 @@ Jeder Commit auf `main` ist eine neue Version, und jede Version bekommt all das 
 Actions ([`release.yml`](../../.github/workflows/release.yml)):
 
 - **Release:** die Prüfungen laufen, die Programme werden gebaut, der Tag `vX.Y.Z` und das Release werden mit
-  dem Abschnitt dieser Version aus `CHANGELOG.md` als Notizen angelegt, mit dem Setup, der exe, einem Zip und deren
-  SHA256-Prüfsummen. Ein fehlender Changelog-Abschnitt lässt das Release scheitern.
+  dem Abschnitt dieser Version aus `CHANGELOG.md` als Notizen angelegt, mit
+  `DisplayWarden-X.Y.Z-setup.exe`, `DisplayWarden-X.Y.Z-portable.exe` und deren SHA256-Prüfsummen.
+  Ein fehlender Changelog-Abschnitt lässt das Release scheitern.
 - **Package:** Version X.Y.Z des npm-Pakets `@rheinwolf/display-warden` auf GitHub Packages, mit dem
   Quelltext dieses Tags sowie der exe und dem Setup seines Release. Fehlende Versionen werden ergänzt, entfernt wird nie
   etwas.

@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
+<!-- translation: CONTRIBUTING.md 6dc0f0f6e7b44021 -->
 # 参与贡献
 
 <!-- languages -->
@@ -17,7 +17,7 @@
 用 **Bug report** 表单提交一个 [Issue](https://github.com/Rheinwolf/display-warden/issues/new/choose)，并写明：
 
 - Display Warden 的版本（在窗口标题旁边，或把鼠标悬停在托盘图标上），
-- 你是用安装程序安装的，还是单独使用 `DisplayWarden.exe`，
+- 你是用安装程序安装的，还是单独使用 `DisplayWarden-<version>-portable.exe`，
 - 你的 Windows 版本和显卡，
 - 你的屏幕以及它们是怎么连接的（例如“4K 显示器通过 DisplayPort，电视通过 AV 功放用 HDMI 连接”），
 - 你做了什么、发生了什么、你原本期望什么；如果显示不对，附上截图会有帮助，
@@ -102,7 +102,7 @@ build/preview.exe --live      # the real windows, painted by Windows, must look 
 
 `main` 上的每一次提交都是一个新版本，每个版本都会由 GitHub Actions（[`release.yml`](../../.github/workflows/release.yml)）自动获得以下全部内容：
 
-- **Release：** 运行检查，构建程序，创建标签 `vX.Y.Z` 和发布页面，发布说明取自 `CHANGELOG.md` 中该版本的部分，并附上安装程序、exe、一个 zip 及它们的 SHA256 校验值。缺少更新日志部分会让发布失败。
+- **Release：** 运行检查，构建程序，创建标签 `vX.Y.Z` 和发布页面，发布说明取自 `CHANGELOG.md` 中该版本的部分，并附上 `DisplayWarden-X.Y.Z-setup.exe`、`DisplayWarden-X.Y.Z-portable.exe` 及它们的 SHA256 校验值。缺少更新日志部分会让发布失败。
 - **Package：** npm 包 `@rheinwolf/display-warden` 在 GitHub Packages 上的 X.Y.Z 版本，包含该标签的源代码和其发布页面中的 exe 和安装程序。缺失的版本会被补上，从不删除任何东西。
 - **Deployment：** 发布运行就是一次向环境 `release` 的部署，并与发布页面关联，这样仓库的 *Deployments* 列表会显示每一个版本。
 - **项目条目：** Pull request 会通过项目内置的 *Auto-add to project* 工作流进入 GitHub 项目 *Display Warden*。

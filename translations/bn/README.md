@@ -1,4 +1,4 @@
-<!-- translation: README.md 223a9620a7908f14 -->
+<!-- translation: README.md 08ad73af119cb583 -->
 <img src="../../res/app.ico" width="64" alt="Display Warden-এর আইকন">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > এই অনুবাদ AI-এর সাহায্যে তৈরি। নির্ভরযোগ্য সংস্করণ হলো [ইংরেজি মূল](../../README.md)।
 
-**Version 0.2.0** · MIT লাইসেন্স · [Changelog](../../CHANGELOG.md) · [নিরাপত্তা](SECURITY.md) · [অবদান](CONTRIBUTING.md) · [অ্যাক্সেসিবিলিটি](ACCESSIBILITY.md) · [উইকি](../../wiki/bn/Home-bn.md)
+**Version 0.2.1** · MIT লাইসেন্স · [Changelog](../../CHANGELOG.md) · [নিরাপত্তা](SECURITY.md) · [অবদান](CONTRIBUTING.md) · [অ্যাক্সেসিবিলিটি](ACCESSIBILITY.md) · [উইকি](../../wiki/bn/Home-bn.md)
 
 Windows-এর জন্য একটি ছোট ট্রে প্রোগ্রাম, যা আপনার ডিসপ্লে লেআউট (মিররিং সহ) মনে রাখে এবং বন্ধ করে রাখা
 মনিটর বা টিভি আবার চালু হলেই সেটি আগের মতো সাজিয়ে দেয়।
@@ -34,7 +34,7 @@ Windows-এর জন্য একটি ছোট ট্রে প্রোগ�
 
 ## কীভাবে ব্যবহার করবেন
 
-1. [সর্বশেষ রিলিজ](https://github.com/Rheinwolf/display-warden/releases/latest) থেকে `DisplayWarden-setup.exe` ডাউনলোড করুন।
+1. [সর্বশেষ রিলিজ](https://github.com/Rheinwolf/display-warden/releases/latest) থেকে `DisplayWarden-<version>-setup.exe` ডাউনলোড করুন।
    Windows SmartScreen সতর্ক করতে পারে কারণ প্রোগ্রামটি কোড-সাইন করা নয়: **আরও তথ্য → তবুও চালান**
    বেছে নিন। রিলিজে SHA256 চেকসামগুলো দেওয়া আছে, যাতে আপনি মিলিয়ে দেখতে পারেন আপনার ডাউনলোড করা ফাইলটি
    এই রিপোজিটরি থেকেই তৈরি (দেখুন [SECURITY.md](SECURITY.md))।
@@ -48,7 +48,7 @@ Windows-এর জন্য একটি ছোট ট্রে প্রোগ�
 
 <img src="../../docs/setup.png" width="480" alt="সেটআপ: ইনস্টল ফোল্ডার, Windows-এর সাথে চালু করুন, Start মেনুতে এন্ট্রি ও ডেস্কটপ শর্টকাট সুইচ এবং ইনস্টল করুন বোতাম">
 
-চাইলে সেটআপ বাদও দিতে পারেন: একই রিলিজের `DisplayWarden.exe` হলো শুধু প্রোগ্রামটি। এটি এমন একটি ফোল্ডারে রাখুন যা
+চাইলে সেটআপ বাদও দিতে পারেন: একই রিলিজের `DisplayWarden-<version>-portable.exe` হলো শুধু প্রোগ্রামটি। এটি এমন একটি ফোল্ডারে রাখুন যা
 থেকে যাবে, যেমন `C:\Tools`, এবং চালু করুন; তখন **Windows-এর সাথে চালু করুন** উইন্ডোর একটি সুইচ।
 
 এরপর থেকে:
@@ -111,7 +111,7 @@ Windows-এর জন্য একটি ছোট ট্রে প্রোগ�
 | `DisplayWarden.exe --restore` | সংরক্ষিত লেআউট একবার সেট করে বন্ধ হয়ে যায় (এক্সিট কোড 0 = হয়ে গেছে)। |
 | `DisplayWarden.exe --lang de` | Windows-এর ভাষা (বা উইন্ডোতে বেছে নেওয়া ভাষা) থেকে আলাদা ভাষায় চালু করে। |
 | `DisplayWarden.exe --autostart` | উইন্ডো না খুলে বিজ্ঞপ্তি এলাকায় চালু হয়। **Windows-এর সাথে চালু করুন** এটিই ব্যবহার করে। |
-| `DisplayWarden-setup.exe --quiet` | উইন্ডো ছাড়া ইনস্টল করে (এক্সিট কোড 0 = হয়ে গেছে)। দরকার মতো `--dir <ফোল্ডার>`, `--no-startup`, `--no-menu`, `--desktop` বা `--lang <কোড>` যোগ করুন। |
+| `DisplayWarden-<version>-setup.exe --quiet` | উইন্ডো ছাড়া ইনস্টল করে (এক্সিট কোড 0 = হয়ে গেছে)। দরকার মতো `--dir <ফোল্ডার>`, `--no-startup`, `--no-menu`, `--desktop` বা `--lang <কোড>` যোগ করুন। |
 | `uninstall.exe --uninstall --quiet` | ইনস্টল ফোল্ডারে: উইন্ডো ছাড়া Display Warden সরিয়ে ফেলে। সংরক্ষিত লেআউট ও লগও মুছতে `--purge` যোগ করুন। |
 
 ## কোনো সফটওয়্যার ছাড়া

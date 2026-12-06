@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 6f4389b960242627 -->
+<!-- translation: SECURITY.md cb1d2cc008419ec7 -->
 # سیکیورٹی پالیسی
 
 <!-- languages -->
@@ -32,7 +32,7 @@
 
 ## سیٹ اپ کیا کرتا ہے
 
-`DisplayWarden-setup.exe` پروگرام کو اپنے اندر رکھتا ہے اور اسے صرف آپ کے Windows اکاؤنٹ کے لیے انسٹال کرتا ہے:
+`DisplayWarden-<version>-setup.exe` پروگرام کو اپنے اندر رکھتا ہے اور اسے صرف آپ کے Windows اکاؤنٹ کے لیے انسٹال کرتا ہے:
 
 - یہ `DisplayWarden.exe` اور خود کو `uninstall.exe` کے نام سے `%LOCALAPPDATA%\Programs\Display Warden` میں یا آپ کے چنے ہوئے فولڈر میں کاپی کرتا ہے (حرف والی ڈرائیو پر فولڈر؛ نیٹ ورک پاتھ، `..` اور عجیب حروف مسترد کر دیے جاتے ہیں)۔ چلتا ہوا Display Warden پہلے بند کیا جاتا ہے، اور نیا پروگرام پرانے کے ساتھ لکھا جاتا ہے اور پھر اس کا نام لیتا ہے، اس لیے ناکام اپ ڈیٹ کبھی آدھا پروگرام نہیں چھوڑتی۔
 - یہ **ترتیبات ← ایپس** کا اندراج `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\DisplayWarden` کے تحت لکھتا ہے، آٹو اسٹارٹ کا اندراج اگر آپ چاہیں، اور آپ کے چنے ہوئے شارٹ کٹ۔ آپ کے اپنے یوزر فولڈرز اور رجسٹری سے باہر کچھ نہیں۔
@@ -51,13 +51,13 @@
 
 ## پروگراموں پر کوڈ سائن نہیں ہے
 
-کوڈ سائننگ پر ہر سال پیسے لگتے ہیں، اس لیے نہ سیٹ اپ سائن شدہ ہے نہ exe، اور Windows SmartScreen خبردار کر سکتا ہے۔ ہر ریلیز میں سیٹ اپ، exe اور zip کے SHA256 چیک سم لکھے ہوتے ہیں، جو GitHub Actions نے اس ریپوزٹری کے کوڈ سے بنائے۔ اپنا ڈاؤن لوڈ جانچنے کے لیے، PowerShell میں:
+کوڈ سائننگ پر ہر سال پیسے لگتے ہیں، اس لیے نہ سیٹ اپ سائن شدہ ہے نہ exe، اور Windows SmartScreen خبردار کر سکتا ہے۔ ہر ریلیز میں سیٹ اپ اور پورٹیبل exe کے SHA256 چیک سم لکھے ہوتے ہیں، جو GitHub Actions نے اس ریپوزٹری کے کوڈ سے بنائے۔ اپنا ڈاؤن لوڈ جانچنے کے لیے، PowerShell میں:
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-نتیجہ ریلیز میں `DisplayWarden-setup.exe` والی لائن کے برابر ہونا چاہیے (اکیلی exe کے لیے: `DisplayWarden.exe`)۔
+نتیجہ ریلیز میں `DisplayWarden-<version>-setup.exe` والی لائن کے برابر ہونا چاہیے (اکیلی exe کے لیے: `DisplayWarden-<version>-portable.exe`)۔
 
 ## لاگ میں کیا ہوتا ہے
 

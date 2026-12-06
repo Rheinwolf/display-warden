@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 6f4389b960242627 -->
+<!-- translation: SECURITY.md cb1d2cc008419ec7 -->
 # Política de seguridad
 
 <!-- languages -->
@@ -40,7 +40,7 @@ tampoco.
 
 ## Qué hace el instalador
 
-`DisplayWarden-setup.exe` lleva el programa dentro y lo instala solo para tu cuenta de Windows:
+`DisplayWarden-<version>-setup.exe` lleva el programa dentro y lo instala solo para tu cuenta de Windows:
 
 - Copia `DisplayWarden.exe` y a sí mismo como `uninstall.exe` en `%LOCALAPPDATA%\Programs\Display Warden` o en
   la carpeta que elijas (una carpeta en una unidad con letra; las rutas de red, `..` y los caracteres raros se
@@ -82,16 +82,16 @@ tampoco.
 ## Los programas no están firmados
 
 Firmar el código cuesta dinero cada año, así que ni el instalador ni el exe están firmados y Windows
-SmartScreen puede avisarte. Cada release indica las sumas de comprobación SHA256 del instalador, del exe y
-del zip, generadas por GitHub Actions a partir del código de este repositorio. Para comprobar tu descarga, en
+SmartScreen puede avisarte. Cada release indica las sumas de comprobación SHA256 del instalador y del exe
+portátil, generadas por GitHub Actions a partir del código de este repositorio. Para comprobar tu descarga, en
 PowerShell:
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-El resultado debe ser igual a la línea de `DisplayWarden-setup.exe` del release (para el exe solo:
-`DisplayWarden.exe`).
+El resultado debe ser igual a la línea de `DisplayWarden-<version>-setup.exe` del release (para el exe solo:
+`DisplayWarden-<version>-portable.exe`).
 
 ## Qué contiene el registro
 

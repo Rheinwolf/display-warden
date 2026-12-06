@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 6f4389b960242627 -->
+<!-- translation: SECURITY.md cb1d2cc008419ec7 -->
 # セキュリティポリシー
 
 <!-- languages -->
@@ -32,7 +32,7 @@
 
 ## セットアップが行うこと
 
-`DisplayWarden-setup.exe` はプログラムを内部に抱えていて、あなたの Windows アカウント専用にインストールします。
+`DisplayWarden-<version>-setup.exe` はプログラムを内部に抱えていて、あなたの Windows アカウント専用にインストールします。
 
 - `DisplayWarden.exe` と自分自身 (`uninstall.exe` として) を、`%LOCALAPPDATA%\Programs\Display Warden` または選んだフォルダーにコピーします (ドライブ文字のあるドライブ上のフォルダーに限ります。ネットワーク パス、`..`、変わった文字は拒否されます)。実行中の Display Warden は先に終了され、新しいプログラムは古いものの隣に書き込まれてから名前を引き継ぐので、更新に失敗しても書きかけのプログラムが残ることはありません。
 - **設定 → アプリ** 用のエントリを `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\DisplayWarden` に書き込みます。希望した場合は自動起動のエントリと、選んだショートカットも作ります。あなた自身のユーザー フォルダーとレジストリの外には何もしません。
@@ -51,13 +51,13 @@
 
 ## プログラムにはコード署名がありません
 
-コード署名は毎年お金がかかるため、セットアップも exe も署名されておらず、Windows SmartScreen が警告を出すことがあります。すべてのリリースには、このリポジトリのコードから GitHub Actions がビルドしたセットアップ、exe、zip の SHA256 チェックサムが載っています。ダウンロードしたものを確認するには、PowerShell で次のようにします。
+コード署名は毎年お金がかかるため、セットアップも exe も署名されておらず、Windows SmartScreen が警告を出すことがあります。すべてのリリースには、このリポジトリのコードから GitHub Actions がビルドしたセットアップとポータブル版 exe の SHA256 チェックサムが載っています。ダウンロードしたものを確認するには、PowerShell で次のようにします。
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-結果は、リリースにある `DisplayWarden-setup.exe` の行と同じでなければなりません (exe 単体の場合は `DisplayWarden.exe`)。
+結果は、リリースにある `DisplayWarden-<version>-setup.exe` の行と同じでなければなりません (exe 単体の場合は `DisplayWarden-<version>-portable.exe`)。
 
 ## ログに含まれるもの
 

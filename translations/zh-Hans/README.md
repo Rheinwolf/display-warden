@@ -1,4 +1,4 @@
-<!-- translation: README.md 223a9620a7908f14 -->
+<!-- translation: README.md 08ad73af119cb583 -->
 <img src="../../res/app.ico" width="64" alt="Display Warden 图标">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > 本翻译在 AI 的帮助下完成。以[英文原文](../../README.md)为准。
 
-**Version 0.2.0** · MIT 许可证 · [更新日志](../../CHANGELOG.md) · [安全](SECURITY.md) · [参与贡献](CONTRIBUTING.md) · [无障碍](ACCESSIBILITY.md) · [Wiki](../../wiki/zh-Hans/Home-zh-Hans.md)
+**Version 0.2.1** · MIT 许可证 · [更新日志](../../CHANGELOG.md) · [安全](SECURITY.md) · [参与贡献](CONTRIBUTING.md) · [无障碍](ACCESSIBILITY.md) · [Wiki](../../wiki/zh-Hans/Home-zh-Hans.md)
 
 这是一个适用于 Windows 的小型托盘程序，它会记住你的屏幕布局（包括镜像），并在关闭过的显示器或电视重新开启时把布局恢复原样。
 
@@ -27,7 +27,7 @@
 
 ## 使用方法
 
-1. 从[最新版本](https://github.com/Rheinwolf/display-warden/releases/latest)下载 `DisplayWarden-setup.exe`。因为这个程序没有代码签名，Windows SmartScreen 可能会发出警告：请选择 **更多信息 → 仍要运行**。发布页面上列出了 SHA256 校验值，你可以据此确认下载的文件就是由本仓库构建的（见 [SECURITY.md](SECURITY.md)）。
+1. 从[最新版本](https://github.com/Rheinwolf/display-warden/releases/latest)下载 `DisplayWarden-<version>-setup.exe`。因为这个程序没有代码签名，Windows SmartScreen 可能会发出警告：请选择 **更多信息 → 仍要运行**。发布页面上列出了 SHA256 校验值，你可以据此确认下载的文件就是由本仓库构建的（见 [SECURITY.md](SECURITY.md)）。
 2. 安装程序会显示安装位置（仅为你的 Windows 账户安装：无需管理员权限，无需 .NET，无需联网）和三个开关：**随 Windows 启动**、**“开始”菜单项** 和 **桌面快捷方式**。点击 **安装**，然后点击 **启动 Display Warden**。
 3. Display Warden 的窗口会打开，右下角的通知区域会出现一个带有两个屏幕的图标（可能藏在 **^** 后面）。
 4. 打开所有屏幕，并在 Windows 的显示设置中把它们设置成你想要的样子。
@@ -35,7 +35,7 @@
 
 <img src="../../docs/setup.png" width="480" alt="安装程序：安装文件夹、开关“随 Windows 启动”“开始”菜单项和桌面快捷方式，以及“安装”按钮">
 
-你也可以跳过安装程序：同一个发布页面上的 `DisplayWarden.exe` 就是单独的程序。把它放进一个长期保留的文件夹，例如 `C:\Tools`，然后启动它；**随 Windows 启动** 这时是窗口中的一个开关。
+你也可以跳过安装程序：同一个发布页面上的 `DisplayWarden-<version>-portable.exe` 就是单独的程序。把它放进一个长期保留的文件夹，例如 `C:\Tools`，然后启动它；**随 Windows 启动** 这时是窗口中的一个开关。
 
 从此以后：
 
@@ -87,7 +87,7 @@
 | `DisplayWarden.exe --restore` | 设置一次已保存的布局并退出（退出码 0 = 完成）。 |
 | `DisplayWarden.exe --lang de` | 使用与 Windows 不同的语言启动（或使用在窗口中选择的语言）。 |
 | `DisplayWarden.exe --autostart` | 在通知区域启动，不打开窗口。**随 Windows 启动** 使用的就是它。 |
-| `DisplayWarden-setup.exe --quiet` | 不显示窗口地安装（退出码 0 = 完成）。按需添加 `--dir <文件夹>`、`--no-startup`、`--no-menu`、`--desktop` 或 `--lang <代码>`。 |
+| `DisplayWarden-<version>-setup.exe --quiet` | 不显示窗口地安装（退出码 0 = 完成）。按需添加 `--dir <文件夹>`、`--no-startup`、`--no-menu`、`--desktop` 或 `--lang <代码>`。 |
 | `uninstall.exe --uninstall --quiet` | 在安装文件夹中：不显示窗口地移除 Display Warden。添加 `--purge` 可同时删除已保存的布局和日志。 |
 
 ## 不借助任何软件

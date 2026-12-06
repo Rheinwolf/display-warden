@@ -18,8 +18,8 @@ body:
     attributes:
       label: How do you use it?
       options:
-        - Installed with DisplayWarden-setup.exe
-        - DisplayWarden.exe on its own
+        - Installed with the setup (DisplayWarden-<version>-setup.exe)
+        - The portable version on its own (DisplayWarden-<version>-portable.exe)
     validations:
       required: true
   - type: dropdown

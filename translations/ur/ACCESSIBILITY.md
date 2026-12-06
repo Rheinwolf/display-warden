@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
+<!-- translation: ACCESSIBILITY.md 612d6b4b7deaa52f -->
 # رسائی
 
 <!-- languages -->
@@ -40,7 +40,7 @@ Display Warden کو سب کے لیے قابل استعمال ہونا چاہیے
 - **کم حیرانیاں:** **اطلاعات دکھائیں** بند ہو تو Display Warden خاموشی سے کام کرتا ہے اور صرف تب بولتا ہے جب کچھ غلط ہو۔
 - **کمانڈ لائن:** `--save` اور `--restore` کو شارٹ کٹ، ہاٹ کی یا میکرو کی پر رکھا جا سکتا ہے، اس لیے ٹرے آئیکن کی ضرورت ہی نہیں۔
 - **زبانیں:** پروگرام Windows کی ڈسپلے زبان کی پیروی کرتا ہے؛ ونڈو کا زبان کا مینو یا `--lang` کوئی اور زبان چنتا ہے۔
-- **ونڈو کے بغیر انسٹال:** `DisplayWarden-setup.exe --quiet` طے شدہ سیٹنگز کے ساتھ انسٹال کرتا ہے، `uninstall.exe --uninstall --quiet` ہٹا دیتا ہے (دیکھیں README)۔
+- **ونڈو کے بغیر انسٹال:** `DisplayWarden-<version>-setup.exe --quiet` طے شدہ سیٹنگز کے ساتھ انسٹال کرتا ہے، `uninstall.exe --uninstall --quiet` ہٹا دیتا ہے (دیکھیں README)۔
 
 ## معلوم حدود
 

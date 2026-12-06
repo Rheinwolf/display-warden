@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 6f4389b960242627 -->
+<!-- translation: SECURITY.md cb1d2cc008419ec7 -->
 # Kebijakan keamanan
 
 <!-- languages -->
@@ -39,7 +39,7 @@ Program ini hanya satu exe yang berjalan dengan hak pengguna biasa milik Anda. P
 
 ## Apa yang dilakukan setup
 
-`DisplayWarden-setup.exe` membawa programnya di dalam dan memasangnya hanya untuk akun Windows Anda:
+`DisplayWarden-<version>-setup.exe` membawa programnya di dalam dan memasangnya hanya untuk akun Windows Anda:
 
 - Setup menyalin `DisplayWarden.exe` dan dirinya sendiri sebagai `uninstall.exe` ke
   `%LOCALAPPDATA%\Programs\Display Warden` atau folder yang Anda pilih (folder di drive berhuruf; path
@@ -80,15 +80,15 @@ Program ini hanya satu exe yang berjalan dengan hak pengguna biasa milik Anda. P
 ## Program ini tidak ditandatangani kode
 
 Penandatanganan kode memakan biaya setiap tahun, jadi baik setup maupun exe tidak ditandatangani dan Windows
-SmartScreen mungkin memperingatkan Anda. Setiap rilis mencantumkan checksum SHA256 dari setup, exe, dan zip,
+SmartScreen mungkin memperingatkan Anda. Setiap rilis mencantumkan checksum SHA256 dari setup dan exe portabel,
 yang dibangun oleh GitHub Actions dari kode di repositori ini. Untuk memeriksa unduhan Anda, di PowerShell:
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-Hasilnya harus sama dengan baris untuk `DisplayWarden-setup.exe` di rilis (untuk exe saja:
-`DisplayWarden.exe`).
+Hasilnya harus sama dengan baris untuk `DisplayWarden-<version>-setup.exe` di rilis (untuk exe saja:
+`DisplayWarden-<version>-portable.exe`).
 
 ## Apa isi log
 

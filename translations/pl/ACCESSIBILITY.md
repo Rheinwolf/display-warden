@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
+<!-- translation: ACCESSIBILITY.md 612d6b4b7deaa52f -->
 # Dostępność
 
 <!-- languages -->
@@ -64,7 +64,7 @@ nie sprawdzone oświadczenie o zgodności.
   makra, więc ikona w obszarze powiadomień nie jest w ogóle potrzebna.
 - **Języki:** program podąża za językiem wyświetlania Windows; menu języków w oknie lub `--lang` wybiera
   inny.
-- **Instalacja bez okna:** `DisplayWarden-setup.exe --quiet` instaluje z ustawieniami domyślnymi,
+- **Instalacja bez okna:** `DisplayWarden-<version>-setup.exe --quiet` instaluje z ustawieniami domyślnymi,
   `uninstall.exe --uninstall --quiet` usuwa program (zobacz README).
 
 ## Znane ograniczenia

@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 6f4389b960242627 -->
+<!-- translation: SECURITY.md cb1d2cc008419ec7 -->
 # Polityka bezpieczeństwa
 
 <!-- languages -->
@@ -39,7 +39,7 @@ To jeden plik exe, który działa z twoimi zwykłymi uprawnieniami użytkownika.
 
 ## Co robi instalator
 
-`DisplayWarden-setup.exe` nosi program w sobie i instaluje go tylko dla twojego konta Windows:
+`DisplayWarden-<version>-setup.exe` nosi program w sobie i instaluje go tylko dla twojego konta Windows:
 
 - Kopiuje `DisplayWarden.exe` oraz siebie jako `uninstall.exe` do `%LOCALAPPDATA%\Programs\Display Warden`
   lub do wybranego przez ciebie folderu (folder na dysku z literą; ścieżki sieciowe, `..` i dziwne znaki
@@ -82,15 +82,15 @@ To jeden plik exe, który działa z twoimi zwykłymi uprawnieniami użytkownika.
 ## Programy nie mają podpisu kodu
 
 Podpisywanie kodu kosztuje co roku pieniądze, więc ani instalator, ani plik exe nie są podpisane i Windows
-SmartScreen może ostrzegać. Każde wydanie podaje sumy kontrolne SHA256 instalatora, pliku exe i archiwum
-zip, zbudowanych przez GitHub Actions z kodu w tym repozytorium. Aby sprawdzić swoje pobranie, w PowerShell:
+SmartScreen może ostrzegać. Każde wydanie podaje sumy kontrolne SHA256 instalatora i przenośnego
+pliku exe, zbudowanych przez GitHub Actions z kodu w tym repozytorium. Aby sprawdzić swoje pobranie, w PowerShell:
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-Wynik musi być taki sam jak linijka dla `DisplayWarden-setup.exe` w wydaniu (dla samego pliku exe:
-`DisplayWarden.exe`).
+Wynik musi być taki sam jak linijka dla `DisplayWarden-<version>-setup.exe` w wydaniu (dla samego pliku exe:
+`DisplayWarden-<version>-portable.exe`).
 
 ## Co zawiera dziennik
 

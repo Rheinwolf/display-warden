@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
+<!-- translation: ACCESSIBILITY.md 612d6b4b7deaa52f -->
 # Acessibilidade
 
 <!-- languages -->
@@ -64,7 +64,7 @@ não uma declaração verificada de conformidade.
   tecla de macro, então o ícone da bandeja nem é necessário.
 - **Idiomas:** o programa segue o idioma de exibição do Windows; o menu de idiomas na janela ou `--lang`
   escolhe outro.
-- **Instalar sem a janela:** `DisplayWarden-setup.exe --quiet` instala com as configurações padrão,
+- **Instalar sem a janela:** `DisplayWarden-<version>-setup.exe --quiet` instala com as configurações padrão,
   `uninstall.exe --uninstall --quiet` remove (veja o README).
 
 ## Limites conhecidos

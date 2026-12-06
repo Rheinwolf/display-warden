@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
+<!-- translation: CONTRIBUTING.md 6dc0f0f6e7b44021 -->
 # حصہ ڈالنا
 
 <!-- languages -->
@@ -17,7 +17,7 @@
 **Bug report** فارم کے ساتھ ایک [Issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) کھولیں اور اس میں لکھیں:
 
 - Display Warden کا ورژن (ونڈو میں عنوان کے ساتھ، یا ٹرے آئیکن پر ماؤس رکھیں)،
-- آپ نے اسے سیٹ اپ سے انسٹال کیا یا `DisplayWarden.exe` الگ سے استعمال کرتے ہیں،
+- آپ نے اسے سیٹ اپ سے انسٹال کیا یا `DisplayWarden-<version>-portable.exe` الگ سے استعمال کرتے ہیں،
 - آپ کا Windows ورژن اور گرافکس کارڈ،
 - آپ کی اسکرینیں اور وہ کیسے جڑی ہیں (مثلاً "DisplayPort سے 4K مانیٹر، HDMI کے ذریعے AV ریسیور سے ٹی وی")،
 - آپ نے کیا کیا، کیا ہوا اور آپ کو کیا توقع تھی؛ اگر کچھ غلط نظر آئے تو اسکرین شاٹ مدد کرتا ہے،
@@ -104,7 +104,7 @@ build/preview.exe --live      # Windows کی بنائی ہوئی اصل ونڈو
 
 `main` پر ہر commit ایک نیا ورژن ہے، اور ہر ورژن کو یہ سب کچھ GitHub Actions سے خودکار طور پر ملتا ہے ([`release.yml`](../../.github/workflows/release.yml)):
 
-- **Release:** جانچیں چلتی ہیں، پروگرام بنتے ہیں، ٹیگ `vX.Y.Z` اور ریلیز بنتے ہیں جن کے نوٹس میں `CHANGELOG.md` سے اس ورژن کا حصہ ہوتا ہے، ساتھ سیٹ اپ، exe، ایک zip اور ان کے SHA256 چیک سم۔ changelog کا حصہ غائب ہو تو ریلیز ناکام ہو جاتی ہے۔
+- **Release:** جانچیں چلتی ہیں، پروگرام بنتے ہیں، ٹیگ `vX.Y.Z` اور ریلیز بنتے ہیں جن کے نوٹس میں `CHANGELOG.md` سے اس ورژن کا حصہ ہوتا ہے، ساتھ `DisplayWarden-X.Y.Z-setup.exe`، `DisplayWarden-X.Y.Z-portable.exe` اور ان کے SHA256 چیک سم۔ changelog کا حصہ غائب ہو تو ریلیز ناکام ہو جاتی ہے۔
 - **Package:** GitHub Packages پر npm پیکیج `@rheinwolf/display-warden` کا ورژن X.Y.Z، اس ٹیگ کے سورس اور اس کی ریلیز کی exe اور سیٹ اپ کے ساتھ۔ جو ورژن وہاں غائب ہوں وہ شامل کیے جاتے ہیں، کبھی کچھ ہٹایا نہیں جاتا۔
 - **Deployment:** ریلیز کا رن ماحول `release` میں ایک deployment ہے، جو ریلیز کے صفحے سے جڑا ہے، اس لیے ریپوزٹری کی *Deployments* فہرست ہر ورژن دکھاتی ہے۔
 - **Project entry:** Pull request پروجیکٹ کے بلٹ اِن *Auto-add to project* ورک فلو کے ذریعے GitHub پروجیکٹ *Display Warden* میں پہنچ جاتا ہے۔

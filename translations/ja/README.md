@@ -1,4 +1,4 @@
-<!-- translation: README.md 223a9620a7908f14 -->
+<!-- translation: README.md 08ad73af119cb583 -->
 <img src="../../res/app.ico" width="64" alt="Display Warden のアイコン">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > この翻訳は AI の助けを借りて作成されました。正式な内容は[英語の原文](../../README.md)です。
 
-**Version 0.2.0** · MIT ライセンス · [変更履歴](../../CHANGELOG.md) · [セキュリティ](SECURITY.md) · [コントリビュート](CONTRIBUTING.md) · [アクセシビリティ](ACCESSIBILITY.md) · [Wiki](../../wiki/ja/Home-ja.md)
+**Version 0.2.1** · MIT ライセンス · [変更履歴](../../CHANGELOG.md) · [セキュリティ](SECURITY.md) · [コントリビュート](CONTRIBUTING.md) · [アクセシビリティ](ACCESSIBILITY.md) · [Wiki](../../wiki/ja/Home-ja.md)
 
 ディスプレイのレイアウトをミラーリングも含めて記憶し、電源を切っていたモニターやテレビが再びオンになったときに元に戻す、Windows 用の小さなタスクトレイ常駐プログラムです。
 
@@ -27,7 +27,7 @@
 
 ## 使い方
 
-1. [最新リリース](https://github.com/Rheinwolf/display-warden/releases/latest)から `DisplayWarden-setup.exe` をダウンロードします。プログラムにはコード署名がないため、Windows SmartScreen が警告を出すことがあります。その場合は **詳細情報 → 実行** を選んでください。リリースには SHA256 チェックサムが載っているので、ダウンロードしたものがこのリポジトリからビルドされたものか確認できます ([SECURITY.md](SECURITY.md) を参照)。
+1. [最新リリース](https://github.com/Rheinwolf/display-warden/releases/latest)から `DisplayWarden-<version>-setup.exe` をダウンロードします。プログラムにはコード署名がないため、Windows SmartScreen が警告を出すことがあります。その場合は **詳細情報 → 実行** を選んでください。リリースには SHA256 チェックサムが載っているので、ダウンロードしたものがこのリポジトリからビルドされたものか確認できます ([SECURITY.md](SECURITY.md) を参照)。
 2. セットアップには、インストール先 (あなたの Windows アカウント専用です。管理者権限も .NET もインターネットも不要) と、3 つのスイッチ **Windows と同時に起動**、**スタート メニューに追加**、**デスクトップにショートカット** が表示されます。**インストール** をクリックし、続けて **Display Warden を起動** をクリックします。
 3. Display Warden のウィンドウが開き、右下の通知領域に、2 つのディスプレイが描かれたアイコンが表示されます (**^** の裏に隠れていることもあります)。
 4. すべてのディスプレイをオンにして、Windows のディスプレイ設定で好きなように配置します。
@@ -35,7 +35,7 @@
 
 <img src="../../docs/setup.png" width="480" alt="セットアップ: インストール先のフォルダー、スイッチ「Windows と同時に起動」「スタート メニューに追加」「デスクトップにショートカット」、そして「インストール」ボタン">
 
-セットアップを使わなくてもかまいません。同じリリースの `DisplayWarden.exe` が、プログラム単体です。ずっと残しておくフォルダー (たとえば `C:\Tools`) に置いて起動してください。その場合、**Windows と同時に起動** はウィンドウの中のスイッチになります。
+セットアップを使わなくてもかまいません。同じリリースの `DisplayWarden-<version>-portable.exe` が、プログラム単体です。ずっと残しておくフォルダー (たとえば `C:\Tools`) に置いて起動してください。その場合、**Windows と同時に起動** はウィンドウの中のスイッチになります。
 
 それ以降は次のようになります。
 
@@ -87,7 +87,7 @@
 | `DisplayWarden.exe --restore` | 保存したレイアウトを一度設定して終了します (終了コード 0 = 完了)。 |
 | `DisplayWarden.exe --lang de` | Windows とは別の言語 (またはウィンドウで選んだ言語) で起動します。 |
 | `DisplayWarden.exe --autostart` | ウィンドウを開かずに通知領域で起動します。**Windows と同時に起動** はこれを使います。 |
-| `DisplayWarden-setup.exe --quiet` | ウィンドウなしでインストールします (終了コード 0 = 完了)。必要に応じて `--dir <フォルダー>`、`--no-startup`、`--no-menu`、`--desktop`、`--lang <コード>` を付けます。 |
+| `DisplayWarden-<version>-setup.exe --quiet` | ウィンドウなしでインストールします (終了コード 0 = 完了)。必要に応じて `--dir <フォルダー>`、`--no-startup`、`--no-menu`、`--desktop`、`--lang <コード>` を付けます。 |
 | `uninstall.exe --uninstall --quiet` | インストール先のフォルダーで: ウィンドウなしで Display Warden を削除します。`--purge` を付けると、保存したレイアウトとログも削除します。 |
 
 ## ソフトウェアなしで対処する

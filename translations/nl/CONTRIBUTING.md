@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
+<!-- translation: CONTRIBUTING.md 6dc0f0f6e7b44021 -->
 # Meewerken
 
 <!-- languages -->
@@ -19,7 +19,7 @@ Open een [issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) 
 **Bug report** en vermeld:
 
 - de versie van Display Warden (naast de titel in het venster, of houd de muis boven het pictogram in het systeemvak),
-- of je het met de setup hebt geïnstalleerd of `DisplayWarden.exe` los gebruikt,
+- of je het met de setup hebt geïnstalleerd of `DisplayWarden-<version>-portable.exe` los gebruikt,
 - je Windows-versie en grafische kaart,
 - je schermen en hoe ze zijn aangesloten (bijvoorbeeld "4K-monitor via DisplayPort, tv via een AV-receiver over HDMI"),
 - wat je deed, wat er gebeurde en wat je verwachtte; een screenshot helpt als iets er verkeerd uitziet,
@@ -131,8 +131,9 @@ Elke commit op `main` is een nieuwe versie, en elke versie krijgt dit allemaal a
 Actions ([`release.yml`](../../.github/workflows/release.yml)):
 
 - **Release:** de controles draaien, de programma's worden gebouwd, de tag `vX.Y.Z` en de release worden aangemaakt
-  met het onderdeel van die versie uit `CHANGELOG.md` als notities, met de setup, de exe, een zip en hun
-  SHA256-controlesommen. Een ontbrekend changelog-onderdeel laat de release mislukken.
+  met het onderdeel van die versie uit `CHANGELOG.md` als notities, met
+  `DisplayWarden-X.Y.Z-setup.exe`, `DisplayWarden-X.Y.Z-portable.exe` en hun SHA256-controlesommen.
+  Een ontbrekend changelog-onderdeel laat de release mislukken.
 - **Package:** versie X.Y.Z van het npm-pakket `@rheinwolf/display-warden` op GitHub Packages, met de
   broncode van die tag en de exe en de setup van de bijbehorende release. Ontbrekende versies worden aangevuld, er wordt
   nooit iets verwijderd.

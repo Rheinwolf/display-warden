@@ -15,7 +15,7 @@ Open an [issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) w
 form and include:
 
 - the Display Warden version (next to the title in the window, or hover over the tray icon),
-- whether you installed it with the setup or use `DisplayWarden.exe` on its own,
+- whether you installed it with the setup or use `DisplayWarden-<version>-portable.exe` on its own,
 - your Windows version and graphics card,
 - your screens and how they are connected (for example "4K monitor via DisplayPort, TV via an AV receiver over HDMI"),
 - what you did, what happened and what you expected; a screenshot helps when something looks wrong,
@@ -127,8 +127,9 @@ Every commit on `main` is a new version, and every version gets all of this auto
 Actions ([`release.yml`](.github/workflows/release.yml)):
 
 - **Release:** the checks run, the programs are built, the tag `vX.Y.Z` and the release are created with
-  that version's section from `CHANGELOG.md` as notes, with the setup, the exe, a zip and their SHA256
-  checksums. A missing changelog section fails the release.
+  that version's section from `CHANGELOG.md` as notes, with
+  `DisplayWarden-X.Y.Z-setup.exe`, `DisplayWarden-X.Y.Z-portable.exe` and their SHA256 checksums.
+  A missing changelog section fails the release.
 - **Package:** version X.Y.Z of the npm package `@rheinwolf/display-warden` on GitHub Packages, with the
   source of that tag and the exe and setup of its release. Versions that are missing there are added, nothing is
   ever removed.

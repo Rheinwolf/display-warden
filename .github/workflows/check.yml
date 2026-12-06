@@ -136,6 +136,19 @@ jobs:
           }
           'Installed.'
 
+      # Up to 0.2.0 an update went back to the defaults and so removed a desktop shortcut
+      - name: An update keeps what the installation has
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'Display Warden'
+          $p = Start-Process .\DisplayWarden-setup.exe -ArgumentList "--quiet --dir `"$dir`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "The update ended with $($p.ExitCode)" }
+          $desk = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Display Warden.lnk'
+          if (-not (Test-Path $desk)) { throw 'The update removed the desktop shortcut' }
+          $run = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').DisplayWarden
+          if ($run -ne "`"$dir\DisplayWarden.exe`" --autostart") { throw "Autostart entry after the update: $run" }
+          'Updated, desktop shortcut and autostart kept.'
+
       - name: The uninstaller removes everything again
         shell: pwsh
         run: |

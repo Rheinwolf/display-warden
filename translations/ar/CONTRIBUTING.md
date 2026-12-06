@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
+<!-- translation: CONTRIBUTING.md 6dc0f0f6e7b44021 -->
 # المساهمة
 
 <!-- languages -->
@@ -17,7 +17,7 @@
 افتح [Issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) بنموذج **Bug report** واذكر فيه:
 
 - إصدار Display Warden (بجوار العنوان في النافذة، أو مرّر الماوس فوق أيقونة شريط المهام)،
-- هل ثبّتّه ببرنامج الإعداد أم تستخدم `DisplayWarden.exe` وحده،
+- هل ثبّتّه ببرنامج الإعداد أم تستخدم `DisplayWarden-<version>-portable.exe` وحده،
 - إصدار Windows وبطاقة الرسوميات لديك،
 - شاشاتك وكيفية توصيلها (مثلًا «شاشة 4K عبر DisplayPort، وتلفاز عبر مستقبل AV بواسطة HDMI»)،
 - ما فعلته، وما حدث، وما كنت تتوقعه؛ ولقطة الشاشة تفيد عندما يبدو شيء خاطئًا،
@@ -102,7 +102,7 @@ build/preview.exe --live      # النوافذ الحقيقية، التي ير�
 
 كل commit على `main` هو إصدار جديد، وكل إصدار يحصل على كل ما يلي تلقائيًا من GitHub Actions ([`release.yml`](../../.github/workflows/release.yml)):
 
-- **Release:** تُشغَّل الفحوص، وتُبنى البرامج، وتُنشأ العلامة `vX.Y.Z` والإصدار مع قسم ذلك الإصدار من `CHANGELOG.md` كملاحظات، مع برنامج الإعداد وexe وملف zip ومجاميعها الاختبارية SHA256. غياب قسم في سجل التغييرات يُفشل الإصدار.
+- **Release:** تُشغَّل الفحوص، وتُبنى البرامج، وتُنشأ العلامة `vX.Y.Z` والإصدار مع قسم ذلك الإصدار من `CHANGELOG.md` كملاحظات، مع `DisplayWarden-X.Y.Z-setup.exe` و`DisplayWarden-X.Y.Z-portable.exe` ومجاميعهما الاختبارية SHA256. غياب قسم في سجل التغييرات يُفشل الإصدار.
 - **Package:** الإصدار X.Y.Z من حزمة npm `@rheinwolf/display-warden` على GitHub Packages، مع مصدر تلك العلامة وملف exe وبرنامج الإعداد من إصدارها. الإصدارات الناقصة هناك تُضاف، ولا يُزال شيء أبدًا.
 - **Deployment:** تشغيل الإصدار هو نشر (deployment) إلى البيئة `release`، مرتبط بصفحة الإصدار، فتعرض قائمة *Deployments* في المستودع كل إصدار.
 - **Project entry:** يصل طلب السحب إلى مشروع GitHub *Display Warden* بواسطة سير العمل المضمَّن في المشروع *Auto-add to project*.

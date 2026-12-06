@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
+<!-- translation: ACCESSIBILITY.md 612d6b4b7deaa52f -->
 # 无障碍
 
 <!-- languages -->
@@ -40,7 +40,7 @@ Display Warden 应该能被每个人使用，包括只用键盘、使用屏幕�
 - **更少的意外：** 关闭 **显示通知** 后，Display Warden 会静默工作，只在出问题时才出声。
 - **命令行：** `--save` 和 `--restore` 可以放到快捷方式、热键或宏键上，这样完全不需要托盘图标。
 - **语言：** 程序会跟随 Windows 的显示语言；窗口中的语言菜单或 `--lang` 可以选择另一种。
-- **不打开窗口安装：** `DisplayWarden-setup.exe --quiet` 使用默认设置安装，`uninstall.exe --uninstall --quiet` 移除它（见 README）。
+- **不打开窗口安装：** `DisplayWarden-<version>-setup.exe --quiet` 使用默认设置安装，`uninstall.exe --uninstall --quiet` 移除它（见 README）。
 
 ## 已知的局限
 

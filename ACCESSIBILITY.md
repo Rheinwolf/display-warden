@@ -58,7 +58,7 @@ checked claim of conformance.
   tray icon is not needed at all.
 - **Languages:** the program follows the Windows display language; the language menu in the window or
   `--lang` picks another one.
-- **Installing without the window:** `DisplayWarden-setup.exe --quiet` installs with the default
+- **Installing without the window:** `DisplayWarden-<version>-setup.exe --quiet` installs with the default
   settings, `uninstall.exe --uninstall --quiet` removes it (see the README).
 
 ## Known limits

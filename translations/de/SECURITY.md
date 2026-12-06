@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 6f4389b960242627 -->
+<!-- translation: SECURITY.md cb1d2cc008419ec7 -->
 # Sicherheitsrichtlinie
 
 <!-- languages -->
@@ -39,7 +39,7 @@ Es ist eine einzige exe, die mit deinen normalen Benutzerrechten läuft. Es frag
 
 ## Was das Setup tut
 
-`DisplayWarden-setup.exe` trägt das Programm in sich und installiert es nur für dein Windows-Konto:
+`DisplayWarden-<version>-setup.exe` trägt das Programm in sich und installiert es nur für dein Windows-Konto:
 
 - Es kopiert `DisplayWarden.exe` und sich selbst als `uninstall.exe` nach `%LOCALAPPDATA%\Programs\Display Warden`
   oder in den Ordner, den du wählst (ein Ordner auf einem Laufwerk mit Buchstaben; Netzwerkpfade, `..` und
@@ -84,15 +84,15 @@ Es ist eine einzige exe, die mit deinen normalen Benutzerrechten läuft. Es frag
 ## Die Programme sind nicht signiert
 
 Code-Signierung kostet jedes Jahr Geld, darum sind weder das Setup noch die exe signiert und Windows
-SmartScreen warnt eventuell. Jedes Release nennt die SHA256-Prüfsummen des Setups, der exe und des Zips,
+SmartScreen warnt eventuell. Jedes Release nennt die SHA256-Prüfsummen des Setups und der portablen exe,
 gebaut von GitHub Actions aus dem Code in diesem Repository. Um deinen Download zu prüfen, in PowerShell:
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-Das Ergebnis muss mit der Zeile für `DisplayWarden-setup.exe` im Release übereinstimmen (für die exe
-allein: `DisplayWarden.exe`).
+Das Ergebnis muss mit der Zeile für `DisplayWarden-<version>-setup.exe` im Release übereinstimmen (für die exe
+allein: `DisplayWarden-<version>-portable.exe`).
 
 ## Was im Log steht
 

@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
+<!-- translation: ACCESSIBILITY.md 612d6b4b7deaa52f -->
 # Accessibilità
 
 <!-- languages -->
@@ -66,7 +66,7 @@ obiettivo, non una dichiarazione di conformità verificata.
   tastiera o un tasto macro, così l'icona nell'area di notifica non serve affatto.
 - **Lingue:** il programma segue la lingua di visualizzazione di Windows; il menu delle lingue nella
   finestra o `--lang` ne sceglie un'altra.
-- **Installare senza finestra:** `DisplayWarden-setup.exe --quiet` installa con le impostazioni predefinite,
+- **Installare senza finestra:** `DisplayWarden-<version>-setup.exe --quiet` installa con le impostazioni predefinite,
   `uninstall.exe --uninstall --quiet` lo rimuove (vedi il README).
 
 ## Limiti noti

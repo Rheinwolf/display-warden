@@ -1,4 +1,4 @@
-<!-- translation: README.md 223a9620a7908f14 -->
+<!-- translation: README.md 08ad73af119cb583 -->
 <img src="../../res/app.ico" width="64" alt="Ikona Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > To tłumaczenie powstało z pomocą AI. Obowiązujący jest [angielski oryginał](../../README.md).
 
-**Version 0.2.0** · licencja MIT · [Dziennik zmian](../../CHANGELOG.md) · [Bezpieczeństwo](SECURITY.md) · [Współpraca](CONTRIBUTING.md) · [Dostępność](ACCESSIBILITY.md) · [Wiki](../../wiki/pl/Home-pl.md)
+**Version 0.2.1** · licencja MIT · [Dziennik zmian](../../CHANGELOG.md) · [Bezpieczeństwo](SECURITY.md) · [Współpraca](CONTRIBUTING.md) · [Dostępność](ACCESSIBILITY.md) · [Wiki](../../wiki/pl/Home-pl.md)
 
 Mały program dla obszaru powiadomień Windows, który zapamiętuje układ twoich ekranów, razem z duplikowaniem,
 i przywraca go, gdy wyłączony wcześniej monitor lub telewizor znów się włączy.
@@ -36,7 +36,7 @@ ponownie. Jeśli chcesz, żeby Windows w ogóle niczego nie zauważył, zobacz
 
 ## Jak z tego korzystać
 
-1. Pobierz `DisplayWarden-setup.exe` z [najnowszego wydania](https://github.com/Rheinwolf/display-warden/releases/latest).
+1. Pobierz `DisplayWarden-<version>-setup.exe` z [najnowszego wydania](https://github.com/Rheinwolf/display-warden/releases/latest).
    Windows SmartScreen może ostrzec, bo program nie ma podpisu kodu: wybierz
    **Więcej informacji → Uruchom mimo to**. W wydaniu podane są sumy kontrolne SHA256, więc możesz
    sprawdzić, że pobrany plik jest tym zbudowanym z tego repozytorium (zobacz [SECURITY.md](SECURITY.md)).
@@ -50,7 +50,7 @@ ponownie. Jeśli chcesz, żeby Windows w ogóle niczego nie zauważył, zobacz
 
 <img src="../../docs/setup.png" width="480" alt="Instalator: folder instalacji, przełączniki Uruchamiaj z Windows, Skrót w menu Start i Skrót na pulpicie oraz przycisk Instaluj">
 
-Możesz też pominąć instalator: `DisplayWarden.exe` z tego samego wydania to sam program. Umieść go w
+Możesz też pominąć instalator: `DisplayWarden-<version>-portable.exe` z tego samego wydania to sam program. Umieść go w
 folderze, który zostanie na miejscu, na przykład `C:\Tools`, i uruchom; **Uruchamiaj z Windows** jest
 wtedy przełącznikiem w oknie.
 
@@ -119,7 +119,7 @@ przełożony do innego portu liczy się jako inny ekran: po przepięciu kabli za
 | `DisplayWarden.exe --restore` | Raz ustawia zapisany układ i kończy działanie (kod wyjścia 0 = gotowe). |
 | `DisplayWarden.exe --lang de` | Uruchamia się w innym języku niż język Windows (lub wybrany w oknie). |
 | `DisplayWarden.exe --autostart` | Uruchamia się w obszarze powiadomień bez otwierania okna. Używa tego **Uruchamiaj z Windows**. |
-| `DisplayWarden-setup.exe --quiet` | Instaluje bez okna (kod wyjścia 0 = gotowe). W razie potrzeby dodaj `--dir <folder>`, `--no-startup`, `--no-menu`, `--desktop` lub `--lang <kod>`. |
+| `DisplayWarden-<version>-setup.exe --quiet` | Instaluje bez okna (kod wyjścia 0 = gotowe). W razie potrzeby dodaj `--dir <folder>`, `--no-startup`, `--no-menu`, `--desktop` lub `--lang <kod>`. |
 | `uninstall.exe --uninstall --quiet` | W folderze instalacji: usuwa Display Warden bez okna. Dodaj `--purge`, aby usunąć także zapisany układ i dziennik. |
 
 ## Zupełnie bez oprogramowania

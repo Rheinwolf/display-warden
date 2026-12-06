@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
+<!-- translation: ACCESSIBILITY.md 612d6b4b7deaa52f -->
 # Доступность
 
 <!-- languages -->
@@ -63,7 +63,7 @@ Display Warden должен быть доступен каждому: и тол�
   тогда значок в области уведомлений вообще не нужен.
 - **Языки:** программа следует языку интерфейса Windows; другой язык выбирается в меню языка в окне или
   параметром `--lang`.
-- **Установка без окна:** `DisplayWarden-setup.exe --quiet` устанавливает с настройками по умолчанию,
+- **Установка без окна:** `DisplayWarden-<version>-setup.exe --quiet` устанавливает с настройками по умолчанию,
   `uninstall.exe --uninstall --quiet` удаляет (см. README).
 
 ## Известные ограничения

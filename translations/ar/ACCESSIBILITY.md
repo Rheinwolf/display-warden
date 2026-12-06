@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
+<!-- translation: ACCESSIBILITY.md 612d6b4b7deaa52f -->
 # إمكانية الوصول
 
 <!-- languages -->
@@ -40,7 +40,7 @@
 - **مفاجآت أقل:** عند إيقاف **إظهار الإشعارات** يعمل Display Warden بصمت ولا يتكلم إلا عند حدوث خطأ.
 - **سطر الأوامر:** يمكن وضع `--save` و`--restore` على اختصار أو مفتاح سريع أو مفتاح ماكرو، فلا حاجة إلى أيقونة شريط المهام إطلاقًا.
 - **اللغات:** يتبع البرنامج لغة العرض في Windows؛ وقائمة اللغة في النافذة أو `--lang` يختار لغة أخرى.
-- **التثبيت بلا نافذة:** `DisplayWarden-setup.exe --quiet` يثبّت بالإعدادات الافتراضية، و`uninstall.exe --uninstall --quiet` يزيله (انظر README).
+- **التثبيت بلا نافذة:** `DisplayWarden-<version>-setup.exe --quiet` يثبّت بالإعدادات الافتراضية، و`uninstall.exe --uninstall --quiet` يزيله (انظر README).
 
 ## الحدود المعروفة
 

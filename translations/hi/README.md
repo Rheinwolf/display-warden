@@ -1,4 +1,4 @@
-<!-- translation: README.md 223a9620a7908f14 -->
+<!-- translation: README.md 08ad73af119cb583 -->
 <img src="../../res/app.ico" width="64" alt="Display Warden का आइकन">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > यह अनुवाद AI की मदद से बनाया गया है। प्रामाणिक संस्करण [अंग्रेज़ी मूल](../../README.md) है।
 
-**Version 0.2.0** · MIT लाइसेंस · [Changelog](../../CHANGELOG.md) · [सुरक्षा](SECURITY.md) · [योगदान](CONTRIBUTING.md) · [एक्सेसिबिलिटी](ACCESSIBILITY.md) · [विकी](../../wiki/hi/Home-hi.md)
+**Version 0.2.1** · MIT लाइसेंस · [Changelog](../../CHANGELOG.md) · [सुरक्षा](SECURITY.md) · [योगदान](CONTRIBUTING.md) · [एक्सेसिबिलिटी](ACCESSIBILITY.md) · [विकी](../../wiki/hi/Home-hi.md)
 
 Windows के लिए एक छोटा ट्रे प्रोग्राम, जो आपके डिस्प्ले का लेआउट (मिररिंग समेत) याद रखता है और बंद किया हुआ
 मॉनिटर या टीवी दोबारा चालू होते ही उसे वापस लगा देता है।
@@ -34,7 +34,7 @@ Windows के लिए एक छोटा ट्रे प्रोग्र�
 
 ## इसे कैसे इस्तेमाल करें
 
-1. [नवीनतम रिलीज़](https://github.com/Rheinwolf/display-warden/releases/latest) से `DisplayWarden-setup.exe` डाउनलोड करें।
+1. [नवीनतम रिलीज़](https://github.com/Rheinwolf/display-warden/releases/latest) से `DisplayWarden-<version>-setup.exe` डाउनलोड करें।
    Windows SmartScreen चेतावनी दे सकता है क्योंकि प्रोग्राम पर कोड-साइन नहीं है: **अधिक जानकारी → फिर भी चलाएँ**
    चुनें। रिलीज़ में SHA256 चेकसम दिए गए हैं, ताकि आप जाँच सकें कि आपका डाउनलोड इसी रिपॉज़िटरी से बना है
    (देखें [SECURITY.md](SECURITY.md))।
@@ -48,7 +48,7 @@ Windows के लिए एक छोटा ट्रे प्रोग्र�
 
 <img src="../../docs/setup.png" width="480" alt="सेटअप: इंस्टॉल फ़ोल्डर, स्विच Windows के साथ शुरू करें, Start मेनू में एंट्री और डेस्कटॉप शॉर्टकट, और इंस्टॉल करें बटन">
 
-आप सेटअप छोड़ भी सकते हैं: उसी रिलीज़ की `DisplayWarden.exe` अकेला प्रोग्राम है। उसे किसी ऐसे फ़ोल्डर में रखें जो बना रहे,
+आप सेटअप छोड़ भी सकते हैं: उसी रिलीज़ की `DisplayWarden-<version>-portable.exe` अकेला प्रोग्राम है। उसे किसी ऐसे फ़ोल्डर में रखें जो बना रहे,
 जैसे `C:\Tools`, और चलाएँ; तब **Windows के साथ शुरू करें** विंडो में एक स्विच है।
 
 इसके बाद:
@@ -112,7 +112,7 @@ Windows के लिए एक छोटा ट्रे प्रोग्र�
 | `DisplayWarden.exe --restore` | सेव किया हुआ लेआउट एक बार लगाती है और बंद हो जाती है (एग्ज़िट कोड 0 = हो गया)। |
 | `DisplayWarden.exe --lang de` | Windows की भाषा से अलग भाषा में शुरू करती है (या उस भाषा में जो विंडो में चुनी गई हो)। |
 | `DisplayWarden.exe --autostart` | विंडो खोले बिना अधिसूचना क्षेत्र में शुरू होती है। **Windows के साथ शुरू करें** यही इस्तेमाल करता है। |
-| `DisplayWarden-setup.exe --quiet` | बिना विंडो के इंस्टॉल करती है (एग्ज़िट कोड 0 = हो गया)। ज़रूरत हो तो `--dir <फ़ोल्डर>`, `--no-startup`, `--no-menu`, `--desktop` या `--lang <कोड>` जोड़ें। |
+| `DisplayWarden-<version>-setup.exe --quiet` | बिना विंडो के इंस्टॉल करती है (एग्ज़िट कोड 0 = हो गया)। ज़रूरत हो तो `--dir <फ़ोल्डर>`, `--no-startup`, `--no-menu`, `--desktop` या `--lang <कोड>` जोड़ें। |
 | `uninstall.exe --uninstall --quiet` | इंस्टॉल फ़ोल्डर में: बिना विंडो के Display Warden हटाती है। सेव किया हुआ लेआउट और लॉग भी मिटाने के लिए `--purge` जोड़ें। |
 
 ## बिना किसी सॉफ़्टवेयर के

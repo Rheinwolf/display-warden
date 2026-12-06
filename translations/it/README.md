@@ -1,4 +1,4 @@
-<!-- translation: README.md 223a9620a7908f14 -->
+<!-- translation: README.md 08ad73af119cb583 -->
 <img src="../../res/app.ico" width="64" alt="Icona di Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Questa traduzione è stata realizzata con l'aiuto dell'IA. Fa fede l'[originale inglese](../../README.md).
 
-**Version 0.2.0** · Licenza MIT · [Changelog](../../CHANGELOG.md) · [Sicurezza](SECURITY.md) · [Contribuire](CONTRIBUTING.md) · [Accessibilità](ACCESSIBILITY.md) · [Wiki](../../wiki/it/Home-it.md)
+**Version 0.2.1** · Licenza MIT · [Changelog](../../CHANGELOG.md) · [Sicurezza](SECURITY.md) · [Contribuire](CONTRIBUTING.md) · [Accessibilità](ACCESSIBILITY.md) · [Wiki](../../wiki/it/Home-it.md)
 
 Un piccolo programma per l'area di notifica di Windows che ricorda la disposizione dei tuoi schermi,
 duplicazione compresa, e la rimette a posto quando un monitor o un televisore spento torna acceso.
@@ -37,7 +37,7 @@ imposta di nuovo la disposizione salvata. Se vuoi che Windows non se ne accorga 
 
 ## Come si usa
 
-1. Scarica `DisplayWarden-setup.exe` dall'[ultima release](https://github.com/Rheinwolf/display-warden/releases/latest).
+1. Scarica `DisplayWarden-<version>-setup.exe` dall'[ultima release](https://github.com/Rheinwolf/display-warden/releases/latest).
    Windows SmartScreen potrebbe avvisarti perché il programma non è firmato: scegli
    **Ulteriori informazioni → Esegui comunque**. La release riporta i checksum SHA256, così puoi
    verificare che il tuo download sia quello costruito da questo repository (vedi [SECURITY.md](SECURITY.md)).
@@ -51,7 +51,7 @@ imposta di nuovo la disposizione salvata. Se vuoi che Windows non se ne accorga 
 
 <img src="../../docs/setup.png" width="480" alt="Il setup: la cartella di installazione, gli interruttori Avvia con Windows, Voce nel menu Start e Collegamento sul desktop, e il pulsante Installa">
 
-Puoi anche saltare il setup: `DisplayWarden.exe` della stessa release è il programma da solo. Mettilo in
+Puoi anche saltare il setup: `DisplayWarden-<version>-portable.exe` della stessa release è il programma da solo. Mettilo in
 una cartella che resta dov'è, per esempio `C:\Tools`, e avvialo; **Avvia con Windows** è allora un
 interruttore nella finestra.
 
@@ -121,7 +121,7 @@ dopo aver cambiato i collegamenti.
 | `DisplayWarden.exe --restore` | Imposta una volta la disposizione salvata ed esce (codice di uscita 0 = fatto). |
 | `DisplayWarden.exe --lang de` | Si avvia in una lingua diversa da quella di Windows (o da quella scelta nella finestra). |
 | `DisplayWarden.exe --autostart` | Si avvia nell'area di notifica senza aprire la finestra. **Avvia con Windows** usa questo. |
-| `DisplayWarden-setup.exe --quiet` | Installa senza finestra (codice di uscita 0 = fatto). Aggiungi `--dir <cartella>`, `--no-startup`, `--no-menu`, `--desktop` o `--lang <codice>` se serve. |
+| `DisplayWarden-<version>-setup.exe --quiet` | Installa senza finestra (codice di uscita 0 = fatto). Aggiungi `--dir <cartella>`, `--no-startup`, `--no-menu`, `--desktop` o `--lang <codice>` se serve. |
 | `uninstall.exe --uninstall --quiet` | Nella cartella di installazione: rimuove Display Warden senza finestra. Aggiungi `--purge` per eliminare anche la disposizione salvata e il log. |
 
 ## Senza alcun software

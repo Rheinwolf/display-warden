@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
+<!-- translation: CONTRIBUTING.md 6dc0f0f6e7b44021 -->
 # Contribuer
 
 <!-- languages -->
@@ -19,7 +19,7 @@ Ouvrez un [ticket](https://github.com/Rheinwolf/display-warden/issues/new/choose
 **Bug report** et indiquez :
 
 - la version de Display Warden (à côté du titre dans la fenêtre, ou survolez l'icône de la zone de notification),
-- si vous l'avez installé avec l'installateur ou si vous utilisez `DisplayWarden.exe` seul,
+- si vous l'avez installé avec l'installateur ou si vous utilisez `DisplayWarden-<version>-portable.exe` seul,
 - votre version de Windows et votre carte graphique,
 - vos écrans et la façon dont ils sont branchés (par exemple « moniteur 4K en DisplayPort, téléviseur via un récepteur AV en HDMI »),
 - ce que vous avez fait, ce qui s'est passé et ce que vous attendiez ; une capture d'écran aide quand quelque chose s'affiche mal,
@@ -134,8 +134,9 @@ Chaque commit sur `main` est une nouvelle version, et chaque version reçoit tou
 GitHub Actions ([`release.yml`](../../.github/workflows/release.yml)) :
 
 - **Release :** les vérifications s'exécutent, les programmes sont construits, le tag `vX.Y.Z` et la release sont
-  créés avec la section de cette version du `CHANGELOG.md` comme notes, avec l'installateur, l'exe, un zip et
-  leurs sommes de contrôle SHA256. Une section manquante dans le changelog fait échouer la release.
+  créés avec la section de cette version du `CHANGELOG.md` comme notes, avec
+  `DisplayWarden-X.Y.Z-setup.exe`, `DisplayWarden-X.Y.Z-portable.exe` et leurs sommes de contrôle SHA256.
+  Une section manquante dans le changelog fait échouer la release.
 - **Package :** la version X.Y.Z du paquet npm `@rheinwolf/display-warden` sur GitHub Packages, avec le
   code source de ce tag, l'exe et l'installateur de sa release. Les versions manquantes y sont ajoutées, rien n'est
   jamais supprimé.

@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
+<!-- translation: ACCESSIBILITY.md 612d6b4b7deaa52f -->
 # Toegankelijkheid
 
 <!-- languages -->
@@ -65,7 +65,7 @@ doel, geen gecontroleerde verklaring van conformiteit.
   zodat het pictogram in het systeemvak helemaal niet nodig is.
 - **Talen:** het programma volgt de weergavetaal van Windows; het taalmenu in het venster of `--lang` kiest
   een andere.
-- **Installeren zonder venster:** `DisplayWarden-setup.exe --quiet` installeert met de standaardinstellingen,
+- **Installeren zonder venster:** `DisplayWarden-<version>-setup.exe --quiet` installeert met de standaardinstellingen,
   `uninstall.exe --uninstall --quiet` verwijdert het (zie de README).
 
 ## Bekende beperkingen

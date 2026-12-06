@@ -1,4 +1,4 @@
-<!-- translation: README.md 223a9620a7908f14 -->
+<!-- translation: README.md 08ad73af119cb583 -->
 <img src="../../res/app.ico" width="64" alt="Icône de Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Cette traduction a été réalisée avec l'aide de l'IA. L'[original anglais](../../README.md) fait foi.
 
-**Version 0.2.0** · Licence MIT · [Journal des modifications](../../CHANGELOG.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md) · [Accessibilité](ACCESSIBILITY.md) · [Wiki](../../wiki/fr/Home-fr.md)
+**Version 0.2.1** · Licence MIT · [Journal des modifications](../../CHANGELOG.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md) · [Accessibilité](ACCESSIBILITY.md) · [Wiki](../../wiki/fr/Home-fr.md)
 
 Un petit programme pour la zone de notification de Windows qui mémorise la disposition de vos écrans,
 duplication comprise, et la remet en place dès qu'un moniteur ou un téléviseur éteint se rallume.
@@ -37,7 +37,7 @@ retour, il remet la disposition enregistrée. Si vous voulez que Windows ne rema
 
 ## Comment l'utiliser
 
-1. Téléchargez `DisplayWarden-setup.exe` depuis la [dernière version](https://github.com/Rheinwolf/display-warden/releases/latest).
+1. Téléchargez `DisplayWarden-<version>-setup.exe` depuis la [dernière version](https://github.com/Rheinwolf/display-warden/releases/latest).
    Windows SmartScreen peut vous avertir, car le programme n'est pas signé : choisissez
    **Informations complémentaires → Exécuter quand même**. La version publiée indique les sommes de contrôle
    SHA256, pour que vous puissiez vérifier que votre téléchargement est bien celui construit à
@@ -53,7 +53,7 @@ retour, il remet la disposition enregistrée. Si vous voulez que Windows ne rema
 
 <img src="../../docs/setup.png" width="480" alt="L'installateur : le dossier d'installation, les interrupteurs Démarrer avec Windows, Entrée dans le menu Démarrer et Raccourci sur le Bureau, et le bouton Installer">
 
-Vous pouvez aussi vous passer de l'installateur : `DisplayWarden.exe`, de la même version publiée, est le
+Vous pouvez aussi vous passer de l'installateur : `DisplayWarden-<version>-portable.exe`, de la même version publiée, est le
 programme seul. Placez-le dans un dossier qui ne bouge pas, par exemple `C:\Tools`, et lancez-le ;
 **Démarrer avec Windows** est alors un interrupteur de la fenêtre.
 
@@ -124,7 +124,7 @@ disposition après avoir rebranché.
 | `DisplayWarden.exe --restore` | Applique une fois la disposition enregistrée et se ferme (code de sortie 0 = terminé). |
 | `DisplayWarden.exe --lang de` | Démarre dans une autre langue que celle de Windows (ou que celle choisie dans la fenêtre). |
 | `DisplayWarden.exe --autostart` | Démarre dans la zone de notification sans ouvrir la fenêtre. **Démarrer avec Windows** utilise cette option. |
-| `DisplayWarden-setup.exe --quiet` | Installe sans fenêtre (code de sortie 0 = terminé). Ajoutez au besoin `--dir <dossier>`, `--no-startup`, `--no-menu`, `--desktop` ou `--lang <code>`. |
+| `DisplayWarden-<version>-setup.exe --quiet` | Installe sans fenêtre (code de sortie 0 = terminé). Ajoutez au besoin `--dir <dossier>`, `--no-startup`, `--no-menu`, `--desktop` ou `--lang <code>`. |
 | `uninstall.exe --uninstall --quiet` | Dans le dossier d'installation : supprime Display Warden sans fenêtre. Ajoutez `--purge` pour supprimer aussi la disposition enregistrée et le journal. |
 
 ## Sans aucun logiciel

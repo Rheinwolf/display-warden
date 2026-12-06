@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 6f4389b960242627 -->
+<!-- translation: SECURITY.md cb1d2cc008419ec7 -->
 # سياسة الأمان
 
 <!-- languages -->
@@ -32,7 +32,7 @@
 
 ## ماذا يفعل برنامج الإعداد
 
-يحمل `DisplayWarden-setup.exe` البرنامج بداخله ويثبّته لحساب Windows الخاص بك فقط:
+يحمل `DisplayWarden-<version>-setup.exe` البرنامج بداخله ويثبّته لحساب Windows الخاص بك فقط:
 
 - ينسخ `DisplayWarden.exe` ونفسه باسم `uninstall.exe` إلى `%LOCALAPPDATA%\Programs\Display Warden` أو إلى المجلد الذي تختاره (مجلد على قرص له حرف؛ تُرفض مسارات الشبكة و`..` والأحرف الغريبة). يُغلَق أولًا أي Display Warden قيد التشغيل، ويُكتب البرنامج الجديد بجوار القديم ثم يأخذ اسمه، فلا يترك تحديث فاشل نصف برنامج أبدًا.
 - يكتب الإدخال الخاص بـ **الإعدادات ← التطبيقات** تحت `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\DisplayWarden`، وإدخال التشغيل التلقائي إن أردته، والاختصارات التي اخترتها. لا شيء خارج مجلدات المستخدم الخاصة بك وسجلّه (registry).
@@ -51,13 +51,13 @@
 
 ## البرامج غير موقّعة رقميًا
 
-التوقيع الرقمي للشيفرة يكلّف مالًا كل سنة، لذا فلا برنامج الإعداد ولا ملف exe موقّع، وقد يحذّرك Windows SmartScreen. يذكر كل إصدار المجاميع الاختبارية SHA256 لبرنامج الإعداد ولملف exe ولملف zip، بُنيت بواسطة GitHub Actions من الشيفرة الموجودة في هذا المستودع. للتحقق مما نزّلته، في PowerShell:
+التوقيع الرقمي للشيفرة يكلّف مالًا كل سنة، لذا فلا برنامج الإعداد ولا ملف exe موقّع، وقد يحذّرك Windows SmartScreen. يذكر كل إصدار المجاميع الاختبارية SHA256 لبرنامج الإعداد ولملف exe المحمول، بُنيت بواسطة GitHub Actions من الشيفرة الموجودة في هذا المستودع. للتحقق مما نزّلته، في PowerShell:
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-يجب أن تكون النتيجة مطابقة للسطر الخاص بـ `DisplayWarden-setup.exe` في الإصدار (وبالنسبة إلى ملف exe وحده: `DisplayWarden.exe`).
+يجب أن تكون النتيجة مطابقة للسطر الخاص بـ `DisplayWarden-<version>-setup.exe` في الإصدار (وبالنسبة إلى ملف exe وحده: `DisplayWarden-<version>-portable.exe`).
 
 ## ما الذي يحتويه السجل
 

@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 6f4389b960242627 -->
+<!-- translation: SECURITY.md cb1d2cc008419ec7 -->
 # নিরাপত্তা নীতি
 
 <!-- languages -->
@@ -39,7 +39,7 @@
 
 ## সেটআপ কী করে
 
-`DisplayWarden-setup.exe` প্রোগ্রামটি নিজের ভেতরে বহন করে এবং শুধু আপনার Windows অ্যাকাউন্টের জন্য ইনস্টল করে:
+`DisplayWarden-<version>-setup.exe` প্রোগ্রামটি নিজের ভেতরে বহন করে এবং শুধু আপনার Windows অ্যাকাউন্টের জন্য ইনস্টল করে:
 
 - এটি `DisplayWarden.exe` এবং নিজেকে `uninstall.exe` নামে `%LOCALAPPDATA%\Programs\Display Warden`-এ বা আপনার বেছে নেওয়া
   ফোল্ডারে কপি করে (অক্ষরওয়ালা ড্রাইভের ফোল্ডার; নেটওয়ার্ক পাথ, `..` ও অদ্ভুত অক্ষর নেওয়া হয় না)। চলমান Display Warden আগে বন্ধ করা হয়,
@@ -75,14 +75,14 @@
 ## প্রোগ্রামগুলো কোড-সাইন করা নয়
 
 কোড সাইনিংয়ে প্রতি বছর টাকা লাগে, তাই সেটআপ বা exe কোনোটিই সাইন করা নয় এবং Windows SmartScreen সতর্ক করতে পারে।
-প্রতিটি রিলিজে সেটআপ, exe ও zip-এর SHA256 চেকসাম দেওয়া থাকে, যা GitHub Actions এই রিপোজিটরির কোড থেকে বানিয়েছে।
+প্রতিটি রিলিজে সেটআপ ও পোর্টেবল exe-এর SHA256 চেকসাম দেওয়া থাকে, যা GitHub Actions এই রিপোজিটরির কোড থেকে বানিয়েছে।
 আপনার ডাউনলোড যাচাই করতে, PowerShell-এ:
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-ফলাফল রিলিজের `DisplayWarden-setup.exe`-র লাইনের সঙ্গে মিলতে হবে (শুধু exe-র জন্য: `DisplayWarden.exe`)।
+ফলাফল রিলিজের `DisplayWarden-<version>-setup.exe`-র লাইনের সঙ্গে মিলতে হবে (শুধু exe-র জন্য: `DisplayWarden-<version>-portable.exe`)।
 
 ## লগে কী থাকে
 

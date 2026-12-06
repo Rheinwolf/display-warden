@@ -1,4 +1,4 @@
-<!-- translation: README.md 223a9620a7908f14 -->
+<!-- translation: README.md 08ad73af119cb583 -->
 <img src="../../res/app.ico" width="64" alt="Icono de Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Esta traducción se hizo con ayuda de IA. El [original en inglés](../../README.md) es el que vale.
 
-**Version 0.2.0** · Licencia MIT · [Changelog](../../CHANGELOG.md) · [Seguridad](SECURITY.md) · [Colaborar](CONTRIBUTING.md) · [Accesibilidad](ACCESSIBILITY.md) · [Wiki](../../wiki/es/Home-es.md)
+**Version 0.2.1** · Licencia MIT · [Changelog](../../CHANGELOG.md) · [Seguridad](SECURITY.md) · [Colaborar](CONTRIBUTING.md) · [Accesibilidad](ACCESSIBILITY.md) · [Wiki](../../wiki/es/Home-es.md)
 
 Un pequeño programa de la bandeja del sistema para Windows que recuerda la distribución de tus pantallas,
 duplicación incluida, y la vuelve a poner cuando un monitor o un televisor que estaba apagado se enciende de nuevo.
@@ -36,7 +36,7 @@ Si quieres que Windows ni siquiera se entere, consulta [Sin ningún software](#s
 
 ## Cómo usarlo
 
-1. Descarga `DisplayWarden-setup.exe` del [último release](https://github.com/Rheinwolf/display-warden/releases/latest).
+1. Descarga `DisplayWarden-<version>-setup.exe` del [último release](https://github.com/Rheinwolf/display-warden/releases/latest).
    Windows SmartScreen puede avisarte porque el programa no está firmado: elige
    **Más información → Ejecutar de todas formas**. El release indica las sumas de comprobación SHA256,
    para que puedas verificar que tu descarga es la compilada a partir de este repositorio (consulta [SECURITY.md](SECURITY.md)).
@@ -50,7 +50,7 @@ Si quieres que Windows ni siquiera se entere, consulta [Sin ningún software](#s
 
 <img src="../../docs/setup.png" width="480" alt="El instalador: la carpeta de instalación, los interruptores Iniciar con Windows, Entrada en el menú Inicio y Acceso directo en el escritorio, y el botón Instalar">
 
-También puedes saltarte el instalador: `DisplayWarden.exe`, del mismo release, es el programa solo. Ponlo en
+También puedes saltarte el instalador: `DisplayWarden-<version>-portable.exe`, del mismo release, es el programa solo. Ponlo en
 una carpeta que se quede ahí, por ejemplo `C:\Tools`, y ejecútalo; **Iniciar con Windows** es entonces un
 interruptor de la ventana.
 
@@ -118,7 +118,7 @@ pantalla cambiada a otro puerto cuenta como una pantalla distinta: guarda la dis
 | `DisplayWarden.exe --restore` | Restablece la distribución guardada una vez y se cierra (código de salida 0 = hecho). |
 | `DisplayWarden.exe --lang de` | Se inicia en un idioma distinto al de Windows (o al elegido en la ventana). |
 | `DisplayWarden.exe --autostart` | Se inicia en el área de notificación sin abrir la ventana. **Iniciar con Windows** usa esto. |
-| `DisplayWarden-setup.exe --quiet` | Instala sin ventana (código de salida 0 = hecho). Añade `--dir <carpeta>`, `--no-startup`, `--no-menu`, `--desktop` o `--lang <código>` según haga falta. |
+| `DisplayWarden-<version>-setup.exe --quiet` | Instala sin ventana (código de salida 0 = hecho). Añade `--dir <carpeta>`, `--no-startup`, `--no-menu`, `--desktop` o `--lang <código>` según haga falta. |
 | `uninstall.exe --uninstall --quiet` | En la carpeta de instalación: quita Display Warden sin ventana. Añade `--purge` para borrar también la distribución guardada y el registro. |
 
 ## Sin ningún software

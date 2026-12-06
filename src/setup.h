@@ -7,6 +7,9 @@
  *
  *     DisplayWarden-setup.exe [--quiet] [--dir <folder>] [--no-startup] [--no-menu] [--desktop] [--lang <code>]
  *     uninstall.exe --uninstall [--quiet] [--purge]
+ *
+ * An update keeps what the installed version has (start with Windows, Start menu entry, desktop
+ * shortcut); the options still win. The release names the file DisplayWarden-<version>-setup.exe.
  */
 #ifndef DW_SETUP_H
 #define DW_SETUP_H

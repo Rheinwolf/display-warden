@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
+<!-- translation: ACCESSIBILITY.md 612d6b4b7deaa52f -->
 # Aksesibilitas
 
 <!-- languages -->
@@ -63,7 +63,7 @@ klaim kesesuaian yang sudah diperiksa.
   sehingga ikon di area pemberitahuan tidak diperlukan sama sekali.
 - **Bahasa:** program mengikuti bahasa tampilan Windows; menu bahasa di jendela atau `--lang` memilih
   bahasa lain.
-- **Memasang tanpa jendela:** `DisplayWarden-setup.exe --quiet` memasang dengan pengaturan bawaan,
+- **Memasang tanpa jendela:** `DisplayWarden-<version>-setup.exe --quiet` memasang dengan pengaturan bawaan,
   `uninstall.exe --uninstall --quiet` menghapusnya (lihat README).
 
 ## Batasan yang diketahui

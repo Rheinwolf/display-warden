@@ -66,6 +66,7 @@ static struct {
     BOOL uninstall;            /* started as the uninstaller */
     BOOL existing;             /* an installation was found */
     wchar_t existingVersion[32];
+    BOOL hadStartup, hadMenu, hadDesktop;   /* what it has; an update keeps that */
     wchar_t dir[MAX_PATH];
     wchar_t error[512];
     int step, spin;
@@ -162,9 +163,17 @@ static void default_dir(wchar_t *out)
     out[MAX_PATH - 1] = 0;
 }
 
+static BOOL shortcut_exists(int folder)
+{
+    wchar_t base[MAX_PATH], lnk[MAX_PATH];
+    if (SHGetFolderPathW(NULL, folder, NULL, 0, base) != S_OK) return FALSE;
+    join(lnk, base, APP_NAME L".lnk");
+    return file_exists(lnk);
+}
+
 static void find_existing(void)
 {
-    wchar_t dir[MAX_PATH], exe[MAX_PATH];
+    wchar_t dir[MAX_PATH], exe[MAX_PATH], run[MAX_PATH + 40];
     g.existing = FALSE;
     g.existingVersion[0] = 0;
     if (reg_string(HKEY_CURRENT_USER, UNINST_KEY, L"InstallLocation", dir, MAX_PATH) && plain_path(dir)) {
@@ -173,6 +182,10 @@ static void find_existing(void)
         if (file_exists(exe)) {
             g.existing = TRUE;
             reg_string(HKEY_CURRENT_USER, UNINST_KEY, L"DisplayVersion", g.existingVersion, 32);
+            /* an update keeps what the user chose back then (up to 0.2.0 it went back to the defaults) */
+            g.hadStartup = reg_string(HKEY_CURRENT_USER, RUN_KEY, APP_KEY, run, MAX_PATH + 40);
+            g.hadMenu = shortcut_exists(CSIDL_PROGRAMS);
+            g.hadDesktop = shortcut_exists(CSIDL_DESKTOPDIRECTORY);
         }
         return;
     }
@@ -858,9 +871,9 @@ static BOOL create_window(HINSTANCE inst)
     HWND w = g.w;
     /* the order here is the order of the Tab key */
     g.change = ui_button(w, C_CHANGE, UB_GHOST, L"");
-    g.sw[0] = ui_switch(w, C_STARTUP, UB_SWITCH_LEFT, L"", TRUE);
-    g.sw[1] = ui_switch(w, C_MENU, UB_SWITCH_LEFT, L"", TRUE);
-    g.sw[2] = ui_switch(w, C_DESKTOP, UB_SWITCH_LEFT, L"", FALSE);
+    g.sw[0] = ui_switch(w, C_STARTUP, UB_SWITCH_LEFT, L"", g.existing ? g.hadStartup : TRUE);
+    g.sw[1] = ui_switch(w, C_MENU, UB_SWITCH_LEFT, L"", g.existing ? g.hadMenu : TRUE);
+    g.sw[2] = ui_switch(w, C_DESKTOP, UB_SWITCH_LEFT, L"", g.existing && g.hadDesktop);
     g.purge = ui_switch(w, C_PURGE, UB_SWITCH_LEFT, L"", FALSE);
     g.remove = ui_button(w, C_REMOVE, UB_GHOST, L"");
     g.primary = ui_button(w, C_PRIMARY, UB_PRIMARY, L"");
@@ -895,6 +908,8 @@ BOOL setup_preview(HINSTANCE inst, int i, const wchar_t *png)
     wcscpy(g.dir, L"C:\\Users\\You\\AppData\\Local\\Programs\\Display Warden");
     g.existing = i == 1 || i == 2 || i >= 6;
     wcscpy(g.existingVersion, i == 2 ? L"0.0.3" : DW_VERSION_W);
+    g.hadStartup = g.hadMenu = TRUE;   /* a made-up installation with the defaults */
+    g.hadDesktop = FALSE;
     g.uninstall = i >= 6;
     g.step = 1;
     g.shown = 0.55f;
@@ -961,9 +976,10 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, LPWSTR cmdline, int show)
         Job j;
         memset(&j, 0, sizeof(j));
         wcscpy(j.dir, g.dir);
-        j.startup = !has(argc, argv, L"--no-startup");
-        j.menu = !has(argc, argv, L"--no-menu");
-        j.desktop = has(argc, argv, L"--desktop");
+        /* the defaults, or what the installed version has; the options win */
+        j.startup = !has(argc, argv, L"--no-startup") && (!g.existing || g.hadStartup);
+        j.menu = !has(argc, argv, L"--no-menu") && (!g.existing || g.hadMenu);
+        j.desktop = has(argc, argv, L"--desktop") || (g.existing && g.hadDesktop);
         j.purge = has(argc, argv, L"--purge");
         if (value(argc, argv, L"--lang")) strncpy(j.lang, dw_language_code(), sizeof(j.lang) - 1);
         if (!plain_path(j.dir)) return 2;

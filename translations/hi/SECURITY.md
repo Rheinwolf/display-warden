@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 6f4389b960242627 -->
+<!-- translation: SECURITY.md cb1d2cc008419ec7 -->
 # सुरक्षा नीति
 
 <!-- languages -->
@@ -38,7 +38,7 @@
 
 ## सेटअप क्या करता है
 
-`DisplayWarden-setup.exe` प्रोग्राम को अपने अंदर लिए रहती है और उसे सिर्फ़ आपके Windows अकाउंट के लिए इंस्टॉल करती है:
+`DisplayWarden-<version>-setup.exe` प्रोग्राम को अपने अंदर लिए रहती है और उसे सिर्फ़ आपके Windows अकाउंट के लिए इंस्टॉल करती है:
 
 - यह `DisplayWarden.exe` और खुद को `uninstall.exe` के नाम से `%LOCALAPPDATA%\Programs\Display Warden` में
   या आपके चुने फ़ोल्डर में कॉपी करती है (अक्षर वाले ड्राइव का फ़ोल्डर; नेटवर्क पाथ, `..` और अजीब अक्षर नामंज़ूर कर दिए जाते हैं)।
@@ -76,14 +76,14 @@
 ## प्रोग्राम पर कोड-साइन नहीं है
 
 कोड साइनिंग पर हर साल पैसे लगते हैं, इसलिए न सेटअप साइन की गई है न exe, और Windows SmartScreen चेतावनी दे सकता है।
-हर रिलीज़ में सेटअप, exe और zip के SHA256 चेकसम दिए जाते हैं, जिन्हें GitHub Actions ने इसी रिपॉज़िटरी के कोड से बनाया है।
+हर रिलीज़ में सेटअप और पोर्टेबल exe के SHA256 चेकसम दिए जाते हैं, जिन्हें GitHub Actions ने इसी रिपॉज़िटरी के कोड से बनाया है।
 अपने डाउनलोड की जाँच के लिए, PowerShell में:
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-नतीजा रिलीज़ में `DisplayWarden-setup.exe` वाली पंक्ति जैसा ही होना चाहिए (अकेली exe के लिए: `DisplayWarden.exe`)।
+नतीजा रिलीज़ में `DisplayWarden-<version>-setup.exe` वाली पंक्ति जैसा ही होना चाहिए (अकेली exe के लिए: `DisplayWarden-<version>-portable.exe`)।
 
 ## लॉग में क्या होता है
 

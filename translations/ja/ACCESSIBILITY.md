@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
+<!-- translation: ACCESSIBILITY.md 612d6b4b7deaa52f -->
 # アクセシビリティ
 
 <!-- languages -->
@@ -40,7 +40,7 @@ Display Warden は、キーボードだけの操作、スクリーン リーダ�
 - **驚きを減らす:** **通知を表示** をオフにすると、Display Warden は静かに動作し、問題が起きたときだけ知らせます。
 - **コマンドライン:** `--save` と `--restore` は、ショートカット、ホットキー、マクロキーに割り当てられるので、タスクトレイのアイコンはまったく不要です。
 - **言語:** プログラムは Windows の表示言語に従います。ウィンドウの言語メニューか `--lang` で別の言語を選べます。
-- **ウィンドウなしでのインストール:** `DisplayWarden-setup.exe --quiet` は既定の設定でインストールし、`uninstall.exe --uninstall --quiet` は削除します (README を参照)。
+- **ウィンドウなしでのインストール:** `DisplayWarden-<version>-setup.exe --quiet` は既定の設定でインストールし、`uninstall.exe --uninstall --quiet` は削除します (README を参照)。
 
 ## 既知の制限
 

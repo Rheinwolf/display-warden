@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 6f4389b960242627 -->
+<!-- translation: SECURITY.md cb1d2cc008419ec7 -->
 # Политика безопасности
 
 <!-- languages -->
@@ -39,7 +39,7 @@ Security. Вы получите ответ как можно скорее; эт�
 
 ## Что делает программа установки
 
-`DisplayWarden-setup.exe` содержит программу внутри и устанавливает её только для вашей учётной записи Windows:
+`DisplayWarden-<version>-setup.exe` содержит программу внутри и устанавливает её только для вашей учётной записи Windows:
 
 - Она копирует `DisplayWarden.exe` и саму себя как `uninstall.exe` в `%LOCALAPPDATA%\Programs\Display Warden`
   или в выбранную вами папку (папка на диске с буквой; сетевые пути, `..` и странные символы отклоняются).
@@ -81,16 +81,16 @@ Security. Вы получите ответ как можно скорее; эт�
 ## У программ нет цифровой подписи кода
 
 Подпись кода каждый год стоит денег, поэтому ни программа установки, ни exe-файл не подписаны, и Windows
-SmartScreen может предупредить вас. В каждом релизе указаны контрольные суммы SHA256 программы установки,
-exe-файла и zip-архива, собранных GitHub Actions из кода в этом репозитории. Чтобы проверить скачанное,
+SmartScreen может предупредить вас. В каждом релизе указаны контрольные суммы SHA256 программы установки
+и портативного exe-файла, собранных GitHub Actions из кода в этом репозитории. Чтобы проверить скачанное,
 выполните в PowerShell:
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-Результат должен совпадать со строкой для `DisplayWarden-setup.exe` в релизе (для одного exe-файла:
-`DisplayWarden.exe`).
+Результат должен совпадать со строкой для `DisplayWarden-<version>-setup.exe` в релизе (для одного exe-файла:
+`DisplayWarden-<version>-portable.exe`).
 
 ## Что содержит журнал
 

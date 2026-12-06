@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
+<!-- translation: ACCESSIBILITY.md 612d6b4b7deaa52f -->
 # অ্যাক্সেসিবিলিটি
 
 <!-- languages -->
@@ -57,7 +57,7 @@ Display Warden যেন সবাই ব্যবহার করতে পা�
 - **কমান্ড লাইন:** `--save` ও `--restore` শর্টকাট, হটকি বা ম্যাক্রো কী-তে বসানো যায়, ফলে
   ট্রে আইকনের দরকারই হয় না।
 - **ভাষা:** প্রোগ্রামটি Windows-এর ডিসপ্লে ভাষা অনুসরণ করে; উইন্ডোর ভাষা মেনু বা `--lang` অন্য ভাষা বেছে নেয়।
-- **উইন্ডো ছাড়া ইনস্টল:** `DisplayWarden-setup.exe --quiet` ডিফল্ট সেটিংসে ইনস্টল করে,
+- **উইন্ডো ছাড়া ইনস্টল:** `DisplayWarden-<version>-setup.exe --quiet` ডিফল্ট সেটিংসে ইনস্টল করে,
   `uninstall.exe --uninstall --quiet` সরিয়ে দেয় (দেখুন README)।
 
 ## জানা সীমাবদ্ধতা

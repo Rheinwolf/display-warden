@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
+<!-- translation: CONTRIBUTING.md 6dc0f0f6e7b44021 -->
 # Colaborar
 
 <!-- languages -->
@@ -19,7 +19,7 @@ Abre un [issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) c
 **Bug report** e incluye:
 
 - la versión de Display Warden (junto al título en la ventana, o pasa el ratón por el icono de la bandeja),
-- si lo instalaste con el instalador o usas `DisplayWarden.exe` por su cuenta,
+- si lo instalaste con el instalador o usas `DisplayWarden-<version>-portable.exe` por su cuenta,
 - tu versión de Windows y tu tarjeta gráfica,
 - tus pantallas y cómo están conectadas (por ejemplo, «monitor 4K por DisplayPort, televisor mediante un receptor AV por HDMI»),
 - lo que hiciste, lo que pasó y lo que esperabas; una captura de pantalla ayuda cuando algo se ve mal,
@@ -134,8 +134,9 @@ Cada commit en `main` es una versión nueva, y cada versión recibe todo esto au
 Actions ([`release.yml`](../../.github/workflows/release.yml)):
 
 - **Release:** se ejecutan las comprobaciones, se compilan los programas, se crean la etiqueta `vX.Y.Z` y el release
-  con la sección de esa versión de `CHANGELOG.md` como notas, con el instalador, el exe, un zip y sus sumas de
-  comprobación SHA256. Si falta la sección del changelog, el release falla.
+  con la sección de esa versión de `CHANGELOG.md` como notas, con
+  `DisplayWarden-X.Y.Z-setup.exe`, `DisplayWarden-X.Y.Z-portable.exe` y sus sumas de comprobación SHA256.
+  Si falta la sección del changelog, el release falla.
 - **Package:** la versión X.Y.Z del paquete npm `@rheinwolf/display-warden` en GitHub Packages, con el código
   fuente de esa etiqueta y el exe y el instalador de su release. Las versiones que faltan allí se añaden; nunca se elimina
   nada.

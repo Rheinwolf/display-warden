@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
+<!-- translation: CONTRIBUTING.md 6dc0f0f6e7b44021 -->
 # コントリビュート
 
 <!-- languages -->
@@ -17,7 +17,7 @@ Issue、ディスカッション、Pull request では、[行動規範](CODE_OF_
 **Bug report** フォームで [Issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) を作成し、次の内容を書いてください。
 
 - Display Warden のバージョン (ウィンドウのタイトルの横に表示されます。またはタスクトレイのアイコンにマウスを重ねても表示されます)、
-- セットアップでインストールしたか、`DisplayWarden.exe` を単体で使っているか、
+- セットアップでインストールしたか、`DisplayWarden-<version>-portable.exe` を単体で使っているか、
 - Windows のバージョンとグラフィックスカード、
 - ディスプレイの構成と接続方法 (たとえば「4K モニターは DisplayPort、テレビは AV レシーバー経由で HDMI」)、
 - 何をしたか、何が起きたか、何を期待していたか。見た目がおかしい場合はスクリーンショットがあると助かります、
@@ -102,7 +102,7 @@ build/preview.exe --live      # the real windows, painted by Windows, must look 
 
 `main` へのコミットはすべて新しいバージョンになり、どのバージョンも GitHub Actions ([`release.yml`](../../.github/workflows/release.yml)) によって次のすべてを自動的に受け取ります。
 
-- **Release:** チェックが実行され、プログラムがビルドされ、タグ `vX.Y.Z` とリリースが作成されます。リリースノートには `CHANGELOG.md` のそのバージョンの節が使われ、セットアップ、exe、zip、それらの SHA256 チェックサムが付きます。変更履歴の節がないとリリースは失敗します。
+- **Release:** チェックが実行され、プログラムがビルドされ、タグ `vX.Y.Z` とリリースが作成されます。リリースノートには `CHANGELOG.md` のそのバージョンの節が使われ、`DisplayWarden-X.Y.Z-setup.exe`、`DisplayWarden-X.Y.Z-portable.exe`、それらの SHA256 チェックサムが付きます。変更履歴の節がないとリリースは失敗します。
 - **Package:** npm パッケージ `@rheinwolf/display-warden` の X.Y.Z バージョンが GitHub Packages に作られます。そのタグのソースと、そのリリースの exe とセットアップが含まれます。そこにないバージョンは追加され、何かが削除されることはありません。
 - **Deployment:** リリースの実行は環境 `release` へのデプロイメントで、リリースページにリンクされるため、リポジトリの *Deployments* 一覧にすべてのバージョンが表示されます。
 - **プロジェクトの項目:** Pull request は、プロジェクトの組み込みワークフロー *Auto-add to project* によって、GitHub プロジェクト *Display Warden* に追加されます。

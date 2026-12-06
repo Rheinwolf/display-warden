@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
+<!-- translation: ACCESSIBILITY.md 612d6b4b7deaa52f -->
 # Barrierefreiheit
 
 <!-- languages -->
@@ -64,7 +64,7 @@ keine geprüfte Konformitätserklärung.
   eine Makrotaste legen, dann braucht man das Symbol gar nicht.
 - **Sprachen:** Das Programm folgt der Anzeigesprache von Windows; das Sprachmenü im Fenster oder `--lang`
   wählt eine andere.
-- **Installieren ohne Fenster:** `DisplayWarden-setup.exe --quiet` installiert mit den Standardeinstellungen,
+- **Installieren ohne Fenster:** `DisplayWarden-<version>-setup.exe --quiet` installiert mit den Standardeinstellungen,
   `uninstall.exe --uninstall --quiet` entfernt es (siehe die README).
 
 ## Bekannte Grenzen

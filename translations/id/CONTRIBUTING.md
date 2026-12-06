@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
+<!-- translation: CONTRIBUTING.md 6dc0f0f6e7b44021 -->
 # Berkontribusi
 
 <!-- languages -->
@@ -19,7 +19,7 @@ Buka [issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) deng
 **Bug report** dan sertakan:
 
 - versi Display Warden (di sebelah judul di jendela, atau arahkan kursor ke ikon di area pemberitahuan),
-- apakah Anda memasangnya dengan setup atau memakai `DisplayWarden.exe` secara terpisah,
+- apakah Anda memasangnya dengan setup atau memakai `DisplayWarden-<version>-portable.exe` secara terpisah,
 - versi Windows dan kartu grafis Anda,
 - layar Anda dan cara menyambungkannya (misalnya "monitor 4K lewat DisplayPort, TV lewat receiver AV dengan HDMI"),
 - apa yang Anda lakukan, apa yang terjadi, dan apa yang Anda harapkan; tangkapan layar membantu bila ada yang tampak salah,
@@ -132,7 +132,8 @@ Setiap commit di `main` adalah versi baru, dan setiap versi mendapatkan semua in
 GitHub Actions ([`release.yml`](../../.github/workflows/release.yml)):
 
 - **Release:** pemeriksaan dijalankan, program dibangun, tag `vX.Y.Z` dan rilis dibuat dengan bagian versi
-  itu dari `CHANGELOG.md` sebagai catatan, lengkap dengan setup, exe, sebuah zip, dan checksum SHA256 semuanya.
+  itu dari `CHANGELOG.md` sebagai catatan, lengkap dengan
+  `DisplayWarden-X.Y.Z-setup.exe`, `DisplayWarden-X.Y.Z-portable.exe`, dan checksum SHA256 keduanya.
   Bagian changelog yang hilang membuat rilis gagal.
 - **Package:** versi X.Y.Z dari paket npm `@rheinwolf/display-warden` di GitHub Packages, dengan
   sumber dari tag itu serta exe dan setup dari rilisnya. Versi yang belum ada di sana ditambahkan, tidak ada yang

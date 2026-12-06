@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 6f4389b960242627 -->
+<!-- translation: SECURITY.md cb1d2cc008419ec7 -->
 # 安全政策
 
 <!-- languages -->
@@ -32,7 +32,7 @@
 
 ## 安装程序做什么
 
-`DisplayWarden-setup.exe` 把程序带在自己里面，并且只为你的 Windows 账户安装：
+`DisplayWarden-<version>-setup.exe` 把程序带在自己里面，并且只为你的 Windows 账户安装：
 
 - 它把 `DisplayWarden.exe` 和它自己（命名为 `uninstall.exe`）复制到 `%LOCALAPPDATA%\Programs\Display Warden` 或你选择的文件夹（必须是带盘符的驱动器上的文件夹；网络路径、`..` 和古怪的字符会被拒绝）。正在运行的 Display Warden 会先被关闭，新程序会先写在旧程序旁边，然后再取得它的名字，所以失败的更新绝不会留下半个程序。
 - 它把 **设置 → 应用** 所用的条目写入 `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\DisplayWarden`，需要的话还会写入开机自启动项，以及你选择的快捷方式。不会碰你自己的用户文件夹和注册表之外的任何东西。
@@ -51,13 +51,13 @@
 
 ## 这些程序没有代码签名
 
-代码签名每年都要花钱，所以安装程序和 exe 都没有签名，Windows SmartScreen 可能会发出警告。每个发布版本都会列出安装程序、exe 和 zip 的 SHA256 校验值，它们由 GitHub Actions 根据本仓库中的代码构建。要检查你的下载，请在 PowerShell 中运行：
+代码签名每年都要花钱，所以安装程序和 exe 都没有签名，Windows SmartScreen 可能会发出警告。每个发布版本都会列出安装程序和便携版 exe 的 SHA256 校验值，它们由 GitHub Actions 根据本仓库中的代码构建。要检查你的下载，请在 PowerShell 中运行：
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-结果必须与发布页面上 `DisplayWarden-setup.exe` 那一行相同（单独的 exe 则对应 `DisplayWarden.exe`）。
+结果必须与发布页面上 `DisplayWarden-<version>-setup.exe` 那一行相同（单独的 exe 则对应 `DisplayWarden-<version>-portable.exe`）。
 
 ## 日志里有什么
 

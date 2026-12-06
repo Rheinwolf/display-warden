@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.1
+- **Two downloads with clear names:** every release now carries `DisplayWarden-<version>-setup.exe`
+  (installs) and `DisplayWarden-<version>-portable.exe` (the program on its own, nothing installed),
+  plus `SHA256SUMS.txt`. At the top of the release notes a short table says what each file does. Up to
+  0.2.0 they were called `DisplayWarden-setup.exe` and `DisplayWarden.exe`; the zip with the exe and the
+  docs is gone, because the portable exe is the same program and the docs are here on GitHub. Older
+  releases keep their files as they are
+- **An update keeps your choices.** Up to 0.2.0 the setup always started with its defaults (start with
+  Windows on, Start menu entry on, desktop shortcut off), also when it updated an installation: whoever
+  had chosen otherwise lost a desktop shortcut or got the autostart back. Now the setup window and
+  `--quiet` take over what the installed version has; the options `--no-startup`, `--no-menu` and
+  `--desktop` still win. GitHub tests this on every push
+- The README, SECURITY.md, ACCESSIBILITY.md, CONTRIBUTING.md (all 16 languages) and the bug report form
+  use the new file names; `Get-FileHash .\DisplayWarden-*-setup.exe` checks the setup of any version
+- The installed program keeps its name `DisplayWarden.exe`, so the autostart entry and the shortcuts do
+  not change
+
 ## 0.2.0
 - **Display Warden tells you when it undid a change of yours, and lets you keep it.** When the layout
   changes while all screens are on the whole time (a screen rotated, another resolution, Win+P), the user

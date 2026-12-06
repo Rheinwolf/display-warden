@@ -1,4 +1,4 @@
-<!-- translation: README.md 223a9620a7908f14 -->
+<!-- translation: README.md 08ad73af119cb583 -->
 <img src="../../res/app.ico" width="64" alt="Display Warden-pictogram">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Deze vertaling is met behulp van AI gemaakt. Het [Engelse origineel](../../README.md) is leidend.
 
-**Version 0.2.0** · MIT-licentie · [Changelog](../../CHANGELOG.md) · [Beveiliging](SECURITY.md) · [Meewerken](CONTRIBUTING.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Wiki](../../wiki/nl/Home-nl.md)
+**Version 0.2.1** · MIT-licentie · [Changelog](../../CHANGELOG.md) · [Beveiliging](SECURITY.md) · [Meewerken](CONTRIBUTING.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Wiki](../../wiki/nl/Home-nl.md)
 
 Een klein programma voor het systeemvak van Windows dat de indeling van je beeldschermen onthoudt,
 spiegeling inbegrepen, en die terugzet zodra een monitor of tv die was uitgezet weer aangaat.
@@ -37,7 +37,7 @@ opgeslagen indeling opnieuw in. Wil je dat Windows het helemaal niet merkt, zie 
 
 ## Zo gebruik je het
 
-1. Download `DisplayWarden-setup.exe` uit de [nieuwste release](https://github.com/Rheinwolf/display-warden/releases/latest).
+1. Download `DisplayWarden-<version>-setup.exe` uit de [nieuwste release](https://github.com/Rheinwolf/display-warden/releases/latest).
    Windows SmartScreen waarschuwt misschien, omdat het programma niet is ondertekend: kies
    **Meer informatie → Toch uitvoeren**. In de release staan de SHA256-controlesommen, zodat je kunt
    nagaan of je download degene is die uit deze repository is gebouwd (zie [SECURITY.md](SECURITY.md)).
@@ -51,7 +51,7 @@ opgeslagen indeling opnieuw in. Wil je dat Windows het helemaal niet merkt, zie 
 
 <img src="../../docs/setup.png" width="480" alt="De setup: de installatiemap, de schakelaars Starten met Windows, Item in het Startmenu en Snelkoppeling op het bureaublad, en de knop Installeren">
 
-Je kunt de setup ook overslaan: `DisplayWarden.exe` uit dezelfde release is het programma op zichzelf. Zet
+Je kunt de setup ook overslaan: `DisplayWarden-<version>-portable.exe` uit dezelfde release is het programma op zichzelf. Zet
 het in een map die blijft, bijvoorbeeld `C:\Tools`, en start het; **Starten met Windows** is dan een
 schakelaar in het venster.
 
@@ -121,7 +121,7 @@ omsteken.
 | `DisplayWarden.exe --restore` | Zet de opgeslagen indeling één keer terug en sluit af (afsluitcode 0 = klaar). |
 | `DisplayWarden.exe --lang de` | Start in een andere taal dan die van Windows (of die in het venster is gekozen). |
 | `DisplayWarden.exe --autostart` | Start in het systeemvak zonder het venster te openen. **Starten met Windows** gebruikt dit. |
-| `DisplayWarden-setup.exe --quiet` | Installeert zonder venster (afsluitcode 0 = klaar). Voeg zo nodig `--dir <map>`, `--no-startup`, `--no-menu`, `--desktop` of `--lang <code>` toe. |
+| `DisplayWarden-<version>-setup.exe --quiet` | Installeert zonder venster (afsluitcode 0 = klaar). Voeg zo nodig `--dir <map>`, `--no-startup`, `--no-menu`, `--desktop` of `--lang <code>` toe. |
 | `uninstall.exe --uninstall --quiet` | In de installatiemap: verwijdert Display Warden zonder venster. Voeg `--purge` toe om ook de opgeslagen indeling en het log te verwijderen. |
 
 ## Helemaal zonder software

@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 6f4389b960242627 -->
+<!-- translation: SECURITY.md cb1d2cc008419ec7 -->
 # Politique de sécurité
 
 <!-- languages -->
@@ -40,7 +40,7 @@ non plus.
 
 ## Ce que fait l'installateur
 
-`DisplayWarden-setup.exe` embarque le programme et l'installe pour votre compte Windows uniquement :
+`DisplayWarden-<version>-setup.exe` embarque le programme et l'installe pour votre compte Windows uniquement :
 
 - Il copie `DisplayWarden.exe` et lui-même sous le nom `uninstall.exe` dans
   `%LOCALAPPDATA%\Programs\Display Warden` ou dans le dossier que vous choisissez (un dossier sur un lecteur
@@ -86,15 +86,15 @@ non plus.
 
 La signature de code coûte de l'argent chaque année, donc ni l'installateur ni l'exe ne sont signés et
 Windows SmartScreen peut vous avertir. Chaque version publiée indique les sommes de contrôle SHA256 de
-l'installateur, de l'exe et du zip, construits par GitHub Actions à partir du code de ce dépôt. Pour vérifier
+l'installateur et de l'exe portable, construits par GitHub Actions à partir du code de ce dépôt. Pour vérifier
 votre téléchargement, dans PowerShell :
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-Le résultat doit être identique à la ligne de `DisplayWarden-setup.exe` dans la release (pour l'exe seul :
-`DisplayWarden.exe`).
+Le résultat doit être identique à la ligne de `DisplayWarden-<version>-setup.exe` dans la release (pour l'exe seul :
+`DisplayWarden-<version>-portable.exe`).
 
 ## Ce que contient le journal
 

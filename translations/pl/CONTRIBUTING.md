@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
+<!-- translation: CONTRIBUTING.md 6dc0f0f6e7b44021 -->
 # Współpraca
 
 <!-- languages -->
@@ -19,7 +19,7 @@ Otwórz [issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) z
 **Bug report** i podaj:
 
 - wersję Display Warden (obok tytułu w oknie albo najedź myszą na ikonę w obszarze powiadomień),
-- czy zainstalowano go instalatorem, czy używasz samego `DisplayWarden.exe`,
+- czy zainstalowano go instalatorem, czy używasz samego `DisplayWarden-<version>-portable.exe`,
 - wersję Windows i kartę graficzną,
 - swoje ekrany i sposób ich podłączenia (na przykład „monitor 4K przez DisplayPort, telewizor przez amplituner AV po HDMI”),
 - co zostało zrobione, co się stało i czego oczekiwano; zrzut ekranu pomaga, gdy coś źle wygląda,
@@ -132,7 +132,8 @@ Każdy commit na `main` to nowa wersja, a każda wersja dostaje to wszystko auto
 Actions ([`release.yml`](../../.github/workflows/release.yml)):
 
 - **Release:** uruchamiane są kontrole, budowane są programy, tworzone są tag `vX.Y.Z` i wydanie, z sekcją
-  tej wersji z `CHANGELOG.md` jako opisem, z instalatorem, plikiem exe, archiwum zip i ich sumami kontrolnymi SHA256.
+  tej wersji z `CHANGELOG.md` jako opisem, z plikami
+  `DisplayWarden-X.Y.Z-setup.exe` i `DisplayWarden-X.Y.Z-portable.exe` oraz ich sumami kontrolnymi SHA256.
   Brakująca sekcja w dzienniku zmian powoduje, że wydanie się nie powiedzie.
 - **Package:** wersja X.Y.Z pakietu npm `@rheinwolf/display-warden` w GitHub Packages, z kodem źródłowym
   tego tagu oraz plikiem exe i instalatorem jego wydania. Brakujące tam wersje są dodawane, nigdy nic nie jest usuwane.

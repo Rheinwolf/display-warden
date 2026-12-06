@@ -36,7 +36,7 @@ the setup.
 
 ## What the setup does
 
-`DisplayWarden-setup.exe` carries the program inside and installs it for your Windows account only:
+`DisplayWarden-<version>-setup.exe` carries the program inside and installs it for your Windows account only:
 
 - It copies `DisplayWarden.exe` and itself as `uninstall.exe` into `%LOCALAPPDATA%\Programs\Display Warden`
   or the folder you choose (a folder on a drive with a letter; network paths, `..` and odd characters are
@@ -76,15 +76,15 @@ the setup.
 ## The programs are not code-signed
 
 Code signing costs money every year, so neither the setup nor the exe is signed and Windows SmartScreen
-may warn you. Every release lists the SHA256 checksums of the setup, the exe and the zip, built by GitHub
+may warn you. Every release lists the SHA256 checksums of the setup and the portable exe, built by GitHub
 Actions from the code in this repository. To check your download, in PowerShell:
 
 ```powershell
-Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-*-setup.exe -Algorithm SHA256
 ```
 
-The result must be the same as the line for `DisplayWarden-setup.exe` in the release (for the exe on its
-own: `DisplayWarden.exe`).
+The result must be the same as the line for `DisplayWarden-<version>-setup.exe` in the release (for the
+exe on its own: `DisplayWarden-<version>-portable.exe`).
 
 ## What the log contains
 

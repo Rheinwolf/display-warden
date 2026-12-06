@@ -1,4 +1,4 @@
-<!-- translation: README.md 223a9620a7908f14 -->
+<!-- translation: README.md 08ad73af119cb583 -->
 <img src="../../res/app.ico" width="64" alt="أيقونة Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > هذه الترجمة أُنجزت بمساعدة الذكاء الاصطناعي. [الأصل الإنجليزي](../../README.md) هو المرجع المعتمد.
 
-**Version 0.2.0** · ترخيص MIT · [سجل التغييرات](../../CHANGELOG.md) · [الأمان](SECURITY.md) · [المساهمة](CONTRIBUTING.md) · [إمكانية الوصول](ACCESSIBILITY.md) · [الويكي](../../wiki/ar/Home-ar.md)
+**Version 0.2.1** · ترخيص MIT · [سجل التغييرات](../../CHANGELOG.md) · [الأمان](SECURITY.md) · [المساهمة](CONTRIBUTING.md) · [إمكانية الوصول](ACCESSIBILITY.md) · [الويكي](../../wiki/ar/Home-ar.md)
 
 برنامج صغير لشريط المهام في Windows يتذكر ترتيب شاشاتك، بما في ذلك تكرار الشاشة، ويعيده عندما تعمل من جديد شاشة أو تلفاز كان مطفأً.
 
@@ -27,7 +27,7 @@
 
 ## طريقة الاستخدام
 
-1. نزّل `DisplayWarden-setup.exe` من [أحدث إصدار](https://github.com/Rheinwolf/display-warden/releases/latest). قد يحذّرك Windows SmartScreen لأن البرنامج غير موقّع رقميًا: اختر **مزيد من المعلومات ← تشغيل على أي حال**. يذكر الإصدار المجاميع الاختبارية SHA256، حتى تتحقق من أن ما نزّلته هو الملف المبني من هذا المستودع (انظر [SECURITY.md](SECURITY.md)).
+1. نزّل `DisplayWarden-<version>-setup.exe` من [أحدث إصدار](https://github.com/Rheinwolf/display-warden/releases/latest). قد يحذّرك Windows SmartScreen لأن البرنامج غير موقّع رقميًا: اختر **مزيد من المعلومات ← تشغيل على أي حال**. يذكر الإصدار المجاميع الاختبارية SHA256، حتى تتحقق من أن ما نزّلته هو الملف المبني من هذا المستودع (انظر [SECURITY.md](SECURITY.md)).
 2. يعرض برنامج الإعداد المكان الذي سيُثبَّت فيه (لحساب Windows الخاص بك فقط: بلا صلاحيات مسؤول، ولا .NET، ولا إنترنت) وثلاثة مفاتيح: **التشغيل مع Windows** و**إدخال في قائمة Start** و**اختصار على سطح المكتب**. انقر **تثبيت**، ثم **تشغيل Display Warden**.
 3. تفتح نافذة Display Warden، وتظهر أيقونة بشاشتين في منطقة الإشعارات بشريط المهام (وربما خلف **^**).
 4. شغّل كل الشاشات وضبطها كما تريد في إعدادات العرض في Windows.
@@ -35,7 +35,7 @@
 
 <img src="../../docs/setup.png" width="480" alt="برنامج الإعداد: مجلد التثبيت، والمفاتيح التشغيل مع Windows وإدخال في قائمة Start واختصار على سطح المكتب، وزر تثبيت">
 
-يمكنك أيضًا تخطي برنامج الإعداد: ملف `DisplayWarden.exe` من الإصدار نفسه هو البرنامج وحده. ضعه في مجلد دائم، مثل `C:\Tools`، وشغّله؛ و**التشغيل مع Windows** يصبح حينها مفتاحًا في النافذة.
+يمكنك أيضًا تخطي برنامج الإعداد: ملف `DisplayWarden-<version>-portable.exe` من الإصدار نفسه هو البرنامج وحده. ضعه في مجلد دائم، مثل `C:\Tools`، وشغّله؛ و**التشغيل مع Windows** يصبح حينها مفتاحًا في النافذة.
 
 من هنا فصاعدًا:
 
@@ -87,7 +87,7 @@
 | `DisplayWarden.exe --restore` | يضبط الترتيب المحفوظ مرة واحدة ثم يُغلق (رمز الخروج 0 = تم). |
 | `DisplayWarden.exe --lang de` | يبدأ بلغة غير لغة Windows (أو اللغة المختارة في النافذة). |
 | `DisplayWarden.exe --autostart` | يبدأ في منطقة الإشعارات دون فتح النافذة. **التشغيل مع Windows** يستخدم هذا. |
-| `DisplayWarden-setup.exe --quiet` | يثبّت بلا نافذة (رمز الخروج 0 = تم). أضف عند الحاجة `--dir <folder>` أو `--no-startup` أو `--no-menu` أو `--desktop` أو `--lang <code>`. |
+| `DisplayWarden-<version>-setup.exe --quiet` | يثبّت بلا نافذة (رمز الخروج 0 = تم). أضف عند الحاجة `--dir <folder>` أو `--no-startup` أو `--no-menu` أو `--desktop` أو `--lang <code>`. |
 | `uninstall.exe --uninstall --quiet` | في مجلد التثبيت: يزيل Display Warden بلا نافذة. أضف `--purge` لحذف الترتيب المحفوظ والسجل أيضًا. |
 
 ## بدون أي برامج
