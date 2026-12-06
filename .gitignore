@@ -1,0 +1,17 @@
+# Build output
+/build/
+/dist/
+*.exe
+*.o
+*.res
+
+# Saved layouts and logs, never in the repository
+*.dat
+*.log
+log.txt*
+
+# Local files
+*.bak
+Thumbs.db
+desktop.ini
+.vscode/
