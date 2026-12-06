@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md 75729e1df18dd423 -->
+<!-- translation: FAQ.md edad58ec347b4c12 -->
 # FAQ
 
 <!-- languages -->
@@ -29,8 +29,11 @@ De eigen indeling van Windows blijft staan tot het scherm weer terug is.
 
 ## Ik heb mijn indeling met opzet veranderd en Display Warden heeft die teruggezet.
 
-Daar is het ook voor. Sla de nieuwe indeling op (rechtsklik → **Huidige indeling opslaan**), of zet
-**Automatisch herstellen** een tijdje uit.
+Daar is het ook voor: het kan niet weten of jij of Windows de indeling heeft veranderd. Maar het meldt het wel.
+Klik op de melding; **Wijziging behouden** stelt je wijziging dan opnieuw in en slaat haar op. Voor meerdere
+wijzigingen achter elkaar kies je **Pauzeren**, stel je alles in en klik je daarna op **Nieuwe indeling opslaan**.
+Je kunt de nieuwe indeling ook via het menu opslaan (rechtsklik → **Huidige indeling opslaan**), of
+**Automatisch herstellen** een tijdje uitzetten.
 
 ## Kan ik verschillende indelingen hebben, bijvoorbeeld een om op de tv te gamen?
 

@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md 75729e1df18dd423 -->
+<!-- translation: FAQ.md edad58ec347b4c12 -->
 # Preguntas frecuentes
 
 <!-- languages -->
@@ -29,8 +29,11 @@ organización propia de Windows se mantiene hasta que la pantalla vuelve.
 
 ## Cambié mi distribución a propósito y Display Warden la devolvió a como estaba.
 
-Para eso está. Guarda la nueva distribución (clic con el botón derecho → **Guardar distribución actual**) o
-desactiva **Restaurar automáticamente** durante un rato.
+Para eso está: no puede saber si el cambio lo hiciste tú o Windows. Pero te lo dice en una notificación.
+Haz clic en ella y **Mantener mi cambio** vuelve a aplicar tu cambio y lo guarda. Para varios cambios
+seguidos, elige **Pausar**, configúralo todo y luego **Guardar nueva distribución**. También puedes guardar
+la nueva distribución desde el menú (clic con el botón derecho → **Guardar distribución actual**) o
+desactivar **Restaurar automáticamente** durante un rato.
 
 ## ¿Puedo tener distribuciones distintas, por ejemplo una para jugar en el televisor?
 

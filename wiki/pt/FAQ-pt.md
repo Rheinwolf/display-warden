@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md 75729e1df18dd423 -->
+<!-- translation: FAQ.md edad58ec347b4c12 -->
 # FAQ
 
 <!-- languages -->
@@ -29,8 +29,11 @@ organização do Windows permanece até a tela voltar.
 
 ## Mudei o meu layout de propósito e o Display Warden o desfez.
 
-É para isso que ele serve. Salve o novo layout (clique com o botão direito → **Salvar layout atual**) ou
-desative **Restaurar automaticamente** por um tempo.
+É para isso que ele serve: ele não tem como saber se foi você ou o Windows que mudou o layout. Mas ele avisa
+em uma notificação. Clique nela, e **Manter minha mudança** define a sua mudança de novo e a salva. Para
+várias mudanças seguidas, escolha **Pausar**, configure tudo e depois **Salvar novo layout**. Você também pode
+salvar o novo layout pelo menu (clique com o botão direito → **Salvar layout atual**) ou desativar
+**Restaurar automaticamente** por um tempo.
 
 ## Posso ter layouts diferentes, por exemplo um para jogar na TV?
 

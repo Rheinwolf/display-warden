@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 8e9d35b655372292 -->
+<!-- translation: SECURITY.md 6f4389b960242627 -->
 # Beveiligingsbeleid
 
 <!-- languages -->
@@ -14,7 +14,7 @@ Alleen de nieuwste release krijgt oplossingen.
 
 | Versie | Ondersteund |
 |---|---|
-| 0.1.x | ja |
+| 0.2.x | ja |
 | ouder | nee, werk alsjeblieft bij |
 
 ## Een probleem melden

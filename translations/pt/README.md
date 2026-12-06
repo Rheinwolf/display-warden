@@ -1,4 +1,4 @@
-<!-- translation: README.md 12bc7dd512d90f90 -->
+<!-- translation: README.md 223a9620a7908f14 -->
 <img src="../../res/app.ico" width="64" alt="Ícone do Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Esta tradução foi feita com ajuda de IA. O [original em inglês](../../README.md) é o que vale.
 
-**Version 0.1.3** · Licença MIT · [Changelog](../../CHANGELOG.md) · [Segurança](SECURITY.md) · [Contribuindo](CONTRIBUTING.md) · [Acessibilidade](ACCESSIBILITY.md) · [Wiki](../../wiki/pt/Home-pt.md)
+**Version 0.2.0** · Licença MIT · [Changelog](../../CHANGELOG.md) · [Segurança](SECURITY.md) · [Contribuindo](CONTRIBUTING.md) · [Acessibilidade](ACCESSIBILITY.md) · [Wiki](../../wiki/pt/Home-pt.md)
 
 Um pequeno programa da área de notificação do Windows que lembra o layout das suas telas, espelhamento
 incluído, e o coloca de volta quando um monitor ou uma TV que estava desligado volta a ser ligado.
@@ -58,11 +58,15 @@ Daí em diante:
 
 - Uma tela é desligada: o Display Warden espera e não muda nada enquanto faltar uma tela do layout salvo.
 - A tela é ligada de novo: cerca de 3 segundos depois o layout salvo é definido novamente. Uma piscada rápida é normal.
-- Algo mais difere enquanto todas as telas estão presentes (por exemplo, um jogo mudou o layout): isso também é desfeito.
+- Você mesmo muda o layout enquanto todas as telas estão ligadas (gira uma tela, outra resolução, Win+P): isso
+  também é desfeito, e uma notificação avisa. Clique nela para manter a sua mudança com um clique, ou para
+  pausar o Display Warden enquanto muda mais.
+- Um jogo em tela cheia exclusiva muda a resolução: o Display Warden não mexe nisso até o jogo terminar.
 
 ## A janela
 
-Um clique no ícone abre a janela; iniciar o Display Warden uma segunda vez faz o mesmo. Ela mostra:
+Um clique no ícone ou em uma das notificações dele abre a janela; iniciar o Display Warden uma segunda vez
+faz o mesmo. Ela mostra:
 
 - **O layout salvo** como um pequeno mapa das telas, com a data em que foi salvo e **Salvar de novo**.
 - **O estado:** tudo como salvo, esperando uma tela, algo difere, em pausa ou um erro. Mensagens como
@@ -70,6 +74,9 @@ Um clique no ícone abre a janela; iniciar o Display Warden uma segunda vez faz 
 - **Três chaves:** restaurar automaticamente, mostrar notificações, iniciar com o Windows.
 - **Abrir arquivo de log**, **Restaurar agora**, um menu de idiomas (lembrado para a próxima vez) e um link
   para esta página.
+- Depois que uma mudança sua foi desfeita: **Manter minha mudança** a define de novo e a salva; **Pausar**
+  para de vigiar enquanto você muda mais, e então **Salvar novo layout** a salva e a vigilância recomeça, ou
+  **Cancelar** traz o layout salvo de volta.
 
 Fechar a janela (**×**, Esc ou Alt+F4) só a esconde: o Display Warden continua vigiando na área de
 notificação. Para sair, clique com o botão direito no ícone → **Sair**.
@@ -90,7 +97,9 @@ Clique com o botão direito no ícone (ou selecione-o com o teclado e pressione 
 | **Abrir pasta de dados** | `%APPDATA%\DisplayWarden`, com o layout salvo e o log. |
 
 Enquanto a restauração automática estiver ativada e todas as telas estiverem presentes, **toda** mudança no
-layout é desfeita, inclusive as suas. Para manter uma mudança: faça-a e depois use **Salvar layout atual** de novo.
+layout é desfeita, inclusive as suas: o Display Warden não tem como saber quem a fez. Mas ele avisa isso em
+uma notificação; clique nela e escolha **Manter minha mudança**. Ou faça a mudança e depois use
+**Salvar layout atual** de novo.
 
 ## O que ele salva e restaura
 

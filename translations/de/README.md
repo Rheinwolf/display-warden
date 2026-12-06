@@ -1,4 +1,4 @@
-<!-- translation: README.md 12bc7dd512d90f90 -->
+<!-- translation: README.md 223a9620a7908f14 -->
 <img src="../../res/app.ico" width="64" alt="Display-Warden-Symbol">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Diese Übersetzung wurde mit Hilfe von KI erstellt. Maßgeblich ist das [englische Original](../../README.md).
 
-**Version 0.1.3** · MIT-Lizenz · [Changelog](../../CHANGELOG.md) · [Sicherheit](SECURITY.md) · [Mitmachen](CONTRIBUTING.md) · [Barrierefreiheit](ACCESSIBILITY.md) · [Wiki](../../wiki/de/Home-de.md)
+**Version 0.2.0** · MIT-Lizenz · [Changelog](../../CHANGELOG.md) · [Sicherheit](SECURITY.md) · [Mitmachen](CONTRIBUTING.md) · [Barrierefreiheit](ACCESSIBILITY.md) · [Wiki](../../wiki/de/Home-de.md)
 
 Ein kleines Programm für den Infobereich von Windows, das sich deine Bildschirmanordnung merkt,
 Spiegelung inklusive, und sie zurückbaut, sobald ein ausgeschalteter Monitor oder Fernseher wieder an ist.
@@ -59,11 +59,15 @@ Ab dann gilt:
 
 - Ein Bildschirm geht aus: Display Warden wartet und ändert nichts, solange ein Bildschirm der gespeicherten Anordnung fehlt.
 - Der Bildschirm geht wieder an: etwa 3 Sekunden später ist die gespeicherte Anordnung wieder eingestellt. Ein kurzes Flackern ist normal.
-- Etwas anderes weicht ab, während alle Bildschirme da sind (zum Beispiel hat ein Spiel die Anordnung geändert): Auch das wird zurückgestellt.
+- Du änderst die Anordnung selbst, während alle Bildschirme an sind (einen Bildschirm drehen, eine andere
+  Auflösung, Win+P): Auch das wird zurückgestellt, und eine Benachrichtigung sagt es dir. Ein Klick darauf,
+  und du behältst deine Änderung mit einem Klick oder pausierst Display Warden, während du weiter umstellst.
+- Ein Spiel im exklusiven Vollbild ändert die Auflösung: Display Warden lässt es in Ruhe, bis das Spiel endet.
 
 ## Das Fenster
 
-Ein Klick aufs Symbol öffnet das Fenster; Display Warden ein zweites Mal zu starten tut dasselbe. Es zeigt:
+Ein Klick aufs Symbol oder auf eine seiner Benachrichtigungen öffnet das Fenster; Display Warden ein
+zweites Mal zu starten tut dasselbe. Es zeigt:
 
 - **Die gespeicherte Anordnung** als kleine Karte der Bildschirme, mit dem Zeitpunkt des Speicherns und
   **Neu speichern**.
@@ -72,6 +76,10 @@ Ein Klick aufs Symbol öffnet das Fenster; Display Warden ein zweites Mal zu sta
 - **Drei Schalter:** automatisch wiederherstellen, Benachrichtigungen anzeigen, mit Windows starten.
 - **Logdatei öffnen**, **Jetzt wiederherstellen**, ein Sprachmenü (wird für das nächste Mal gemerkt) und
   einen Link zu dieser Seite.
+- Nachdem eine Änderung von dir zurückgesetzt wurde: **Änderung behalten** stellt sie wieder ein und
+  speichert sie; **Pausieren** hört auf aufzupassen, während du weiter umstellst. Danach speichert
+  **Neues Layout speichern** die neue Anordnung und Display Warden passt wieder auf, oder **Abbrechen**
+  holt die gespeicherte Anordnung zurück.
 
 Das Fenster zu schließen (**×**, Esc oder Alt+F4) versteckt es nur: Display Warden passt weiter im
 Infobereich auf. Zum Beenden: Rechtsklick aufs Symbol → **Beenden**.
@@ -92,8 +100,9 @@ Rechtsklick aufs Symbol (oder mit der Tastatur auswählen und Umschalt+F10 oder 
 | **Datenordner öffnen** | `%APPDATA%\DisplayWarden`, mit der gespeicherten Anordnung und dem Log. |
 
 Solange automatisches Wiederherstellen an ist und alle Bildschirme da sind, wird **jede** Änderung an
-der Anordnung zurückgedreht, auch deine eigenen. Um eine Änderung zu behalten: ändern, dann wieder
-**Aktuelles Layout speichern**.
+der Anordnung zurückgedreht, auch deine eigenen: Display Warden kann nicht wissen, wer sie gemacht hat.
+Es sagt es dir aber in einer Benachrichtigung; klick darauf und wähle **Änderung behalten**. Oder:
+ändern, dann wieder **Aktuelles Layout speichern**.
 
 ## Was gespeichert und wiederhergestellt wird
 

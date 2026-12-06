@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 8e9d35b655372292 -->
+<!-- translation: SECURITY.md 6f4389b960242627 -->
 # Política de seguridad
 
 <!-- languages -->
@@ -14,7 +14,7 @@ Solo el último release recibe correcciones.
 
 | Versión | Compatible |
 |---|---|
-| 0.1.x | sí |
+| 0.2.x | sí |
 | anteriores | no, por favor actualiza |
 
 ## Informar de un problema

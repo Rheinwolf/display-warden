@@ -1,4 +1,4 @@
-<!-- translation: README.md 12bc7dd512d90f90 -->
+<!-- translation: README.md 223a9620a7908f14 -->
 <img src="../../res/app.ico" width="64" alt="Display Warden-pictogram">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Deze vertaling is met behulp van AI gemaakt. Het [Engelse origineel](../../README.md) is leidend.
 
-**Version 0.1.3** · MIT-licentie · [Changelog](../../CHANGELOG.md) · [Beveiliging](SECURITY.md) · [Meewerken](CONTRIBUTING.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Wiki](../../wiki/nl/Home-nl.md)
+**Version 0.2.0** · MIT-licentie · [Changelog](../../CHANGELOG.md) · [Beveiliging](SECURITY.md) · [Meewerken](CONTRIBUTING.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Wiki](../../wiki/nl/Home-nl.md)
 
 Een klein programma voor het systeemvak van Windows dat de indeling van je beeldschermen onthoudt,
 spiegeling inbegrepen, en die terugzet zodra een monitor of tv die was uitgezet weer aangaat.
@@ -59,11 +59,15 @@ Vanaf dan geldt:
 
 - Een scherm gaat uit: Display Warden wacht en verandert niets zolang een scherm van de opgeslagen indeling ontbreekt.
 - Het scherm gaat weer aan: ongeveer 3 seconden later is de opgeslagen indeling weer ingesteld. Even flikkeren is normaal.
-- Iets anders wijkt af terwijl alle schermen er zijn (bijvoorbeeld doordat een game de indeling heeft veranderd): ook dat wordt teruggezet.
+- Je verandert de indeling zelf terwijl alle schermen aan zijn (een scherm draaien, een andere resolutie, Win+P):
+  ook dat wordt teruggezet, en een melding zegt dat. Klik erop om je wijziging met één klik te behouden, of om
+  Display Warden te pauzeren terwijl je meer verandert.
+- Een game in exclusief volledig scherm verandert de resolutie: Display Warden laat dat met rust tot de game is afgelopen.
 
 ## Het venster
 
-Een klik op het pictogram opent het venster; Display Warden een tweede keer starten doet hetzelfde. Het toont:
+Een klik op het pictogram of op een van zijn meldingen opent het venster; Display Warden een tweede keer
+starten doet hetzelfde. Het toont:
 
 - **De opgeslagen indeling** als kleine kaart van de schermen, met wanneer ze is opgeslagen en
   **Opnieuw opslaan**.
@@ -72,6 +76,9 @@ Een klik op het pictogram opent het venster; Display Warden een tweede keer star
 - **Drie schakelaars:** automatisch herstellen, meldingen weergeven, starten met Windows.
 - **Logbestand openen**, **Nu herstellen**, een taalmenu (wordt onthouden voor de volgende keer) en een link
   naar deze pagina.
+- Nadat een wijziging van jou ongedaan is gemaakt: **Wijziging behouden** stelt die opnieuw in en slaat haar op;
+  **Pauzeren** stopt het opletten terwijl je meer verandert, daarna slaat **Nieuwe indeling opslaan** alles op
+  en begint het opletten opnieuw, of zet **Annuleren** de opgeslagen indeling terug.
 
 Het venster sluiten (**×**, Esc of Alt+F4) verbergt het alleen: Display Warden blijft opletten in het
 systeemvak. Afsluiten doe je met rechtsklik op het pictogram → **Afsluiten**.
@@ -92,7 +99,8 @@ Klik met de rechtermuisknop op het pictogram (of selecteer het met het toetsenbo
 | **Gegevensmap openen** | `%APPDATA%\DisplayWarden`, met de opgeslagen indeling en het log. |
 
 Zolang automatisch herstellen aan staat en alle schermen er zijn, wordt **elke** wijziging van de
-indeling ongedaan gemaakt, ook je eigen. Wil je een wijziging houden: maak haar en kies daarna opnieuw
+indeling ongedaan gemaakt, ook je eigen: Display Warden kan niet weten wie ze heeft gemaakt. Het meldt het
+wel; klik op de melding en kies **Wijziging behouden**. Of maak de wijziging en kies daarna opnieuw
 **Huidige indeling opslaan**.
 
 ## Wat het opslaat en herstelt

@@ -1,4 +1,4 @@
-<!-- translation: README.md 12bc7dd512d90f90 -->
+<!-- translation: README.md 223a9620a7908f14 -->
 <img src="../../res/app.ico" width="64" alt="Ikona Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > To tłumaczenie powstało z pomocą AI. Obowiązujący jest [angielski oryginał](../../README.md).
 
-**Version 0.1.3** · licencja MIT · [Dziennik zmian](../../CHANGELOG.md) · [Bezpieczeństwo](SECURITY.md) · [Współpraca](CONTRIBUTING.md) · [Dostępność](ACCESSIBILITY.md) · [Wiki](../../wiki/pl/Home-pl.md)
+**Version 0.2.0** · licencja MIT · [Dziennik zmian](../../CHANGELOG.md) · [Bezpieczeństwo](SECURITY.md) · [Współpraca](CONTRIBUTING.md) · [Dostępność](ACCESSIBILITY.md) · [Wiki](../../wiki/pl/Home-pl.md)
 
 Mały program dla obszaru powiadomień Windows, który zapamiętuje układ twoich ekranów, razem z duplikowaniem,
 i przywraca go, gdy wyłączony wcześniej monitor lub telewizor znów się włączy.
@@ -58,11 +58,15 @@ Od tej chwili:
 
 - Ekran się wyłącza: Display Warden czeka i niczego nie zmienia, dopóki brakuje ekranu z zapisanego układu.
 - Ekran znów się włącza: po około 3 sekundach zapisany układ jest ustawiany ponownie. Krótkie mignięcie jest normalne.
-- Coś innego się różni, gdy wszystkie ekrany są na miejscu (na przykład gra zmieniła układ): to też zostaje przywrócone.
+- Sam zmieniasz układ, gdy wszystkie ekrany są włączone (obrót ekranu, inna rozdzielczość, Win+P): ta zmiana
+  też zostaje cofnięta, a powiadomienie o tym informuje. Kliknij je, aby jednym kliknięciem zachować zmianę
+  albo wstrzymać Display Warden na czas dalszych zmian.
+- Gra w wyłącznym trybie pełnoekranowym zmienia rozdzielczość: Display Warden nie rusza jej, dopóki gra się nie zakończy.
 
 ## Okno
 
-Kliknięcie ikony otwiera okno; ponowne uruchomienie Display Warden robi to samo. Okno pokazuje:
+Kliknięcie ikony lub jednego z jej powiadomień otwiera okno; ponowne uruchomienie Display Warden robi to
+samo. Okno pokazuje:
 
 - **Zapisany układ** jako małą mapę ekranów, z informacją, kiedy został zapisany, oraz przycisk
   **Zapisz jeszcze raz**.
@@ -71,6 +75,9 @@ Kliknięcie ikony otwiera okno; ponowne uruchomienie Display Warden robi to samo
 - **Trzy przełączniki:** przywracaj automatycznie, pokazuj powiadomienia, uruchamiaj z Windows.
 - **Otwórz plik dziennika**, **Przywróć teraz**, menu języków (zapamiętywane na następny raz) i link do
   tej strony.
+- Po cofnięciu twojej zmiany: **Zachowaj moją zmianę** ustawia ją ponownie i zapisuje; **Wstrzymaj** przerywa
+  pilnowanie na czas dalszych zmian, a potem **Zapisz nowy układ** zapisuje zmiany i znów włącza pilnowanie,
+  albo **Anuluj** przywraca zapisany układ.
 
 Zamknięcie okna (**×**, Esc lub Alt+F4) tylko je ukrywa: Display Warden nadal czuwa w obszarze
 powiadomień. Aby zakończyć: kliknij ikonę prawym przyciskiem myszy → **Zakończ**.
@@ -91,7 +98,8 @@ Kliknij ikonę prawym przyciskiem myszy (albo zaznacz ją klawiaturą i naciśni
 | **Otwórz folder danych** | `%APPDATA%\DisplayWarden`, z zapisanym układem i dziennikiem. |
 
 Gdy automatyczne przywracanie jest włączone i wszystkie ekrany są na miejscu, **każda** zmiana układu jest
-cofana, także twoja własna. Aby zachować zmianę: wprowadź ją, a potem znów wybierz
+cofana, także twoja własna: Display Warden nie może wiedzieć, kto ją wprowadził. Informuje jednak o tym
+w powiadomieniu; kliknij je i wybierz **Zachowaj moją zmianę**. Albo wprowadź zmianę, a potem znów wybierz
 **Zapisz bieżący układ**.
 
 ## Co jest zapisywane i przywracane

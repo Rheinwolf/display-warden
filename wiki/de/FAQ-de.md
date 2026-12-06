@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md 75729e1df18dd423 -->
+<!-- translation: FAQ.md edad58ec347b4c12 -->
 # FAQ
 
 <!-- languages -->
@@ -29,8 +29,11 @@ Windows' eigene Anordnung bleibt, bis der Bildschirm wieder da ist.
 
 ## Ich habe meine Anordnung absichtlich geändert, und Display Warden hat sie zurückgedreht.
 
-Genau dafür ist es da. Speichere die neue Anordnung (Rechtsklick → **Aktuelles Layout speichern**) oder
-schalte **Automatisch wiederherstellen** eine Weile aus.
+Genau dafür ist es da: Es kann nicht wissen, ob du oder Windows sie geändert hat. Es sagt es dir aber in
+einer Benachrichtigung. Klick darauf, dann stellt **Änderung behalten** deine Änderung wieder ein und
+speichert sie. Für mehrere Änderungen hintereinander wähle **Pausieren**, stell alles ein, dann **Neues
+Layout speichern**. Du kannst die neue Anordnung auch über das Menü speichern (Rechtsklick → **Aktuelles
+Layout speichern**) oder **Automatisch wiederherstellen** eine Weile ausschalten.
 
 ## Kann ich verschiedene Anordnungen haben, zum Beispiel eine zum Spielen am Fernseher?
 

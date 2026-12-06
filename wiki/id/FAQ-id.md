@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md 75729e1df18dd423 -->
+<!-- translation: FAQ.md edad58ec347b4c12 -->
 # FAQ
 
 <!-- languages -->
@@ -29,8 +29,11 @@ Susunan bawaan Windows tetap sampai layar itu kembali.
 
 ## Saya sengaja mengubah tata letak dan Display Warden mengembalikannya.
 
-Memang itulah gunanya. Simpan tata letak yang baru (klik kanan → **Simpan tata letak saat ini**), atau
-matikan **Pulihkan otomatis** untuk sementara.
+Memang itulah gunanya: program ini tidak bisa tahu apakah Anda atau Windows yang mengubahnya. Namun, program
+ini memberi tahu Anda lewat pemberitahuan. Klik pemberitahuan itu, lalu **Pertahankan perubahan saya** memasang
+lagi perubahan Anda dan menyimpannya. Untuk beberapa perubahan berturut-turut, pilih **Jeda**, atur semuanya,
+lalu **Simpan tata letak baru**. Anda juga bisa menyimpan tata letak yang baru lewat menu (klik kanan →
+**Simpan tata letak saat ini**), atau matikan **Pulihkan otomatis** untuk sementara.
 
 ## Bisakah saya punya beberapa tata letak, misalnya satu untuk bermain di TV?
 

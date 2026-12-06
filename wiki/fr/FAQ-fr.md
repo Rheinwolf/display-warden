@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md 75729e1df18dd423 -->
+<!-- translation: FAQ.md edad58ec347b4c12 -->
 # FAQ
 
 <!-- languages -->
@@ -29,8 +29,12 @@ La disposition propre à Windows reste en place jusqu'au retour de l'écran.
 
 ## J'ai modifié ma disposition exprès et Display Warden l'a remise comme avant.
 
-C'est précisément son rôle. Enregistrez la nouvelle disposition (clic droit → **Enregistrer la disposition actuelle**)
-ou désactivez **Restaurer automatiquement** pendant un moment.
+C'est précisément son rôle : il ne peut pas savoir qui l'a modifiée, vous ou Windows. Mais il vous le signale
+dans une notification. Cliquez dessus, puis **Conserver ma modification** rétablit votre modification et
+l'enregistre. Pour plusieurs modifications à la suite, choisissez **Mettre en pause**, réglez tout, puis
+**Enregistrer la nouvelle disposition**. Vous pouvez aussi enregistrer la nouvelle disposition depuis le menu
+(clic droit → **Enregistrer la disposition actuelle**) ou désactiver **Restaurer automatiquement** pendant un
+moment.
 
 ## Puis-je avoir plusieurs dispositions, par exemple une pour jouer sur le téléviseur ?
 

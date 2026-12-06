@@ -13,7 +13,8 @@
 #include "ui.h"
 
 /* commands of the tray menu and the window */
-enum { ID_INFO = 100, ID_SAVE, ID_RESTORE, ID_AUTO, ID_NOTIFY, ID_STARTUP, ID_LOG, ID_FOLDER, ID_EXIT, ID_OPEN, ID_HIDDEN };
+enum { ID_INFO = 100, ID_SAVE, ID_RESTORE, ID_AUTO, ID_NOTIFY, ID_STARTUP, ID_LOG, ID_FOLDER, ID_EXIT, ID_OPEN, ID_HIDDEN,
+       ID_KEEP, ID_PAUSE, ID_CANCEL_CHANGE };
 #define WM_DW_LANGUAGE (WM_APP + 2)   /* wParam: index in dw_languages */
 #define WM_DW_OPEN     (WM_APP + 3)   /* from a second start of the program: show the window */
 
@@ -23,6 +24,8 @@ typedef struct {
     BOOL saved;                        /* a layout is saved */
     DwState state;
     BOOL autoRestore, notify, startup;
+    BOOL undone;                       /* a change made by hand was just put back: keep it or pause? */
+    BOOL changing;                     /* paused while the user changes the screens (Save new layout) */
     wchar_t layout[512];               /* the saved layout in words (nothing saved: the current one) */
     wchar_t savedOn[64];               /* date and time it was saved */
     wchar_t missing[512];              /* DW_STATE_WAITING: the screens that are not there */

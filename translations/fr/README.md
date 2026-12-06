@@ -1,4 +1,4 @@
-<!-- translation: README.md 12bc7dd512d90f90 -->
+<!-- translation: README.md 223a9620a7908f14 -->
 <img src="../../res/app.ico" width="64" alt="Icône de Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Cette traduction a été réalisée avec l'aide de l'IA. L'[original anglais](../../README.md) fait foi.
 
-**Version 0.1.3** · Licence MIT · [Journal des modifications](../../CHANGELOG.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md) · [Accessibilité](ACCESSIBILITY.md) · [Wiki](../../wiki/fr/Home-fr.md)
+**Version 0.2.0** · Licence MIT · [Journal des modifications](../../CHANGELOG.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md) · [Accessibilité](ACCESSIBILITY.md) · [Wiki](../../wiki/fr/Home-fr.md)
 
 Un petit programme pour la zone de notification de Windows qui mémorise la disposition de vos écrans,
 duplication comprise, et la remet en place dès qu'un moniteur ou un téléviseur éteint se rallume.
@@ -61,11 +61,15 @@ Ensuite :
 
 - Un écran s'éteint : Display Warden attend et ne change rien tant qu'un écran de la disposition enregistrée est absent.
 - L'écran se rallume : environ 3 secondes plus tard, la disposition enregistrée est de nouveau appliquée. Un bref scintillement est normal.
-- Autre chose diffère alors que tous les écrans sont là (par exemple un jeu a modifié la disposition) : cela est également remis en place.
+- Vous modifiez vous-même la disposition alors que tous les écrans sont allumés (faire pivoter un écran, une
+  autre résolution, Win+P) : elle est également remise en place, et une notification le signale. Cliquez dessus
+  pour conserver votre modification en un clic, ou pour mettre Display Warden en pause le temps d'en faire d'autres.
+- Un jeu en plein écran exclusif change la résolution : Display Warden le laisse tranquille jusqu'à la fin du jeu.
 
 ## La fenêtre
 
-Un clic sur l'icône ouvre la fenêtre ; lancer Display Warden une seconde fois fait la même chose. Elle montre :
+Un clic sur l'icône ou sur l'une de ses notifications ouvre la fenêtre ; lancer Display Warden une seconde fois
+fait la même chose. Elle montre :
 
 - **La disposition enregistrée** sous forme de petite carte des écrans, avec la date de l'enregistrement et
   **Enregistrer de nouveau**.
@@ -74,6 +78,10 @@ Un clic sur l'icône ouvre la fenêtre ; lancer Display Warden une seconde fois 
 - **Trois interrupteurs :** restaurer automatiquement, afficher les notifications, démarrer avec Windows.
 - **Ouvrir le fichier journal**, **Restaurer maintenant**, un menu de langue (mémorisée pour la prochaine
   fois) et un lien vers cette page.
+- Après l'annulation d'une de vos modifications : **Conserver ma modification** la rétablit et l'enregistre ;
+  **Mettre en pause** arrête la surveillance le temps d'en faire d'autres, puis
+  **Enregistrer la nouvelle disposition** l'enregistre et la surveillance reprend, ou **Annuler** remet la
+  disposition enregistrée.
 
 Fermer la fenêtre (**×**, Échap ou Alt+F4) ne fait que la masquer : Display Warden continue de surveiller
 dans la zone de notification. Pour quitter, clic droit sur l'icône → **Quitter**.
@@ -94,8 +102,9 @@ Clic droit sur l'icône (ou sélectionnez-la au clavier et appuyez sur Maj+F10 o
 | **Ouvrir le dossier de données** | `%APPDATA%\DisplayWarden`, avec la disposition enregistrée et le journal. |
 
 Tant que la restauration automatique est activée et que tous les écrans sont là, **chaque** modification de
-la disposition est annulée, les vôtres aussi. Pour conserver une modification : faites-la, puis
-**Enregistrer la disposition actuelle** de nouveau.
+la disposition est annulée, les vôtres aussi : Display Warden ne peut pas savoir qui l'a faite. Il le signale
+toutefois dans une notification ; cliquez dessus et choisissez **Conserver ma modification**. Ou faites la
+modification, puis **Enregistrer la disposition actuelle** de nouveau.
 
 ## Ce qui est enregistré et restauré
 

@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 8e9d35b655372292 -->
+<!-- translation: SECURITY.md 6f4389b960242627 -->
 # Sicherheitsrichtlinie
 
 <!-- languages -->
@@ -14,7 +14,7 @@ Nur das neueste Release bekommt Korrekturen.
 
 | Version | Unterstützt |
 |---|---|
-| 0.1.x | ja |
+| 0.2.x | ja |
 | ältere | nein, bitte aktualisieren |
 
 ## Ein Problem melden

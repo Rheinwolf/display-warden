@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md 75729e1df18dd423 -->
+<!-- translation: FAQ.md edad58ec347b4c12 -->
 # FAQ
 
 <!-- languages -->
@@ -29,8 +29,11 @@ Układ ustawiony przez Windows zostaje, aż ekran wróci.
 
 ## Zmieniłem układ celowo, a Display Warden go cofnął.
 
-Właśnie do tego służy. Zapisz nowy układ (kliknij prawym przyciskiem myszy → **Zapisz bieżący układ**) albo
-na jakiś czas wyłącz **Przywracaj automatycznie**.
+Właśnie do tego służy: nie wie, czy zmiana pochodzi od ciebie, czy od Windows. Informuje jednak o tym
+w powiadomieniu. Kliknij je, a wtedy **Zachowaj moją zmianę** ustawi twoją zmianę ponownie i ją zapisze. Przy
+kilku zmianach z rzędu wybierz **Wstrzymaj**, ustaw wszystko, a potem **Zapisz nowy układ**. Możesz też zapisać
+nowy układ z menu (kliknij prawym przyciskiem myszy → **Zapisz bieżący układ**) albo na jakiś czas wyłączyć
+**Przywracaj automatycznie**.
 
 ## Czy mogę mieć różne układy, na przykład jeden do grania na telewizorze?
 

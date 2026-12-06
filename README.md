@@ -6,7 +6,7 @@
 **English** · [简体中文](translations/zh-Hans/README.md) · [हिन्दी](translations/hi/README.md) · [Español](translations/es/README.md) · [العربية](translations/ar/README.md) · [Français](translations/fr/README.md) · [বাংলা](translations/bn/README.md) · [Português](translations/pt/README.md) · [Русский](translations/ru/README.md) · [Bahasa Indonesia](translations/id/README.md) · [اردو](translations/ur/README.md) · [Deutsch](translations/de/README.md) · [日本語](translations/ja/README.md) · [Italiano](translations/it/README.md) · [Polski](translations/pl/README.md) · [Nederlands](translations/nl/README.md)
 <!-- /languages -->
 
-**Version 0.1.3** · MIT license · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Accessibility](ACCESSIBILITY.md) · [Wiki](wiki/Home.md)
+**Version 0.2.0** · MIT license · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Accessibility](ACCESSIBILITY.md) · [Wiki](wiki/Home.md)
 
 A small tray program for Windows that remembers your display layout, mirroring included, and puts it
 back when a monitor or TV that was switched off comes back on.
@@ -53,17 +53,24 @@ From then on:
 
 - A screen goes off: Display Warden waits and changes nothing while a screen of the saved layout is missing.
 - The screen comes back on: about 3 seconds later the saved layout is set again. A short flicker is normal.
-- Something else differs while all screens are there (for example a game changed the layout): it is put back as well.
+- You change the layout yourself while all screens are on (rotate a screen, another resolution, Win+P): it
+  is put back as well, and a notification says so. Click it to keep your change with one click, or to
+  pause Display Warden while you change more.
+- A game in exclusive full screen changes the resolution: Display Warden leaves it alone until the game ends.
 
 ## The window
 
-A click on the icon opens the window; starting Display Warden a second time does the same. It shows:
+A click on the icon or on one of its notifications opens the window; starting Display Warden a second
+time does the same. It shows:
 
 - **The saved layout** as a small map of the screens, with when it was saved and **Save again**.
 - **The state:** everything as saved, waiting for a screen, something differs, paused, or an error.
   Messages like "Display layout restored" appear here while the window is open.
 - **Three switches:** restore automatically, show notifications, start with Windows.
 - **Open log file**, **Restore now**, a language menu (remembered for next time) and a link to this page.
+- After a change of yours was undone: **Keep my change** sets it again and saves it; **Pause** stops
+  watching while you change more, then **Save new layout** saves it and watching starts again, or
+  **Cancel** brings the saved layout back.
 
 Closing the window (**×**, Esc or Alt+F4) only hides it: Display Warden keeps watching in the
 notification area. To quit, right-click the icon → **Exit**.
@@ -84,7 +91,8 @@ Right-click the icon (or select it with the keyboard and press Shift+F10 or the 
 | **Open data folder** | `%APPDATA%\DisplayWarden`, with the saved layout and the log. |
 
 While automatic restoring is on and all screens are there, **every** change to the layout is undone,
-your own ones too. To keep a change: make it, then **Save current layout** again.
+your own ones too: Display Warden cannot know who made it. It says so in a notification, though; click
+it and choose **Keep my change**. Or make the change, then **Save current layout** again.
 
 ## What it saves and restores
 
@@ -159,14 +167,14 @@ How big Display Warden has grown, counted from the files in this repository.
 <!-- stats -->
 | | |
 |---|---|
-| **Program** | 5,309 lines of C in 7 files: 4,907 lines of code in 203 functions, 130 lines of comments and 272 blank lines, plus 393 lines in 7 headers |
-| **Texts** | 16 languages with 88 texts each, 1408 in all |
-| **Tests** | 42 checks in 671 lines, run on Linux (with AddressSanitizer) and on Windows |
+| **Program** | 5,600 lines of C in 7 files: 5,177 lines of code in 210 functions, 144 lines of comments and 279 blank lines, plus 399 lines in 7 headers |
+| **Texts** | 16 languages with 97 texts each, 1552 in all |
+| **Tests** | 42 checks in 702 lines, run on Linux (with AddressSanitizer) and on Windows |
 | **Checks** | what GitHub runs on every push, the same as [`.github/check.py`](.github/check.py) on a PC: 846 lines in 5 files |
-| **Documentation** | 1,027 lines in 15 files, forms and wiki pages (the README alone has 1,656 words); also in 15 more languages (10,089 lines in 120 files) |
-| **Repository** | 169 files, 1,860 KB |
+| **Documentation** | 1,060 lines in 15 files, forms and wiki pages (the README alone has 1,764 words); also in 15 more languages (10,220 lines in 120 files) |
+| **Repository** | 169 files, 1,920 KB |
 
-*As of v0.1.3. Counted by [`.github/project-stats.py`](.github/project-stats.py).*
+*As of v0.2.0. Counted by [`.github/project-stats.py`](.github/project-stats.py).*
 <!-- /stats -->
 
 ## Building it yourself

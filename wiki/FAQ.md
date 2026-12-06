@@ -25,8 +25,11 @@ own arrangement stays until the screen is back.
 
 ## I changed my layout on purpose and Display Warden turned it back.
 
-That is what it is for. Save the new layout (right-click → **Save current layout**), or turn off
-**Restore automatically** for a while.
+That is what it is for: it cannot know whether you or Windows changed it. But it tells you in a
+notification. Click it, then **Keep my change** sets your change again and saves it. For several changes
+in a row, choose **Pause**, set everything up, then **Save new layout**. You can also save the new
+layout from the menu (right-click → **Save current layout**) or turn off **Restore automatically** for
+a while.
 
 ## Can I have different layouts, for example one for playing on the TV?
 

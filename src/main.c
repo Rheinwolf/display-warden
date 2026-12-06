@@ -46,6 +46,13 @@ static BOOL g_failed;          /* the last attempt did not work and the layout s
 static wchar_t g_lastAvailable[SIG_LEN];
 static DwLayout g_saved;
 static BOOL g_haveSaved;
+/* Who changed the layout? After a screen came, went or woke up, Windows did. With all screens there the
+ * whole time, the user did (rotated a screen, picked another resolution, pressed Win+P). */
+static BOOL g_screenEvent = TRUE;  /* since the layout last matched; at the start nobody knows */
+static BOOL g_undone;              /* the last restore undid such a change; g_handMade holds it */
+static DwLayout g_handMade;
+static BOOL g_changing;            /* paused while the user changes the screens, until Save new layout */
+static BOOL g_gameLogged;
 
 /* ---- log -------------------------------------------------------------------------------------- */
 static void Log(const wchar_t *fmt, ...)
@@ -219,6 +226,8 @@ static void FillView(DwView *v)
     v->autoRestore = g_auto;
     v->notify = g_notify;
     v->startup = StartupEnabled();
+    v->undone = g_undone;
+    v->changing = g_changing;
     v->state = DW_STATE_NONE;
     if (!g_haveSaved) {
         /* nothing saved yet: show what would be saved */
@@ -273,6 +282,18 @@ static void OpenWindow(void)
 }
 
 /* ---- tray ------------------------------------------------------------------------------------- */
+/* A Windows notification; a click on it opens the window (NIN_BALLOONUSERCLICK). */
+static void Balloon(UiMood mood, const wchar_t *head, const wchar_t *text)
+{
+    g_nid.uFlags = NIF_INFO;
+    wcsncpy(g_nid.szInfoTitle, head, 63);
+    g_nid.szInfoTitle[63] = 0;
+    wcsncpy(g_nid.szInfo, text && text[0] ? text : head, 255);
+    g_nid.szInfo[255] = 0;
+    g_nid.dwInfoFlags = mood == UI_MOOD_BAD ? NIIF_ERROR : mood == UI_MOOD_WARN ? NIIF_WARNING : NIIF_INFO;
+    Shell_NotifyIconW(NIM_MODIFY, &g_nid);
+}
+
 /* A message: in the window while it is open, otherwise as a notification (always: even if the user
  * turned notifications off, because they asked for it, for example with Restore now). */
 static void Notify(UiMood mood, const wchar_t *head, const wchar_t *text, BOOL always)
@@ -282,13 +303,7 @@ static void Notify(UiMood mood, const wchar_t *head, const wchar_t *text, BOOL a
         return;
     }
     if (!g_notify && !always) return;
-    g_nid.uFlags = NIF_INFO;
-    wcsncpy(g_nid.szInfoTitle, head, 63);
-    g_nid.szInfoTitle[63] = 0;
-    wcsncpy(g_nid.szInfo, text && text[0] ? text : head, 255);
-    g_nid.szInfo[255] = 0;
-    g_nid.dwInfoFlags = mood == UI_MOOD_BAD ? NIIF_ERROR : mood == UI_MOOD_WARN ? NIIF_WARNING : NIIF_INFO;
-    Shell_NotifyIconW(NIM_MODIFY, &g_nid);
+    Balloon(mood, head, text);
 }
 
 static void UpdateTip(void)
@@ -330,6 +345,7 @@ static BOOL SaveCurrent(void)
     g_haveSaved = TRUE;
     g_tries = 0;
     g_failed = FALSE;
+    g_screenEvent = FALSE;             /* what is there now is what is saved */
     static wchar_t sig[SIG_LEN], desc[512];
     dw_signature(&g_saved, sig, SIG_LEN);
     dw_describe(&g_saved, L"(mirrored)", desc, 512);
@@ -337,6 +353,69 @@ static BOOL SaveCurrent(void)
     Log(L"  signature: %s", sig);
     UpdateTip();
     return TRUE;
+}
+
+static void ForgetHandMade(void)
+{
+    if (g_undone) dw_free(&g_handMade);
+    g_undone = FALSE;
+}
+
+/* Something happened to the screens themselves: plugged in or out, switched on or off, the PC woke up
+ * or was unlocked. A difference after that comes from Windows, not from the user. */
+static void ScreenEvent(void)
+{
+    g_screenEvent = TRUE;
+    ForgetHandMade();
+}
+
+/* An older game in exclusive full screen sets its own resolution; putting the layout back now would
+ * throw it out of the game. When it ends, Windows sets the old resolution again by itself. */
+static BOOL FullScreenGame(void)
+{
+    QUERY_USER_NOTIFICATION_STATE s;
+    return SHQueryUserNotificationState(&s) == S_OK && s == QUNS_RUNNING_D3D_FULL_SCREEN;
+}
+
+/* Pause: no restoring until the user saves the new layout or cancels. Not written to the registry, so
+ * a forgotten pause ends with the next start of Display Warden. */
+static void StartChanging(void)
+{
+    ForgetHandMade();
+    g_changing = TRUE;
+    g_auto = FALSE;
+    KillTimer(g_wnd, TIMER_DEBOUNCE);
+    Log(L"Paused while the screens are changed.");
+    UpdateTip();
+}
+
+static void EndChanging(void)
+{
+    if (!g_changing) return;
+    g_changing = FALSE;
+    g_auto = RegGetDword(L"AutoRestore", 1) != 0;
+    Log(L"Pause for changes ended.");
+    UpdateTip();
+}
+
+/* Keep my change: set the layout the user had made once more, and save it. */
+static void KeepChange(void)
+{
+    static wchar_t desc[512];
+    if (!g_undone) return;
+    DwLayout mine = g_handMade;
+    g_undone = FALSE;                  /* mine owns it now */
+    Log(L"Keeping the change made by hand.");
+    DwApplyResult r = dw_apply(&mine);
+    Log(L"  SetDisplayConfig: full %ld, topology %ld, retry %ld -> status %d", r.full, r.topology, r.retry, (int)r.status);
+    dw_free(&mine);
+    if (r.status == DW_APPLY_OK && SaveCurrent()) {
+        dw_describe(&g_saved, dw_text(S_MIRRORED), desc, 512);
+        Notify(UI_MOOD_OK, dw_text(S_SAVED_TITLE), desc, TRUE);
+    } else {
+        StartChanging();
+        Notify(UI_MOOD_WARN, dw_text(S_CHANGE_HEAD), dw_text(S_KEEP_FAILED), TRUE);
+    }
 }
 
 static void Check(BOOL manual)
@@ -355,6 +434,7 @@ static void Check(BOOL manual)
     if (wcscmp(available, g_lastAvailable) != 0) {    /* other screens plugged in: a new chance */
         wcsncpy(g_lastAvailable, available, SIG_LEN - 1);
         g_tries = 0;
+        ScreenEvent();
     }
     if (!dw_all_available(&g_saved, available, missing, 512)) {
         if (manual) {
@@ -368,22 +448,45 @@ static void Check(BOOL manual)
     DwLayout active;
     if (!dw_query(&active, QDC_ONLY_ACTIVE_PATHS)) return;
     dw_signature(&active, now, SIG_LEN);
-    dw_free(&active);
     dw_signature(&g_saved, want, SIG_LEN);
     if (wcscmp(now, want) == 0) {
+        dw_free(&active);
         g_tries = 0;
         g_failed = FALSE;
+        g_screenEvent = FALSE;
+        g_gameLogged = FALSE;
         if (manual) Notify(UI_MOOD_OK, dw_text(S_STATE_OK_HEAD), dw_text(S_ALREADY), TRUE);
         return;
     }
-    if (!manual && g_tries >= MAX_TRIES) return;
+    if (!manual && (g_tries >= MAX_TRIES || FullScreenGame())) {
+        if (g_tries < MAX_TRIES && !g_gameLogged) {
+            Log(L"Layout differs, but a program runs in exclusive full screen: waiting until it ends.");
+            g_gameLogged = TRUE;
+        }
+        dw_free(&active);
+        return;
+    }
+    g_gameLogged = FALSE;
 
+    BOOL byHand = !manual && !g_screenEvent;
     g_tries++;
-    Log(L"Layout differs (attempt %d).", g_tries);
+    Log(L"Layout differs (attempt %d%s).", g_tries, byHand ? L", changed while all screens were on" : L"");
     Log(L"  is:        %s", now);
     Log(L"  should be: %s", want);
     DwApplyResult r = dw_apply(&g_saved);
     Log(L"  SetDisplayConfig: full %ld, topology %ld, retry %ld -> status %d", r.full, r.topology, r.retry, (int)r.status);
+    if (byHand && (r.status == DW_APPLY_OK || r.status == DW_APPLY_TOPOLOGY_ONLY)) {
+        /* probably on purpose: say so, and offer to keep it (the window, or a click on the notification) */
+        g_failed = FALSE;
+        ForgetHandMade();
+        g_handMade = active;           /* g_handMade owns it now */
+        g_undone = TRUE;
+        Log(L"  Put back; the window offers to keep the change or to pause.");
+        if (win_visible()) Refresh();
+        else if (g_notify) Balloon(UI_MOOD_INFO, dw_text(S_UNDONE_HEAD), dw_text(S_UNDONE_NOTE));
+        return;
+    }
+    dw_free(&active);
     switch (r.status) {
     case DW_APPLY_OK:
         g_failed = FALSE;
@@ -463,12 +566,17 @@ static LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
         Refresh();
         return 0;
     case WM_DEVICECHANGE:
+        /* a monitor came or went (only monitors were asked for; USB sticks and the like are volumes) */
+        if ((wp == DBT_DEVICEARRIVAL || wp == DBT_DEVICEREMOVECOMPLETE) && lp &&
+            ((const DEV_BROADCAST_HDR *)lp)->dbch_devicetype == DBT_DEVTYP_DEVICEINTERFACE)
+            ScreenEvent();
         if (wp == DBT_DEVNODES_CHANGED || wp == DBT_DEVICEARRIVAL || wp == DBT_DEVICEREMOVECOMPLETE) Kick();
         return TRUE;
     case WM_POWERBROADCAST:
-        if (wp == PBT_APMRESUMEAUTOMATIC || wp == PBT_APMRESUMESUSPEND) Kick();
+        if (wp == PBT_APMRESUMEAUTOMATIC || wp == PBT_APMRESUMESUSPEND) { ScreenEvent(); Kick(); }
         return TRUE;
     case WM_WTSSESSION_CHANGE:
+        ScreenEvent();
         Kick();
         return 0;
     case WM_TIMER:
@@ -481,12 +589,15 @@ static LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
         switch (LOWORD(lp)) {
         case NIN_SELECT:          /* a click */
         case NIN_KEYSELECT:       /* Enter or Space on the icon */
+        case NIN_BALLOONUSERCLICK:   /* a click on one of its notifications */
             OpenWindow();
             break;
         case WM_CONTEXTMENU:      /* right click, Shift+F10, menu key */
             ShowMenu((short)LOWORD(wp), (short)HIWORD(wp));
             break;
         case WM_LBUTTONDBLCLK:    /* as before: a double click restores at once */
+            ForgetHandMade();
+            EndChanging();
             g_tries = 0;
             Check(TRUE);
             Refresh();
@@ -502,23 +613,32 @@ static LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
     case WM_COMMAND:
         switch (LOWORD(wp)) {
         case ID_OPEN: OpenWindow(); break;
-        case ID_SAVE:
+        case ID_SAVE:              /* also Save new layout at the end of a pause for changes */
             if (SaveCurrent()) {
                 static wchar_t desc[512];
+                ForgetHandMade();
+                EndChanging();
                 dw_describe(&g_saved, dw_text(S_MIRRORED), desc, 512);
                 Notify(UI_MOOD_OK, dw_text(S_SAVED_TITLE), desc, TRUE);
             } else {
                 Notify(UI_MOOD_BAD, dw_text(S_NOTE_NOT_SAVED), dw_text(S_SAVE_FAILED), TRUE);
             }
             break;
-        case ID_RESTORE: g_tries = 0; Check(TRUE); break;
-        case ID_AUTO: g_auto = !g_auto; RegSetDword(L"AutoRestore", g_auto); UpdateTip(); if (g_auto) Kick(); break;
+        case ID_RESTORE: ForgetHandMade(); EndChanging(); g_tries = 0; Check(TRUE); break;
+        case ID_AUTO:              /* switched by hand: a pause for changes is over */
+            g_changing = FALSE;
+            g_auto = !g_auto; RegSetDword(L"AutoRestore", g_auto); UpdateTip(); if (g_auto) Kick();
+            break;
+        case ID_KEEP: KeepChange(); break;
+        case ID_PAUSE: StartChanging(); break;
+        case ID_CANCEL_CHANGE: EndChanging(); g_tries = 0; Check(TRUE); break;
         case ID_NOTIFY: g_notify = !g_notify; RegSetDword(L"Notifications", g_notify); break;
         case ID_STARTUP: SetStartup(!StartupEnabled()); break;
         case ID_LOG: ShellExecuteW(NULL, L"open", g_logFile, NULL, NULL, SW_SHOWNORMAL); break;
         case ID_FOLDER: ShellExecuteW(NULL, L"open", g_dir, NULL, NULL, SW_SHOWNORMAL); break;
         case ID_EXIT: DestroyWindow(h); break;
         case ID_HIDDEN:
+            ForgetHandMade();      /* closed without keeping the change: it stays undone */
             /* the first time the window goes away: say where the program is now */
             if (!RegGetDword(L"HideHintShown", 0)) {
                 RegSetDword(L"HideHintShown", 1);

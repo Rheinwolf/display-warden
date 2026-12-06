@@ -1,4 +1,4 @@
-<!-- translation: README.md 12bc7dd512d90f90 -->
+<!-- translation: README.md 223a9620a7908f14 -->
 <img src="../../res/app.ico" width="64" alt="Ikon Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Terjemahan ini dibuat dengan bantuan AI. [Versi asli bahasa Inggris](../../README.md) adalah acuan yang berlaku.
 
-**Version 0.1.3** · Lisensi MIT · [Changelog](../../CHANGELOG.md) · [Keamanan](SECURITY.md) · [Berkontribusi](CONTRIBUTING.md) · [Aksesibilitas](ACCESSIBILITY.md) · [Wiki](../../wiki/id/Home-id.md)
+**Version 0.2.0** · Lisensi MIT · [Changelog](../../CHANGELOG.md) · [Keamanan](SECURITY.md) · [Berkontribusi](CONTRIBUTING.md) · [Aksesibilitas](ACCESSIBILITY.md) · [Wiki](../../wiki/id/Home-id.md)
 
 Program kecil di area pemberitahuan Windows yang mengingat tata letak layar Anda, termasuk pencerminan,
 dan mengembalikannya saat monitor atau TV yang tadi dimatikan menyala lagi.
@@ -58,18 +58,24 @@ Mulai saat itu:
 
 - Sebuah layar mati: Display Warden menunggu dan tidak mengubah apa pun selama ada layar dari tata letak yang tersimpan yang hilang.
 - Layar menyala lagi: sekitar 3 detik kemudian tata letak yang tersimpan dipasang lagi. Berkedip sebentar itu normal.
-- Ada hal lain yang berbeda saat semua layar ada (misalnya sebuah game mengubah tata letak): itu juga dikembalikan.
+- Anda sendiri mengubah tata letak saat semua layar menyala (memutar layar, resolusi lain, Win+P): itu juga
+  dikembalikan, dan sebuah pemberitahuan memberi tahu Anda. Klik pemberitahuan itu untuk mempertahankan
+  perubahan Anda dengan satu klik, atau untuk menjeda Display Warden selagi Anda mengubah lagi.
+- Sebuah game dalam layar penuh eksklusif mengubah resolusi: Display Warden membiarkannya sampai game selesai.
 
 ## Jendela
 
-Klik pada ikon membuka jendela; menjalankan Display Warden untuk kedua kalinya melakukan hal yang sama.
-Jendela itu menampilkan:
+Klik pada ikon atau pada salah satu pemberitahuannya membuka jendela; menjalankan Display Warden untuk kedua
+kalinya melakukan hal yang sama. Jendela itu menampilkan:
 
 - **Tata letak yang tersimpan** sebagai peta kecil layar, dengan kapan disimpan dan **Simpan ulang**.
 - **Status:** semuanya sesuai yang tersimpan, menunggu layar, ada yang berbeda, dijeda, atau error. Pesan
   seperti "Tata letak layar dipulihkan" muncul di sini selama jendela terbuka.
 - **Tiga sakelar:** pulihkan otomatis, tampilkan pemberitahuan, mulai bersama Windows.
 - **Buka file log**, **Pulihkan sekarang**, menu bahasa (diingat untuk lain kali) dan tautan ke halaman ini.
+- Setelah perubahan Anda dibatalkan: **Pertahankan perubahan saya** memasangnya lagi dan menyimpannya;
+  **Jeda** berhenti mengawasi selagi Anda mengubah lagi, lalu **Simpan tata letak baru** menyimpannya dan
+  pengawasan dimulai lagi, atau **Batal** mengembalikan tata letak yang tersimpan.
 
 Menutup jendela (**×**, Esc atau Alt+F4) hanya menyembunyikannya: Display Warden terus mengawasi di area
 pemberitahuan. Untuk keluar, klik kanan ikon → **Keluar**.
@@ -90,8 +96,9 @@ Klik kanan ikon (atau pilih dengan papan ketik lalu tekan Shift+F10 atau tombol 
 | **Buka folder data** | `%APPDATA%\DisplayWarden`, berisi tata letak yang tersimpan dan log. |
 
 Selama pemulihan otomatis aktif dan semua layar ada, **setiap** perubahan pada tata letak dibatalkan,
-termasuk perubahan Anda sendiri. Untuk mempertahankan perubahan: lakukan perubahannya, lalu
-**Simpan tata letak saat ini** lagi.
+termasuk perubahan Anda sendiri: Display Warden tidak bisa tahu siapa yang membuatnya. Namun, program ini
+memberi tahu Anda lewat pemberitahuan; klik pemberitahuan itu dan pilih **Pertahankan perubahan saya**. Atau
+lakukan perubahannya, lalu **Simpan tata letak saat ini** lagi.
 
 ## Apa yang disimpan dan dipulihkan
 

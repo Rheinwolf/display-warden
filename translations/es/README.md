@@ -1,4 +1,4 @@
-<!-- translation: README.md 12bc7dd512d90f90 -->
+<!-- translation: README.md 223a9620a7908f14 -->
 <img src="../../res/app.ico" width="64" alt="Icono de Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Esta traducción se hizo con ayuda de IA. El [original en inglés](../../README.md) es el que vale.
 
-**Version 0.1.3** · Licencia MIT · [Changelog](../../CHANGELOG.md) · [Seguridad](SECURITY.md) · [Colaborar](CONTRIBUTING.md) · [Accesibilidad](ACCESSIBILITY.md) · [Wiki](../../wiki/es/Home-es.md)
+**Version 0.2.0** · Licencia MIT · [Changelog](../../CHANGELOG.md) · [Seguridad](SECURITY.md) · [Colaborar](CONTRIBUTING.md) · [Accesibilidad](ACCESSIBILITY.md) · [Wiki](../../wiki/es/Home-es.md)
 
 Un pequeño programa de la bandeja del sistema para Windows que recuerda la distribución de tus pantallas,
 duplicación incluida, y la vuelve a poner cuando un monitor o un televisor que estaba apagado se enciende de nuevo.
@@ -58,11 +58,15 @@ A partir de ahí:
 
 - Una pantalla se apaga: Display Warden espera y no cambia nada mientras falte una pantalla de la distribución guardada.
 - La pantalla se vuelve a encender: unos 3 segundos después se restablece la distribución guardada. Un parpadeo breve es normal.
-- Algo más se desvía mientras están todas las pantallas (por ejemplo, un juego cambió la distribución): también se vuelve a poner.
+- Cambias tú mismo la distribución mientras todas las pantallas están encendidas (girar una pantalla, otra
+  resolución, Win+P): también se vuelve a poner, y una notificación te lo dice. Haz clic en ella para mantener
+  tu cambio con un solo clic o para pausar Display Warden mientras cambias más.
+- Un juego en pantalla completa exclusiva cambia la resolución: Display Warden no lo toca hasta que el juego termina.
 
 ## La ventana
 
-Un clic en el icono abre la ventana; iniciar Display Warden por segunda vez hace lo mismo. Muestra:
+Un clic en el icono o en una de sus notificaciones abre la ventana; iniciar Display Warden por segunda vez
+hace lo mismo. Muestra:
 
 - **La distribución guardada** como un pequeño mapa de las pantallas, con cuándo se guardó y **Volver a guardar**.
 - **El estado:** todo como está guardado, esperando una pantalla, algo difiere, en pausa o un error.
@@ -70,6 +74,9 @@ Un clic en el icono abre la ventana; iniciar Display Warden por segunda vez hace
 - **Tres interruptores:** restaurar automáticamente, mostrar notificaciones, iniciar con Windows.
 - **Abrir archivo de registro**, **Restaurar ahora**, un menú de idioma (se recuerda para la próxima vez) y un
   enlace a esta página.
+- Después de que se deshiciera un cambio tuyo: **Mantener mi cambio** lo vuelve a aplicar y lo guarda; **Pausar**
+  deja de vigilar mientras cambias más; luego **Guardar nueva distribución** lo guarda y la vigilancia vuelve a
+  empezar, o **Cancelar** trae de vuelta la distribución guardada.
 
 Cerrar la ventana (**×**, Esc o Alt+F4) solo la oculta: Display Warden sigue vigilando en el área de
 notificación. Para salir, clic con el botón derecho en el icono → **Salir**.
@@ -90,7 +97,9 @@ Haz clic con el botón derecho en el icono (o selecciónalo con el teclado y pul
 | **Abrir carpeta de datos** | `%APPDATA%\DisplayWarden`, con la distribución guardada y el registro. |
 
 Mientras la restauración automática esté activada y estén todas las pantallas, se deshace **cada** cambio en
-la distribución, también los tuyos. Para conservar un cambio: hazlo y vuelve a elegir **Guardar distribución actual**.
+la distribución, también los tuyos: Display Warden no puede saber quién lo hizo. Eso sí, te lo dice en una
+notificación; haz clic en ella y elige **Mantener mi cambio**. O haz el cambio y vuelve a elegir
+**Guardar distribución actual**.
 
 ## Qué guarda y restaura
 

@@ -1,4 +1,4 @@
-<!-- translation: README.md 12bc7dd512d90f90 -->
+<!-- translation: README.md 223a9620a7908f14 -->
 <img src="../../res/app.ico" width="64" alt="Icona di Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Questa traduzione è stata realizzata con l'aiuto dell'IA. Fa fede l'[originale inglese](../../README.md).
 
-**Version 0.1.3** · Licenza MIT · [Changelog](../../CHANGELOG.md) · [Sicurezza](SECURITY.md) · [Contribuire](CONTRIBUTING.md) · [Accessibilità](ACCESSIBILITY.md) · [Wiki](../../wiki/it/Home-it.md)
+**Version 0.2.0** · Licenza MIT · [Changelog](../../CHANGELOG.md) · [Sicurezza](SECURITY.md) · [Contribuire](CONTRIBUTING.md) · [Accessibilità](ACCESSIBILITY.md) · [Wiki](../../wiki/it/Home-it.md)
 
 Un piccolo programma per l'area di notifica di Windows che ricorda la disposizione dei tuoi schermi,
 duplicazione compresa, e la rimette a posto quando un monitor o un televisore spento torna acceso.
@@ -59,11 +59,15 @@ Da quel momento:
 
 - Uno schermo si spegne: Display Warden aspetta e non cambia nulla finché manca uno schermo della disposizione salvata.
 - Lo schermo si riaccende: circa 3 secondi dopo la disposizione salvata viene impostata di nuovo. Un breve sfarfallio è normale.
-- Qualcos'altro è diverso mentre tutti gli schermi ci sono (per esempio un gioco ha cambiato la disposizione): anche questo viene rimesso a posto.
+- Cambi tu la disposizione mentre tutti gli schermi sono accesi (ruoti uno schermo, un'altra risoluzione, Win+P):
+  anche in questo caso viene rimessa la disposizione salvata, e una notifica te lo dice. Fai clic sulla notifica
+  per mantenere la tua modifica con un clic, oppure per mettere in pausa Display Warden mentre cambi altro.
+- Un gioco a schermo intero esclusivo cambia la risoluzione: Display Warden lo lascia stare finché il gioco non finisce.
 
 ## La finestra
 
-Un clic sull'icona apre la finestra; avviare Display Warden una seconda volta fa lo stesso. Mostra:
+Un clic sull'icona o su una delle sue notifiche apre la finestra; avviare Display Warden una seconda volta fa
+lo stesso. Mostra:
 
 - **La disposizione salvata** come piccola mappa degli schermi, con quando è stata salvata e
   **Salva di nuovo**.
@@ -72,6 +76,9 @@ Un clic sull'icona apre la finestra; avviare Display Warden una seconda volta fa
 - **Tre interruttori:** ripristina automaticamente, mostra notifiche, avvia con Windows.
 - **Apri il file di log**, **Ripristina ora**, un menu delle lingue (ricordata per la volta dopo) e un
   link a questa pagina.
+- Dopo che una tua modifica è stata annullata: **Mantieni la modifica** la reimposta e la salva; **Pausa**
+  smette di sorvegliare mentre cambi altro, poi **Salva la nuova disposizione** la salva e la sorveglianza
+  riprende, oppure **Annulla** riporta la disposizione salvata.
 
 Chiudere la finestra (**×**, Esc o Alt+F4) la nasconde soltanto: Display Warden continua a sorvegliare
 nell'area di notifica. Per uscire: clic destro sull'icona → **Esci**.
@@ -92,7 +99,8 @@ Clic destro sull'icona (oppure selezionala con la tastiera e premi Maiusc+F10 o 
 | **Apri la cartella dei dati** | `%APPDATA%\DisplayWarden`, con la disposizione salvata e il log. |
 
 Finché il ripristino automatico è attivo e tutti gli schermi ci sono, **ogni** modifica alla disposizione
-viene annullata, anche le tue. Per mantenere una modifica: falla, poi usa di nuovo
+viene annullata, anche le tue: Display Warden non può sapere chi l'ha fatta. Però te lo dice con una
+notifica; fai clic sulla notifica e scegli **Mantieni la modifica**. Oppure fai la modifica, poi usa di nuovo
 **Salva la disposizione attuale**.
 
 ## Cosa viene salvato e ripristinato

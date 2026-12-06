@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 8e9d35b655372292 -->
+<!-- translation: SECURITY.md 6f4389b960242627 -->
 # Kebijakan keamanan
 
 <!-- languages -->
@@ -14,7 +14,7 @@ Hanya rilis terbaru yang mendapat perbaikan.
 
 | Versi | Didukung |
 |---|---|
-| 0.1.x | ya |
+| 0.2.x | ya |
 | lebih lama | tidak, mohon perbarui |
 
 ## Melaporkan masalah

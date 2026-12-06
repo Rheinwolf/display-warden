@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md 75729e1df18dd423 -->
+<!-- translation: FAQ.md edad58ec347b4c12 -->
 # FAQ
 
 <!-- languages -->
@@ -29,8 +29,11 @@ disposizione di Windows resta com'è finché lo schermo non torna.
 
 ## Ho cambiato la disposizione di proposito e Display Warden l'ha rimessa com'era.
 
-È proprio per questo che esiste. Salva la nuova disposizione (clic destro → **Salva la disposizione attuale**)
-oppure disattiva per un po' **Ripristina automaticamente**.
+È proprio per questo che esiste: non può sapere se la disposizione l'hai cambiata tu o Windows. Però te lo
+dice con una notifica. Fai clic sulla notifica, poi **Mantieni la modifica** reimposta la tua modifica e la
+salva. Per più modifiche di fila, scegli **Pausa**, sistema tutto, poi **Salva la nuova disposizione**. Puoi
+anche salvare la nuova disposizione dal menu (clic destro → **Salva la disposizione attuale**) oppure
+disattivare per un po' **Ripristina automaticamente**.
 
 ## Posso avere disposizioni diverse, per esempio una per giocare sul televisore?
 

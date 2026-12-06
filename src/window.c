@@ -56,6 +56,14 @@ static void status_of(UiMood *mood, const wchar_t **head, const wchar_t **text, 
         *mood = g.noteMood; *head = g.noteHead; *text = g.noteText;
         return;
     }
+    if (g.v.changing) {
+        *mood = UI_MOOD_INFO; *head = dw_text(S_CHANGE_HEAD); *text = dw_text(S_CHANGE_TEXT);
+        return;
+    }
+    if (g.v.undone) {
+        *mood = UI_MOOD_WARN; *head = dw_text(S_UNDONE_HEAD); *text = dw_text(S_UNDONE_TEXT);
+        return;
+    }
     switch (g.v.state) {
     case DW_STATE_NONE:
         *mood = UI_MOOD_INFO; *head = dw_text(S_TIP_NONE); *text = dw_text(S_STATE_NONE_TEXT);
@@ -105,7 +113,7 @@ static void draw_layout_card(UiCanvas *c)
     }
 
     /* label, the layout in words, when it was saved; centered in the card */
-    int tx = 212, right = v->saved ? 680 - 20 - g.againW - 16 : 660;
+    int tx = 212, right = v->saved && !v->changing ? 680 - 20 - g.againW - 16 : 660;
     int tw = ui_s((float)(right - tx));
     UINT fl = DT_WORDBREAK | DT_END_ELLIPSIS | DT_NOPREFIX | DT_EDITCONTROL;
     const wchar_t *label = v->saved ? dw_text(S_WIN_LAYOUT) : dw_text(S_WIN_CURRENT);
@@ -177,15 +185,25 @@ static void apply(void)
     ui_set_text(g.link, URL_SHOWN);
     ui_set_text(g.again, dw_text(S_WIN_SAVE_AGAIN));
     ui_set_text(g.log, dw_text(S_MENU_LOG));
-    ui_set_text(g.primary, g.v.saved ? dw_text(S_WIN_RESTORE) : dw_text(S_WIN_SAVE));
-    ui_set_text(g.hide, dw_text(S_WIN_CLOSE));
+    /* the two buttons on the right: what fits the moment */
+    if (g.v.changing) {
+        ui_set_text(g.primary, dw_text(S_CHANGE_SAVE));
+        ui_set_text(g.hide, dw_text(S_SETUP_CANCEL));
+    } else if (g.v.undone) {
+        ui_set_text(g.primary, dw_text(S_UNDONE_KEEP));
+        ui_set_text(g.hide, dw_text(S_UNDONE_PAUSE));
+    } else {
+        ui_set_text(g.primary, g.v.saved ? dw_text(S_WIN_RESTORE) : dw_text(S_WIN_SAVE));
+        ui_set_text(g.hide, dw_text(S_WIN_CLOSE));
+    }
     const DwString sw[3] = { S_MENU_AUTO, S_MENU_NOTIFY, S_MENU_STARTUP };
     const BOOL on[3] = { g.v.autoRestore, g.v.notify, g.v.startup };
     for (int k = 0; k < 3; k++) {
         ui_set_text(g.sw[k], dw_text(sw[k]));
         SendMessageW(g.sw[k], BM_SETCHECK, on[k] ? BST_CHECKED : BST_UNCHECKED, 0);
     }
-    ShowWindow(g.again, g.v.saved ? SW_SHOWNA : SW_HIDE);
+    /* while paused for changes, Save new layout below does the same */
+    ShowWindow(g.again, g.v.saved && !g.v.changing ? SW_SHOWNA : SW_HIDE);
 
     /* what screen readers read for the two drawn areas */
     _snwprintf(name, 1024, L"%ls: %ls", g.v.saved ? dw_text(S_WIN_LAYOUT) : dw_text(S_WIN_CURRENT), g.v.layout);
@@ -274,10 +292,19 @@ static void command(int id)
         break;
     }
     case C_MIN: ShowWindow(g.w, SW_MINIMIZE); break;
-    case C_CLOSE: case C_HIDE: case IDCANCEL: hide(); break;
+    case C_CLOSE: case IDCANCEL: hide(); break;
+    case C_HIDE:
+        if (g.v.changing) tell(ID_CANCEL_CHANGE);
+        else if (g.v.undone) tell(ID_PAUSE);
+        else hide();
+        break;
     case C_LINK: ShellExecuteW(g.w, L"open", URL, NULL, NULL, SW_SHOWNORMAL); break;
     case C_SAVE_AGAIN: tell(ID_SAVE); break;
-    case C_PRIMARY: case IDOK: tell(g.v.saved ? ID_RESTORE : ID_SAVE); break;
+    case C_PRIMARY: case IDOK:
+        if (g.v.changing) tell(ID_SAVE);
+        else if (g.v.undone) tell(ID_KEEP);
+        else tell(g.v.saved ? ID_RESTORE : ID_SAVE);
+        break;
     case C_LOG: tell(ID_LOG); break;
     case C_AUTO: tell(ID_AUTO); break;
     case C_NOTIFY: tell(ID_NOTIFY); break;

@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.2.0
+- **Display Warden tells you when it undid a change of yours, and lets you keep it.** When the layout
+  changes while all screens are on the whole time (a screen rotated, another resolution, Win+P), the user
+  most probably did it, not Windows. The saved layout is still put back, as before, but now a notification
+  says "Your change was undone". A click on it opens the window, which offers:
+  - **Keep my change**: sets the change once more and saves it as the new layout. If that does not work,
+    Display Warden pauses instead and says so
+  - **Pause**: no restoring while you change more. Then **Save new layout** saves what you set up and
+    watching starts again, or **Cancel** brings the saved layout back. The pause is not saved: after a
+    restart Display Warden watches again, so a forgotten pause does not last
+- After a screen was switched on or off, plugged in or out, or the PC woke up or was unlocked, a
+  difference counts as made by Windows, and the layout is put back as before, with the usual notification
+- A click on any notification of Display Warden now opens the window
+- **Older games in exclusive full screen are left alone.** Such a game sets its own resolution;
+  Display Warden used to set the saved one again after 3 seconds, which could throw the game out. Now it
+  waits until the game ends (the log says so once); Windows then sets the old resolution again by itself
+- While paused for changes, the window hides **Save again** next to the layout, because **Save new
+  layout** does the same
+- 9 new texts in all 16 languages; README and FAQ describe the new behaviour
+- `build/preview.exe` draws the two new states of the window in every language, so long translations
+  can be checked
+
 ## 0.1.3
 - **Fixed: the window could become huge after the screens changed.** When screens are switched on or
   off or rearranged, Windows moves the open and hidden windows around and may give them another size

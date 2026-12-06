@@ -236,6 +236,15 @@ int wmain(int argc, wchar_t **argv)
     demo(&v, DW_STATE_FAILED, TRUE);
     win_update(&v);
     window_shot(L"window-failed-en");
+    demo(&v, DW_STATE_OK, TRUE);           /* a change made by hand was put back */
+    v.undone = TRUE;
+    win_update(&v);
+    window_shot(L"window-undone-en");
+    demo(&v, DW_STATE_DIFFERS, TRUE);      /* paused while the screens are changed */
+    v.changing = TRUE;
+    v.autoRestore = FALSE;
+    win_update(&v);
+    window_shot(L"window-changing-en");
 
     language("de");
     win_relabel();
@@ -246,6 +255,15 @@ int wmain(int argc, wchar_t **argv)
     v.autoRestore = FALSE;
     win_update(&v);
     window_shot(L"window-paused-de");
+    demo(&v, DW_STATE_OK, TRUE);
+    v.undone = TRUE;
+    win_update(&v);
+    window_shot(L"window-undone-de");
+    demo(&v, DW_STATE_DIFFERS, TRUE);
+    v.changing = TRUE;
+    v.autoRestore = FALSE;
+    win_update(&v);
+    window_shot(L"window-changing-de");
 
     for (int i = 0; i < dw_language_count; i++) {
         wchar_t name[64];
@@ -261,6 +279,19 @@ int wmain(int argc, wchar_t **argv)
             sub[MAX_PATH - 1] = 0;
             CreateDirectoryW(sub, NULL);
         }
+        window_shot(name);
+        /* the longest texts of the window: they must fit in every language */
+        v.undone = TRUE;
+        win_update(&v);
+        _snwprintf(name, 64, L"lang\\window-undone-%hs", dw_languages[i].code);
+        name[63] = 0;
+        window_shot(name);
+        v.undone = FALSE;
+        v.changing = TRUE;
+        v.autoRestore = FALSE;             /* as the program does it while paused */
+        win_update(&v);
+        _snwprintf(name, 64, L"lang\\window-changing-%hs", dw_languages[i].code);
+        name[63] = 0;
         window_shot(name);
     }
     win_destroy();
