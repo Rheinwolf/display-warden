@@ -1,0 +1,116 @@
+name: Release
+
+# Runs on every push to main. When the version in src/version.h has no release yet: run all checks,
+# build the exe, create the annotated tag vX.Y.Z and the GitHub release, with the notes taken from that
+# version's section in CHANGELOG.md (a missing section fails the release). The release carries the exe,
+# a zip with the exe and the docs, and the SHA256 checksums of both, because the exe is not code-signed.
+# Tag and release are made in this one workflow on purpose: a tag pushed by a workflow does not start
+# other workflows.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+
+      - name: Version and whether it is released already
+        id: v
+        run: |
+          version=$(sed -n 's/^#define DW_VERSION  *"\(.*\)"$/\1/p' src/version.h)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "Release v$version exists already: nothing to release."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Version $version has no release yet."
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run all checks
+        if: steps.v.outputs.new == 'true'
+        run: |
+          python3 .github/check.py
+          sh tests/run.sh
+
+      - name: Build
+        if: steps.v.outputs.new == 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q gcc-mingw-w64-x86-64
+          sh build.sh
+
+      - name: Package and checksums
+        if: steps.v.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          mkdir -p dist/DisplayWarden
+          cp build/DisplayWarden.exe dist/
+          cp build/DisplayWarden.exe README.md LICENSE CHANGELOG.md SECURITY.md dist/DisplayWarden/
+          mkdir -p dist/DisplayWarden/translations && cp -r translations/* dist/DisplayWarden/translations/
+          (cd dist && zip -qr "DisplayWarden-$VERSION.zip" DisplayWarden)
+          (cd dist && sha256sum DisplayWarden.exe "DisplayWarden-$VERSION.zip" > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Release notes from CHANGELOG.md
+        if: steps.v.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          awk -v v="## $VERSION" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then echo "No CHANGELOG section for $VERSION"; exit 1; fi
+          {
+            echo
+            echo "### SHA256"
+            echo
+            echo '```'
+            cat dist/SHA256SUMS.txt
+            echo '```'
+          } >> notes.md
+          cat notes.md
+
+      - name: Create tag
+        if: steps.v.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            echo "Tag v$VERSION exists already."
+          else
+            git -c user.name=Rheinwolf -c user.email=noreply@example.invalid tag -a "v$VERSION" -m "$VERSION"
+            git push origin "v$VERSION"
+          fi
+
+      - name: Create release
+        if: steps.v.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          gh release create "v$VERSION" --title "Display Warden $VERSION" --notes-file notes.md --verify-tag \
+            dist/DisplayWarden.exe "dist/DisplayWarden-$VERSION.zip" dist/SHA256SUMS.txt
+
+      # The wiki only exists once it has a first page (made in the browser) and, for a private
+      # repository, on a paid plan. Until then this step just says so.
+      - name: Copy wiki/ to the GitHub wiki
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki-repo
+          find wiki-repo -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r wiki/. wiki-repo/
+          cd wiki-repo
+          git add -A
+          if git diff --cached --quiet; then echo "Wiki is up to date."; exit 0; fi
+          git -c user.name=Rheinwolf -c user.email=noreply@example.invalid commit -q -m "Wiki from ${GITHUB_SHA::7}"
+          git push -q

@@ -1,0 +1,49 @@
+name: Bug report
+description: The layout is not restored, restored wrongly, or something else is broken
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Security problems please report privately, see SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Display Warden version
+      description: Hover over the tray icon.
+      placeholder: "x.y.z"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and graphics card
+      placeholder: "Windows 11 24H2, NVIDIA GeForce RTX 4070, driver 581.xx"
+    validations:
+      required: true
+  - type: textarea
+    id: screens
+    attributes:
+      label: Your screens and how they are connected
+      placeholder: |
+        - 4K monitor, DisplayPort, main screen
+        - 4K TV through an AV receiver, HDMI, mirrored from the monitor
+        - Second monitor, HDMI, to the right
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, what happened, and what did you expect?
+      placeholder: |
+        1. Switched the monitor off, played on the TV
+        2. Switched the monitor on again
+        3. The TV was no longer mirrored
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log file
+      description: Right-click the tray icon, "Open log file", and paste the lines from the time it happened.
+      render: text

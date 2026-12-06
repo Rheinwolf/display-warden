@@ -1,0 +1,63 @@
+# Automatic check on every push and pull request: the same steps as on a PC, one step each, so the log
+# shows which one failed. The exe is built on Linux with MinGW-w64 (the same compiler as the releases)
+# and then tested on a real Windows machine from GitHub.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A new push stops the run of the one before
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # Pinned to the full commit of the release (Dependabot keeps them up to date)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+
+      - name: Repository, versions, texts, statistics and translations
+        run: python3 .github/check.py
+
+      - name: Logic tests on Linux, with AddressSanitizer
+        run: sh tests/run.sh
+
+      - name: Install MinGW-w64
+        run: sudo apt-get update -q && sudo apt-get install -y -q gcc-mingw-w64-x86-64
+
+      - name: Build the exe (warnings are errors)
+        run: sh build.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: build
+          path: build/*.exe
+          retention-days: 7
+
+  windows:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333   # v8.0.2
+        with:
+          name: build
+
+      - name: Logic tests on Windows (real Windows headers)
+        run: .\test_topology.exe
+
+      - name: The exe starts and knows its version
+        shell: pwsh
+        run: |
+          $v = (Get-Item .\DisplayWarden.exe).VersionInfo
+          "File version: $($v.FileVersion), product: $($v.ProductName)"
+          if ($v.ProductName -ne 'Display Warden') { throw 'Version resource missing' }

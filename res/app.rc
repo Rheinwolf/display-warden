@@ -1,0 +1,30 @@
+#include <windows.h>
+#include "../src/version.h"
+
+1 ICON "app.ico"
+1 RT_MANIFEST "app.manifest"
+
+1 VERSIONINFO
+FILEVERSION DW_VERSION_MAJOR,DW_VERSION_MINOR,DW_VERSION_PATCH,0
+PRODUCTVERSION DW_VERSION_MAJOR,DW_VERSION_MINOR,DW_VERSION_PATCH,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Rheinwolf"
+      VALUE "FileDescription", "Display Warden - keeps your display layout"
+      VALUE "ProductName", "Display Warden"
+      VALUE "FileVersion", DW_VERSION
+      VALUE "ProductVersion", DW_VERSION
+      VALUE "OriginalFilename", "DisplayWarden.exe"
+      VALUE "LegalCopyright", "MIT license, (c) 2026 Rheinwolf"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END
