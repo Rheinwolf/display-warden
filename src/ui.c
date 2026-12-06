@@ -1177,6 +1177,25 @@ void ui_window_size(HWND w, int cw, int ch)
     SetWindowPos(w, NULL, x, y, pw, ph, SWP_NOZORDER | SWP_NOACTIVATE);
 }
 
+/* When the screens change, Windows moves windows around and may give them another size on the way, for
+ * example while a screen with another scale is the only one left, or when it puts them back afterwards.
+ * Taking that size would leave the content in the top left corner of a far too big window (0.1.0 to 0.1.2). */
+void ui_keep_size(HWND w, WINDOWPOS *p, int cw, int ch)
+{
+    if ((p->flags & SWP_NOSIZE) || IsIconic(w)) return;
+    p->cx = ui_s((float)cw);
+    p->cy = ui_s((float)ch);
+}
+
+BOOL ui_window_fit(HWND w, int cw, int ch)
+{
+    float k = ui_force_scale > 0 ? ui_force_scale : ui_window_scale(w);
+    BOOL changed = k != ui_k;
+    if (changed) ui_set_scale(k);
+    if (!IsIconic(w)) ui_window_size(w, cw, ch);
+    return changed;
+}
+
 void ui_redraw(HWND w) { RedrawWindow(w, NULL, NULL, RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_UPDATENOW); }
 
 void ui_fade_in(HWND w)

@@ -5,8 +5,8 @@
 
 #define DW_VERSION_MAJOR 0
 #define DW_VERSION_MINOR 1
-#define DW_VERSION_PATCH 2
-#define DW_VERSION       "0.1.2"
-#define DW_VERSION_W     L"0.1.2"
+#define DW_VERSION_PATCH 3
+#define DW_VERSION       "0.1.3"
+#define DW_VERSION_W     L"0.1.3"
 
 #endif

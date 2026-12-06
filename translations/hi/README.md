@@ -10,7 +10,7 @@
 > [!NOTE]
 > यह अनुवाद AI की मदद से बनाया गया है। प्रामाणिक संस्करण [अंग्रेज़ी मूल](../../README.md) है।
 
-**Version 0.1.2** · MIT लाइसेंस · [Changelog](../../CHANGELOG.md) · [सुरक्षा](SECURITY.md) · [योगदान](CONTRIBUTING.md) · [एक्सेसिबिलिटी](ACCESSIBILITY.md) · [विकी](../../wiki/hi/Home-hi.md)
+**Version 0.1.3** · MIT लाइसेंस · [Changelog](../../CHANGELOG.md) · [सुरक्षा](SECURITY.md) · [योगदान](CONTRIBUTING.md) · [एक्सेसिबिलिटी](ACCESSIBILITY.md) · [विकी](../../wiki/hi/Home-hi.md)
 
 Windows के लिए एक छोटा ट्रे प्रोग्राम, जो आपके डिस्प्ले का लेआउट (मिररिंग समेत) याद रखता है और बंद किया हुआ
 मॉनिटर या टीवी दोबारा चालू होते ही उसे वापस लगा देता है।

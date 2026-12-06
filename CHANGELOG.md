@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.3
+- **Fixed: the window could become huge after the screens changed.** When screens are switched on or
+  off or rearranged, Windows moves the open and hidden windows around and may give them another size
+  on the way, for example while a screen with another scale is the only one left, or when it puts the
+  windows back afterwards. The window and the setup took that size: the window then filled a large part
+  of the screen, with its content in normal size in the top left corner. Now they keep their own size
+  for each scale, whatever Windows asks for
+- When the screens change, the window and the setup check the scale of the screen they are on and move
+  back inside that screen if they stick out. The window does the same each time it is opened again from
+  the notification area
+- `build/preview.exe --live` also plays what Windows does when the screens change: a far too big size
+  from outside, a screen with twice the scale and back. The windows must keep their size and still look
+  like the drawn pictures; with the mistake of 0.1.2 the test fails
+
 ## 0.1.2
 - **Accessibility statement** in [ACCESSIBILITY.md](ACCESSIBILITY.md), laid out as GitHub recommends it:
   a commitment, the supported environments (Windows 10 and 11, scaling, screen readers, languages),

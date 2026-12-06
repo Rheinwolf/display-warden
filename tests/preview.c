@@ -4,7 +4,8 @@
  *
  *     preview.exe [folder] [scale]        (default: build\preview, 1 = 100 %)
  *     preview.exe --live [folder]         (default: build\live) the real windows, painted by Windows
- *                                         outside the screen, compared with the drawn pictures
+ *                                         outside the screen, compared with the drawn pictures, also
+ *                                         after Windows tried to give them another size
  *
  * Nothing here touches the real display layout, the registry or the Start menu.
  */
@@ -154,6 +155,42 @@ static void live_shot(HWND w, const wchar_t *name, BOOL fade, const wchar_t *dra
     shot(name, ok);
 }
 
+static BOOL size_is(HWND w, int cx, int cy, const wchar_t *what, const wchar_t *after)
+{
+    RECT r;
+    GetWindowRect(w, &r);
+    int x = r.right - r.left, y = r.bottom - r.top;
+    BOOL ok = abs(x - cx) <= 1 && abs(y - cy) <= 1;   /* 1 pixel for rounding at odd scales */
+    wprintf(L"  %ls %ls: %d x %d (should be %d x %d)\n", what, after, x, y, cx, cy);
+    if (!ok) {
+        fwprintf(stderr, L"FAILED %ls has the wrong size %ls\n", what, after);
+        g_failed++;
+    }
+    return ok;
+}
+
+/* When the screens change, Windows moves the windows around and may give them another size on the way:
+ * up to 0.1.2 the window then stayed huge, with its content small in the top left corner. This plays that
+ * outside the screen: a size from someone else, the scale of another screen and back with a far too big
+ * suggested size, as Windows sends it. The window must keep its size for each scale, and then still look
+ * like the drawn picture. */
+static void size_probe(HWND w, const wchar_t *what, const wchar_t *name, const wchar_t *drawn)
+{
+    RECT r;
+    GetWindowRect(w, &r);
+    int cx = r.right - r.left, cy = r.bottom - r.top;
+    UINT dpi = (UINT)(ui_k * 96 + 0.5f);
+    SetWindowPos(w, NULL, -20000, -20000, cx * 5 / 2, cy * 5 / 2, SWP_NOZORDER | SWP_NOACTIVATE);
+    size_is(w, cx, cy, what, L"after a resize by someone else");
+    RECT twice = { -20000, -20000, -20000 + cx * 2, -20000 + cy * 2 };
+    SendMessageW(w, WM_DPICHANGED, MAKEWPARAM(dpi * 2, dpi * 2), (LPARAM)&twice);
+    size_is(w, cx * 2, cy * 2, what, L"at twice the scale");
+    RECT huge = { -20000, -20000, -20000 + cx * 5, -20000 + cy * 5 };
+    SendMessageW(w, WM_DPICHANGED, MAKEWPARAM(dpi, dpi), (LPARAM)&huge);
+    size_is(w, cx, cy, what, L"back at its own scale");
+    live_shot(w, name, FALSE, drawn);
+}
+
 int wmain(int argc, wchar_t **argv)
 {
     if (argc > 1 && wcscmp(argv[1], L"--live") == 0) {
@@ -170,11 +207,13 @@ int wmain(int argc, wchar_t **argv)
         window_shot(L"window-drawn");
         live_shot(w, L"window-live-plain", FALSE, L"window-drawn");
         live_shot(w, L"window-live-fade", TRUE, L"window-drawn");
+        size_probe(w, L"the window", L"window-live-resized", L"window-drawn");
         _snwprintf(path, MAX_PATH, L"%ls\\setup-drawn.png", g_dir);
         path[MAX_PATH - 1] = 0;
         shot(L"setup-drawn", setup_preview(inst, 0, path));
         live_shot(setup_preview_window(), L"setup-live-plain", FALSE, L"setup-drawn");
         live_shot(setup_preview_window(), L"setup-live-fade", TRUE, L"setup-drawn");
+        size_probe(setup_preview_window(), L"the setup", L"setup-live-resized", L"setup-drawn");
         win_destroy();
         ui_done();
         return g_failed ? 1 : 0;

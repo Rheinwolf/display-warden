@@ -145,6 +145,13 @@ HWND ui_window(HINSTANCE inst, const wchar_t *cls, const wchar_t *title, WNDPROC
                int w, int h, void *param);
 float ui_window_scale(HWND w);
 void  ui_window_size(HWND w, int cw, int ch);   /* new client size at 100 %, kept on the screen */
+/* The windows have one size for each scale (cw x ch at 100 %). On WM_WINDOWPOSCHANGING this puts that
+ * size back when someone else, Windows itself for example, wants another one. */
+void  ui_keep_size(HWND w, WINDOWPOS *p, int cw, int ch);
+/* After the screens changed or before showing a hidden window again: takes the scale of the screen the
+ * window is on now, its size for that scale and a place inside that screen's work area. TRUE when the
+ * scale changed. */
+BOOL  ui_window_fit(HWND w, int cw, int ch);
 /* Handles what all hand-drawn windows have in common (painting the scene, dragging by the header,
  * the hand cursor, the drawing of the controls). Returns TRUE if it handled msg (*result is set). */
 BOOL ui_frame_message(HWND w, UINT msg, WPARAM wp, LPARAM lp, const UiCanvas *scene, int header, LRESULT *result);

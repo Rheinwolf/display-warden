@@ -817,13 +817,20 @@ static LRESULT CALLBACK proc(HWND w, UINT msg, WPARAM wp, LPARAM lp)
             ui_redraw(w);
         }
         return 0;
-    case WM_DPICHANGED: {
+    case WM_WINDOWPOSCHANGING:
+        ui_keep_size(w, (WINDOWPOS *)lp, SETUP_W, SETUP_H);
+        break;
+    case WM_DPICHANGED: {   /* the place Windows suggests, the size of the new scale */
         const RECT *s = (const RECT *)lp;
         ui_set_scale(HIWORD(wp) / 96.0f);
-        SetWindowPos(w, NULL, s->left, s->top, s->right - s->left, s->bottom - s->top, SWP_NOZORDER | SWP_NOACTIVATE);
+        SetWindowPos(w, NULL, s->left, s->top, ui_s(SETUP_W), ui_s(SETUP_H), SWP_NOZORDER | SWP_NOACTIVATE);
         relayout();
         return 0;
     }
+    case WM_DISPLAYCHANGE:  /* screens switched on or off, moved or mirrored */
+        ui_window_fit(w, SETUP_W, SETUP_H);
+        relayout();
+        break;
     case WM_CLOSE:
         if (!busy()) DestroyWindow(w);
         return 0;

@@ -10,7 +10,7 @@
 > [!NOTE]
 > Deze vertaling is met behulp van AI gemaakt. Het [Engelse origineel](../../README.md) is leidend.
 
-**Version 0.1.2** · MIT-licentie · [Changelog](../../CHANGELOG.md) · [Beveiliging](SECURITY.md) · [Meewerken](CONTRIBUTING.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Wiki](../../wiki/nl/Home-nl.md)
+**Version 0.1.3** · MIT-licentie · [Changelog](../../CHANGELOG.md) · [Beveiliging](SECURITY.md) · [Meewerken](CONTRIBUTING.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Wiki](../../wiki/nl/Home-nl.md)
 
 Een klein programma voor het systeemvak van Windows dat de indeling van je beeldschermen onthoudt,
 spiegeling inbegrepen, en die terugzet zodra een monitor of tv die was uitgezet weer aangaat.

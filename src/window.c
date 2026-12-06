@@ -301,13 +301,20 @@ static LRESULT CALLBACK proc(HWND w, UINT msg, WPARAM wp, LPARAM lp)
             relayout();
         }
         return 0;
-    case WM_DPICHANGED: {
+    case WM_WINDOWPOSCHANGING:
+        ui_keep_size(w, (WINDOWPOS *)lp, WIN_W, WIN_H);
+        break;
+    case WM_DPICHANGED: {   /* the place Windows suggests, the size of the new scale */
         const RECT *s = (const RECT *)lp;
         ui_set_scale(HIWORD(wp) / 96.0f);
-        SetWindowPos(w, NULL, s->left, s->top, s->right - s->left, s->bottom - s->top, SWP_NOZORDER | SWP_NOACTIVATE);
+        SetWindowPos(w, NULL, s->left, s->top, ui_s(WIN_W), ui_s(WIN_H), SWP_NOZORDER | SWP_NOACTIVATE);
         relayout();
         return 0;
     }
+    case WM_DISPLAYCHANGE:  /* screens switched on or off, moved or mirrored */
+        ui_window_fit(w, WIN_W, WIN_H);
+        relayout();
+        break;
     case WM_CLOSE:          /* Alt+F4: away into the tray, like the close button */
         hide();
         return 0;
@@ -352,9 +359,13 @@ BOOL win_open(HINSTANCE inst, HWND owner, const DwView *v)
         if (!win_create(inst, owner, v)) return FALSE;
         ui_fade_in(g.w);
     } else {
-        win_update(v);
+        g.v = *v;
+        apply();
         if (IsIconic(g.w)) ShowWindow(g.w, SW_RESTORE);
-        else if (!IsWindowVisible(g.w)) ShowWindow(g.w, SW_SHOW);
+        /* the screens may have changed while it was hidden or down in the taskbar */
+        ui_window_fit(g.w, WIN_W, WIN_H);
+        relayout();
+        if (!IsWindowVisible(g.w)) ShowWindow(g.w, SW_SHOW);
     }
     SetForegroundWindow(g.w);
     SetFocus(g.primary);
