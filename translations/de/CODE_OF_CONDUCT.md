@@ -2,7 +2,7 @@
 # Verhaltenskodex
 
 <!-- languages -->
-[English](../../CODE_OF_CONDUCT.md) · **Deutsch**
+[English](../../CODE_OF_CONDUCT.md) · [简体中文](../zh-Hans/CODE_OF_CONDUCT.md) · [हिन्दी](../hi/CODE_OF_CONDUCT.md) · [Español](../es/CODE_OF_CONDUCT.md) · [العربية](../ar/CODE_OF_CONDUCT.md) · [Français](../fr/CODE_OF_CONDUCT.md) · [বাংলা](../bn/CODE_OF_CONDUCT.md) · [Português](../pt/CODE_OF_CONDUCT.md) · [Русский](../ru/CODE_OF_CONDUCT.md) · [Bahasa Indonesia](../id/CODE_OF_CONDUCT.md) · [اردو](../ur/CODE_OF_CONDUCT.md) · **Deutsch** · [日本語](../ja/CODE_OF_CONDUCT.md) · [Italiano](../it/CODE_OF_CONDUCT.md) · [Polski](../pl/CODE_OF_CONDUCT.md) · [Nederlands](../nl/CODE_OF_CONDUCT.md)
 <!-- /languages -->
 
 > [!NOTE]

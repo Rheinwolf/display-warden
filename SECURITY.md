@@ -1,7 +1,7 @@
 # Security policy
 
 <!-- languages -->
-**English** · [Deutsch](translations/de/SECURITY.md)
+**English** · [简体中文](translations/zh-Hans/SECURITY.md) · [हिन्दी](translations/hi/SECURITY.md) · [Español](translations/es/SECURITY.md) · [العربية](translations/ar/SECURITY.md) · [Français](translations/fr/SECURITY.md) · [বাংলা](translations/bn/SECURITY.md) · [Português](translations/pt/SECURITY.md) · [Русский](translations/ru/SECURITY.md) · [Bahasa Indonesia](translations/id/SECURITY.md) · [اردو](translations/ur/SECURITY.md) · [Deutsch](translations/de/SECURITY.md) · [日本語](translations/ja/SECURITY.md) · [Italiano](translations/it/SECURITY.md) · [Polski](translations/pl/SECURITY.md) · [Nederlands](translations/nl/SECURITY.md)
 <!-- /languages -->
 
 ## Supported versions

@@ -25,9 +25,24 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# Languages of the docs and wiki, in the order of the language bar. English is the main version.
+# Languages of the docs and wiki, in the order of the language bar (by number of speakers, as in the
+# other projects of the maintainer). English is the main version.
 LANGS = [
+    ("zh-Hans", "\u7b80\u4f53\u4e2d\u6587"),
+    ("hi", "\u0939\u093f\u0928\u094d\u0926\u0940"),
+    ("es", "Espa\u00f1ol"),
+    ("ar", "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"),
+    ("fr", "Fran\u00e7ais"),
+    ("bn", "\u09ac\u09be\u0982\u09b2\u09be"),
+    ("pt", "Portugu\u00eas"),
+    ("ru", "\u0420\u0443\u0441\u0441\u043a\u0438\u0439"),
+    ("id", "Bahasa Indonesia"),
+    ("ur", "\u0627\u0631\u062f\u0648"),
     ("de", "Deutsch"),
+    ("ja", "\u65e5\u672c\u8a9e"),
+    ("it", "Italiano"),
+    ("pl", "Polski"),
+    ("nl", "Nederlands"),
 ]
 DOCS = ["README.md", "CONTRIBUTING.md", "SECURITY.md", "ACCESSIBILITY.md", "CODE_OF_CONDUCT.md"]
 PAGES = ["Home", "FAQ", "Troubleshooting"]
@@ -139,7 +154,9 @@ def check_texts():
         fail("texts", "src/strings.h: no texts found")
         return
     src = read("src/strings.c")
-    blocks = re.findall(r'\{\s*"([a-z-]+)",\s*LANG_\w+,\s*\{(.*?)\}\s*\}', src, re.S)
+    blocks = re.findall(r'\{\s*"([A-Za-z-]+)",\s*LANG_\w+,\s*\{(.*?)\}\s*\}', src, re.S)
+    if len(blocks) != len(re.findall(r'\{\s*"[^"]*",\s*LANG_\w+,', src)):
+        fail("texts", "src/strings.c: a language block has a code this check cannot read (letters and - only)")
     if not blocks or blocks[0][0] != "en":
         fail("texts", "src/strings.c: English must be the first language")
         return

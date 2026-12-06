@@ -2,7 +2,7 @@
 # Display Warden
 
 <!-- languages -->
-[English](Home) · **Deutsch**
+[English](Home) · [简体中文](Home-zh-Hans) · [हिन्दी](Home-hi) · [Español](Home-es) · [العربية](Home-ar) · [Français](Home-fr) · [বাংলা](Home-bn) · [Português](Home-pt) · [Русский](Home-ru) · [Bahasa Indonesia](Home-id) · [اردو](Home-ur) · **Deutsch** · [日本語](Home-ja) · [Italiano](Home-it) · [Polski](Home-pl) · [Nederlands](Home-nl)
 <!-- /languages -->
 
 > [!NOTE]

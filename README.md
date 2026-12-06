@@ -3,10 +3,10 @@
 # Display Warden
 
 <!-- languages -->
-**English** · [Deutsch](translations/de/README.md)
+**English** · [简体中文](translations/zh-Hans/README.md) · [हिन्दी](translations/hi/README.md) · [Español](translations/es/README.md) · [العربية](translations/ar/README.md) · [Français](translations/fr/README.md) · [বাংলা](translations/bn/README.md) · [Português](translations/pt/README.md) · [Русский](translations/ru/README.md) · [Bahasa Indonesia](translations/id/README.md) · [اردو](translations/ur/README.md) · [Deutsch](translations/de/README.md) · [日本語](translations/ja/README.md) · [Italiano](translations/it/README.md) · [Polski](translations/pl/README.md) · [Nederlands](translations/nl/README.md)
 <!-- /languages -->
 
-**Version 0.0.1** · MIT license · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Accessibility](ACCESSIBILITY.md) · [Wiki](wiki/Home.md)
+**Version 0.0.2** · MIT license · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Accessibility](ACCESSIBILITY.md) · [Wiki](wiki/Home.md)
 
 A small tray program for Windows that remembers your display layout, mirroring included, and puts it
 back when a monitor or TV that was switched off comes back on.
@@ -121,14 +121,14 @@ How big Display Warden has grown, counted from the files in this repository.
 <!-- stats -->
 | | |
 |---|---|
-| **Program** | 929 lines of C in 4 files: 815 lines of code in 42 functions, 41 lines of comments and 73 blank lines, plus 121 lines in 4 headers |
-| **Texts** | 2 languages with 23 texts each, 46 in all |
+| **Program** | 1,279 lines of C in 4 files: 1,165 lines of code in 42 functions, 41 lines of comments and 73 blank lines, plus 121 lines in 4 headers |
+| **Texts** | 16 languages with 23 texts each, 368 in all |
 | **Tests** | 32 checks in 344 lines, run on Linux (with AddressSanitizer) and on Windows |
-| **Checks** | what GitHub runs on every push, the same as [`.github/check.py`](.github/check.py) on a PC: 735 lines in 5 files |
-| **Documentation** | 680 lines in 14 files, forms and wiki pages (the README alone has 1,137 words); also in 1 more language (576 lines in 8 files) |
-| **Repository** | 45 files, 160 KB |
+| **Checks** | what GitHub runs on every push, the same as [`.github/check.py`](.github/check.py) on a PC: 752 lines in 5 files |
+| **Documentation** | 693 lines in 14 files, forms and wiki pages (the README alone has 1,215 words); also in 15 more languages (8,047 lines in 120 files) |
+| **Repository** | 157 files, 780 KB |
 
-*As of v0.0.1. Counted by [`.github/project-stats.py`](.github/project-stats.py).*
+*As of v0.0.2. Counted by [`.github/project-stats.py`](.github/project-stats.py).*
 <!-- /stats -->
 
 ## Building it yourself

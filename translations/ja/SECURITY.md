@@ -1,0 +1,54 @@
+<!-- translation: SECURITY.md 81516e1f855e91f8 -->
+# セキュリティポリシー
+
+<!-- languages -->
+[English](../../SECURITY.md) · [简体中文](../zh-Hans/SECURITY.md) · [हिन्दी](../hi/SECURITY.md) · [Español](../es/SECURITY.md) · [العربية](../ar/SECURITY.md) · [Français](../fr/SECURITY.md) · [বাংলা](../bn/SECURITY.md) · [Português](../pt/SECURITY.md) · [Русский](../ru/SECURITY.md) · [Bahasa Indonesia](../id/SECURITY.md) · [اردو](../ur/SECURITY.md) · [Deutsch](../de/SECURITY.md) · **日本語** · [Italiano](../it/SECURITY.md) · [Polski](../pl/SECURITY.md) · [Nederlands](../nl/SECURITY.md)
+<!-- /languages -->
+
+> [!NOTE]
+> この翻訳は AI の助けを借りて作成されました。正式な内容は[英語の原文](../../SECURITY.md)です。
+
+## サポート対象のバージョン
+
+修正が提供されるのは最新のリリースだけです。
+
+| バージョン | サポート |
+|---|---|
+| 0.0.x | あり |
+| それより古いもの | なし、更新してください |
+
+## 問題を報告する
+
+セキュリティの問題は、公開の Issue ではなく**非公開**で報告してください。Security タブの [Report a vulnerability](https://github.com/Rheinwolf/display-warden/security/advisories/new) を使ってください。できるだけ早くお返事しますが、趣味のプロジェクトなので数日かかることがあります。
+
+## Display Warden が PC で行うこと
+
+通常のユーザー権限で動く 1 つの exe です。管理者権限を求めることはありません。
+
+- Windows のディスプレイ設定が使うものと同じ Windows 関数 `QueryDisplayConfig`、`SetDisplayConfig`、`DisplayConfigGetDeviceInfo` で、ディスプレイのレイアウトを読み取り、設定します。
+- `%APPDATA%\DisplayWarden` に 2 つのファイルを書き込みます。`layout.dat` (保存したレイアウト) と `log.txt` (最大 1 MB で、超えると新しいものを作り、前のものを `log.txt.old` として残します)。
+- 設定は `HKEY_CURRENT_USER\Software\DisplayWarden` に保存します。自動起動のエントリは、あなたがオンにした場合に限り、`HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run` に作ります。
+- **ネットワーク接続は行わず**、他のプログラムも起動しません。ただし **ログファイルを開く** と **データフォルダーを開く** は、ファイルやフォルダーをいつも使っているプログラムで開くよう Windows に依頼します。
+
+## 自分自身を守る仕組み
+
+- **DLL の差し込みなし:** Windows の DLL は `System32` からのみ読み込まれ、exe をダウンロードしたフォルダーからは決して読み込まれません。
+- **保存したレイアウトは使う前に検査される:** `layout.dat` は、サイズ、バージョン、構造体のサイズがぴったり正しく、中のすべての参照が有効な場所を指し、すべての名前に終端がある場合にだけ読み込まれます。壊れたファイルや差し込まれたファイルは無視され、一部だけ使われることはありません。`tests/` のテストは、わざと壊したファイルを読み込ませます。
+- **ハードウェアに合わないレイアウトは使わない:** レイアウトは、その中のすべてのグラフィックスカードがデバイスパスで見つかった場合にだけ Windows に送られます。そうでなければ Display Warden は何もせず、理由をログに書きます。
+- **ちらつきのループなし:** 定着しないレイアウトは最大 3 回まで試され、そのあと Display Warden は接続中のディスプレイが変わるまで待ちます。
+- **安全な保存:** 新しいレイアウトは新しいファイルに書き込まれ、そのあとでそのファイルが名前を引き継ぎます。そのため、保存中にクラッシュしても、書きかけのレイアウトが残ることはありません。
+- **堅牢化したビルド:** exe は ASLR (ハイエントロピーを含む)、DEP、スタック保護、`_FORTIFY_SOURCE` を有効にしてビルドされ、警告はエラーとして扱われ、GitHub Actions は完全なコミットに固定されています。
+
+## exe にはコード署名がありません
+
+コード署名は毎年お金がかかるため、exe は署名されておらず、Windows SmartScreen が警告を出すことがあります。すべてのリリースには、このリポジトリのコードから GitHub Actions がビルドした exe と zip の SHA256 チェックサムが載っています。ダウンロードしたものを確認するには、PowerShell で次のようにします。
+
+```powershell
+Get-FileHash .\DisplayWarden.exe -Algorithm SHA256
+```
+
+結果は、リリースにある `DisplayWarden.exe` の行と同じでなければなりません。
+
+## ログに含まれるもの
+
+時刻、ディスプレイの名前 (ディスプレイが報告するとおりのもの)、グラフィックスカードのデバイスパス、数値で表したレイアウトです。ユーザー名、フォルダーのパス、ファイルやウィンドウに関する情報は含まれません。

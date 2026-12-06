@@ -87,7 +87,7 @@ def collect():
     trans = [f for f in fs if f.startswith("translations/") or (f.startswith("wiki/") and f.count("/") == 2)]
     images = [f for f in fs if f.endswith((".ico", ".png", ".jpg"))]
     strings = "\n".join(lines("src/strings.c")) if "src/strings.c" in fs else ""
-    langs = len(re.findall(r'\{\s*"[a-z-]+",\s*LANG_\w+,', strings))
+    langs = len(re.findall(r'\{\s*"[A-Za-z-]+",\s*LANG_\w+,', strings))
     texts = len(re.findall(r"\[S_[A-Z_]+\]\s*=", strings))
     readme_words = len(re.findall(r"\w+", "\n".join(lines("README.md")))) if "README.md" in fs else 0
     code, comment, blank, funcs = c_stats([f for f in src if f.endswith(".c")])

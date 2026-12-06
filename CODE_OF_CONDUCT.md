@@ -1,7 +1,7 @@
 # Code of Conduct
 
 <!-- languages -->
-**English** · [Deutsch](translations/de/CODE_OF_CONDUCT.md)
+**English** · [简体中文](translations/zh-Hans/CODE_OF_CONDUCT.md) · [हिन्दी](translations/hi/CODE_OF_CONDUCT.md) · [Español](translations/es/CODE_OF_CONDUCT.md) · [العربية](translations/ar/CODE_OF_CONDUCT.md) · [Français](translations/fr/CODE_OF_CONDUCT.md) · [বাংলা](translations/bn/CODE_OF_CONDUCT.md) · [Português](translations/pt/CODE_OF_CONDUCT.md) · [Русский](translations/ru/CODE_OF_CONDUCT.md) · [Bahasa Indonesia](translations/id/CODE_OF_CONDUCT.md) · [اردو](translations/ur/CODE_OF_CONDUCT.md) · [Deutsch](translations/de/CODE_OF_CONDUCT.md) · [日本語](translations/ja/CODE_OF_CONDUCT.md) · [Italiano](translations/it/CODE_OF_CONDUCT.md) · [Polski](translations/pl/CODE_OF_CONDUCT.md) · [Nederlands](translations/nl/CODE_OF_CONDUCT.md)
 <!-- /languages -->
 
 Display Warden is a small hobby project. Everyone is welcome here, whatever their experience, background

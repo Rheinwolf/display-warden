@@ -1,7 +1,7 @@
 # FAQ
 
 <!-- languages -->
-**English** · [Deutsch](FAQ-de)
+**English** · [简体中文](FAQ-zh-Hans) · [हिन्दी](FAQ-hi) · [Español](FAQ-es) · [العربية](FAQ-ar) · [Français](FAQ-fr) · [বাংলা](FAQ-bn) · [Português](FAQ-pt) · [Русский](FAQ-ru) · [Bahasa Indonesia](FAQ-id) · [اردو](FAQ-ur) · [Deutsch](FAQ-de) · [日本語](FAQ-ja) · [Italiano](FAQ-it) · [Polski](FAQ-pl) · [Nederlands](FAQ-nl)
 <!-- /languages -->
 
 ## Why can't Display Warden stop Windows from rearranging in the first place?

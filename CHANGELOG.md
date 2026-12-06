@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.0.2
+- The program, the docs and the wiki now speak 16 languages: English, Simplified Chinese, Hindi, Spanish,
+  Arabic, French, Bengali, Portuguese, Russian, Indonesian, Urdu, German, Japanese, Italian, Polish and
+  Dutch. The program takes the language of Windows, `--lang <code>` picks another one. The translations
+  were made with AI help, English stays the main version
+- In Chinese, Japanese, Hindi, Bengali, Arabic and Urdu the menu letters are Latin letters in brackets at
+  the end of each entry, for example `(&S)`, as Windows itself does it in these languages
+- German menu: **Layout jetzt wiederherstellen** and **Mit Windows starten** no longer share the menu
+  letter W (it is now J for the first one)
+- The language bars list the languages by number of speakers, as in the other projects of the maintainer
+- `check.py` and the statistics also read language codes with capital letters such as `zh-Hans`; before,
+  such a block would have been skipped without a word
+
 ## 0.0.1
 - First version on GitHub. It grew out of a little tool called *Bildschirm-Wächter*: same idea, rebuilt
   so that it can be tested and released properly

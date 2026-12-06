@@ -1,7 +1,7 @@
 # Contributing
 
 <!-- languages -->
-**English** · [Deutsch](translations/de/CONTRIBUTING.md)
+**English** · [简体中文](translations/zh-Hans/CONTRIBUTING.md) · [हिन्दी](translations/hi/CONTRIBUTING.md) · [Español](translations/es/CONTRIBUTING.md) · [العربية](translations/ar/CONTRIBUTING.md) · [Français](translations/fr/CONTRIBUTING.md) · [বাংলা](translations/bn/CONTRIBUTING.md) · [Português](translations/pt/CONTRIBUTING.md) · [Русский](translations/ru/CONTRIBUTING.md) · [Bahasa Indonesia](translations/id/CONTRIBUTING.md) · [اردو](translations/ur/CONTRIBUTING.md) · [Deutsch](translations/de/CONTRIBUTING.md) · [日本語](translations/ja/CONTRIBUTING.md) · [Italiano](translations/it/CONTRIBUTING.md) · [Polski](translations/pl/CONTRIBUTING.md) · [Nederlands](translations/nl/CONTRIBUTING.md)
 <!-- /languages -->
 
 Thanks for wanting to help! Display Warden is a small hobby project, so every bug report, translation

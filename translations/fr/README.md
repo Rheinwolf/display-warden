@@ -1,0 +1,135 @@
+<!-- translation: README.md b92deb6755f372ac -->
+<img src="../../res/app.ico" width="64" alt="Icône de Display Warden">
+
+# Display Warden
+
+<!-- languages -->
+[English](../../README.md) · [简体中文](../zh-Hans/README.md) · [हिन्दी](../hi/README.md) · [Español](../es/README.md) · [العربية](../ar/README.md) · **Français** · [বাংলা](../bn/README.md) · [Português](../pt/README.md) · [Русский](../ru/README.md) · [Bahasa Indonesia](../id/README.md) · [اردو](../ur/README.md) · [Deutsch](../de/README.md) · [日本語](../ja/README.md) · [Italiano](../it/README.md) · [Polski](../pl/README.md) · [Nederlands](../nl/README.md)
+<!-- /languages -->
+
+> [!NOTE]
+> Cette traduction a été réalisée avec l'aide de l'IA. L'[original anglais](../../README.md) fait foi.
+
+**Version 0.0.2** · Licence MIT · [Journal des modifications](../../CHANGELOG.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md) · [Accessibilité](ACCESSIBILITY.md) · [Wiki](../../wiki/fr/Home-fr.md)
+
+Un petit programme pour la zone de notification de Windows qui mémorise la disposition de vos écrans,
+duplication comprise, et la remet en place dès qu'un moniteur ou un téléviseur éteint se rallume.
+
+> [!NOTE]
+> **Version préliminaire.** La logique est couverte par des tests automatiques, mais le programme n'a été
+> essayé jusqu'ici que sur quelques installations réelles. Si quelque chose ne fonctionne pas chez vous, [ouvrez
+> un ticket](https://github.com/Rheinwolf/display-warden/issues/new/choose) avec les lignes du fichier journal.
+
+## Le problème
+
+Vous avez un moniteur dupliqué sur un téléviseur, et peut-être un deuxième moniteur à côté. Vous éteignez
+le moniteur pour jouer sur le téléviseur, ou le téléviseur pour travailler au bureau. Dès qu'un écran
+s'éteint, il coupe son signal *hot-plug*, Windows pense qu'il a été débranché et réorganise le bureau :
+duplication désactivée, autre écran principal, fenêtres déplacées. Si vous rallumez l'écran, la disposition
+reste cassée.
+
+Aucun programme ne peut empêcher Windows de réagir, car l'écran lui-même dit « Je ne suis plus là ».
+Display Warden fait le ménage après coup : dès que tous les écrans de la disposition enregistrée sont de
+retour, il remet la disposition enregistrée. Si vous voulez que Windows ne remarque rien du tout, voyez
+[Sans aucun logiciel](#sans-aucun-logiciel).
+
+## Comment l'utiliser
+
+1. Téléchargez `DisplayWarden.exe` depuis la [dernière version](https://github.com/Rheinwolf/display-warden/releases/latest)
+   et placez-le dans un dossier qui ne bouge pas, par exemple `C:\Tools`. Pas d'installation, pas de .NET,
+   pas de droits d'administrateur.
+2. Lancez-le. Windows SmartScreen peut vous avertir, car l'exe n'est pas signé : choisissez
+   **Informations complémentaires → Exécuter quand même**. La version publiée indique la somme de contrôle
+   SHA256 de l'exe, pour que vous puissiez vérifier que votre téléchargement est bien celui construit à
+   partir de ce dépôt (voir [SECURITY.md](SECURITY.md)).
+3. Une icône avec deux écrans apparaît dans la zone de notification en bas à droite (peut-être derrière **^**).
+4. Allumez tous les écrans et réglez-les comme vous le souhaitez dans les paramètres d'affichage de Windows.
+5. Clic droit sur l'icône → **Enregistrer la disposition actuelle**.
+6. Clic droit → **Démarrer avec Windows**, si vous le souhaitez.
+
+Ensuite :
+
+- Un écran s'éteint : Display Warden attend et ne change rien tant qu'un écran de la disposition enregistrée est absent.
+- L'écran se rallume : environ 3 secondes plus tard, la disposition enregistrée est de nouveau appliquée. Un bref scintillement est normal.
+- Autre chose diffère alors que tous les écrans sont là (par exemple un jeu a modifié la disposition) : cela est également remis en place.
+
+## Le menu
+
+| Entrée | Ce qu'elle fait |
+|---|---|
+| **Enregistrer la disposition actuelle** | Mémorise la disposition telle qu'elle est maintenant, en remplaçant l'ancienne. |
+| **Restaurer la disposition maintenant** | Applique tout de suite la disposition enregistrée. Un double-clic sur l'icône fait la même chose. |
+| **Restaurer automatiquement** | Désactivé = pause. Pratique si vous voulez une autre disposition pendant un moment. |
+| **Afficher les notifications** | Active ou désactive les petits messages « Disposition des écrans restaurée ». Les erreurs sont toujours affichées. |
+| **Démarrer avec Windows** | Lance Display Warden quand vous ouvrez votre session (uniquement pour votre utilisateur). |
+| **Ouvrir le fichier journal** | Ce que Display Warden a vu et fait, avec l'heure. Merci de le joindre aux rapports de bogue. |
+| **Ouvrir le dossier de données** | `%APPDATA%\DisplayWarden`, avec la disposition enregistrée et le journal. |
+
+Tant que la restauration automatique est activée et que tous les écrans sont là, **chaque** modification de
+la disposition est annulée, les vôtres aussi. Pour conserver une modification : faites-la, puis
+**Enregistrer la disposition actuelle** de nouveau.
+
+## Ce qui est enregistré et restauré
+
+Quels écrans sont allumés, lesquels dupliquent lesquels, la position de chaque écran, la résolution, la
+fréquence de rafraîchissement, la rotation et l'écran principal. Il ne touche **pas** au HDR, aux réglages
+de couleur, à la mise à l'échelle (DPI) ni à l'emplacement de vos fenêtres.
+
+Les écrans sont reconnus d'après la carte graphique et le port auquel ils sont branchés, pas d'après leur
+nom. Un écran déplacé vers un autre port compte comme un autre écran : enregistrez de nouveau la
+disposition après avoir rebranché.
+
+## Ligne de commande
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| `DisplayWarden.exe --save` | Enregistre la disposition actuelle et se ferme. |
+| `DisplayWarden.exe --restore` | Applique une fois la disposition enregistrée et se ferme (code de sortie 0 = terminé). |
+| `DisplayWarden.exe --lang de` | Démarre dans une autre langue que celle de Windows. |
+
+## Sans aucun logiciel
+
+On ne peut pas dire à Windows d'ignorer un écran qui s'éteint, mais l'écran ou un petit adaptateur peut
+maintenir le signal hot-plug :
+
+- **Le menu de l'écran lui-même :** beaucoup de moniteurs ont une option comme *Deep Sleep*, *Auto standby*
+  ou *DP/HDMI power saving*. La **désactiver** permet souvent à Windows de continuer à voir l'écran même
+  lorsqu'il est éteint.
+- **Un émulateur EDID** (aussi appelé *HDMI dummy* ou *hot-plug blocker*) : un petit adaptateur entre le PC
+  et l'écran qui dit toujours au PC « un écran est là ». Windows ne réorganise alors jamais rien.
+
+Display Warden fonctionne très bien avec ces deux solutions.
+
+## Outils similaires
+
+| Outil | Restaure tout seul | Duplication |
+|---|---|---|
+| [MonitorAnchor](https://github.com/guscatalano/MonitorAnchor) | oui | non |
+| [DisplayMagician](https://github.com/terrymacdonald/DisplayMagician) | non, par raccourci | oui |
+| [Monitor Profile Switcher](https://monitorswitcher.sourceforge.io/) | non, par clic | non mentionnée |
+| [NirSoft MultiMonitorTool](https://www.nirsoft.net/utils/multi_monitor_tool.html) | non, par commande | non |
+| [DisplayFusion](https://www.displayfusion.com/) (payant) | avec des déclencheurs | oui |
+
+Display Warden existe parce qu'aucun d'eux ne faisait les deux pour l'installation pour laquelle il a été écrit.
+
+## Confidentialité
+
+Display Warden n'envoie rien nulle part et n'établit aucune connexion réseau. Il lit la disposition des
+écrans auprès de Windows et écrit deux fichiers dans `%APPDATA%\DisplayWarden` : la disposition enregistrée
+et un journal. Ses réglages se trouvent dans le registre sous `HKEY_CURRENT_USER\Software\DisplayWarden`,
+l'entrée de démarrage automatique sous `...\CurrentVersion\Run`.
+
+## Désinstallation
+
+Clic droit → désactivez **Démarrer avec Windows** → **Quitter**. Supprimez ensuite l'exe et le dossier
+`%APPDATA%\DisplayWarden`. Il ne reste que la clé de réglages mentionnée plus haut, que vous pouvez
+supprimer avec l'Éditeur du Registre.
+
+## Statistiques du projet
+
+La taille qu'a atteinte Display Warden figure dans le [README anglais](../../README.md#project-statistics)
+(les chiffres y sont mis à jour automatiquement).
+
+## Compiler soi-même
+
+Voir [CONTRIBUTING.md](CONTRIBUTING.md#compiler). En bref : `sh build.sh` avec MinGW-w64.
