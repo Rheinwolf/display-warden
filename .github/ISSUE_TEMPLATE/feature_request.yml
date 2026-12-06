@@ -1,0 +1,19 @@
+name: Feature request
+description: An idea for Display Warden
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe the situation, not only the solution. For example "When the TV is off, I want ...".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could Display Warden help?
+  - type: textarea
+    id: screens
+    attributes:
+      label: Your screens, if it matters

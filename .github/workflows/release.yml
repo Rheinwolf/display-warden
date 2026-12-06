@@ -1,0 +1,197 @@
+name: Release
+
+# Runs on every push to main. Every commit on main is a new version (check.yml makes sure of that in the
+# pull request), and every version gets:
+# - a release (job release): when the version in src/version.h has no release yet, run all checks, build
+#   the exe, create the annotated tag vX.Y.Z and the GitHub release, with the notes taken from that
+#   version's section in CHANGELOG.md (a missing section fails the release). The release carries the exe,
+#   a zip with the exe and the docs, and the SHA256 checksums of both, because the exe is not code-signed.
+# - a deployment: the job release runs in the environment "release", linked to the release page.
+# - a package (job packages): every version missing on GitHub Packages is published as the npm package
+#   @rheinwolf/display-warden.
+# The project entry is made by the GitHub project's built-in "Auto-add to project" workflow, because the
+# token of a workflow cannot write to a user's projects.
+# Tag and release are made in this one workflow on purpose: a tag pushed by a workflow does not start
+# other workflows.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: release
+      url: ${{ github.server_url }}/${{ github.repository }}/releases/tag/v${{ steps.v.outputs.version }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+
+      - name: Version and whether it is released already
+        id: v
+        run: |
+          version=$(sed -n 's/^#define DW_VERSION  *"\(.*\)"$/\1/p' src/version.h)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "Release v$version exists already: nothing to release."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Version $version has no release yet."
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run all checks
+        if: steps.v.outputs.new == 'true'
+        run: |
+          python3 .github/check.py
+          sh tests/run.sh
+
+      - name: Build
+        if: steps.v.outputs.new == 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q gcc-mingw-w64-x86-64
+          sh build.sh
+
+      - name: Package and checksums
+        if: steps.v.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          mkdir -p dist/DisplayWarden
+          cp build/DisplayWarden.exe dist/
+          cp build/DisplayWarden.exe README.md LICENSE CHANGELOG.md SECURITY.md dist/DisplayWarden/
+          mkdir -p dist/DisplayWarden/translations && cp -r translations/* dist/DisplayWarden/translations/
+          (cd dist && zip -qr "DisplayWarden-$VERSION.zip" DisplayWarden)
+          (cd dist && sha256sum DisplayWarden.exe "DisplayWarden-$VERSION.zip" > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Release notes from CHANGELOG.md
+        if: steps.v.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          awk -v v="## $VERSION" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then echo "No CHANGELOG section for $VERSION"; exit 1; fi
+          {
+            echo
+            echo "### SHA256"
+            echo
+            echo '```'
+            cat dist/SHA256SUMS.txt
+            echo '```'
+          } >> notes.md
+          cat notes.md
+
+      - name: Create tag
+        if: steps.v.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            echo "Tag v$VERSION exists already."
+          else
+            git -c user.name=Rheinwolf -c user.email=noreply@example.invalid tag -a "v$VERSION" -m "$VERSION"
+            git push origin "v$VERSION"
+          fi
+
+      - name: Create release
+        if: steps.v.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          gh release create "v$VERSION" --title "Display Warden $VERSION" --notes-file notes.md --verify-tag \
+            dist/DisplayWarden.exe "dist/DisplayWarden-$VERSION.zip" dist/SHA256SUMS.txt
+
+      # The wiki only exists once it has a first page (made in the browser) and, for a private
+      # repository, on a paid plan. Until then this step just says so.
+      - name: Copy wiki/ to the GitHub wiki
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki-repo
+          find wiki-repo -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r wiki/. wiki-repo/
+          cd wiki-repo
+          git add -A
+          if git diff --cached --quiet; then echo "Wiki is up to date."; exit 0; fi
+          git -c user.name=Rheinwolf -c user.email=noreply@example.invalid commit -q -m "Wiki from ${GITHUB_SHA::7}"
+          git push -q
+
+  packages:
+    # Every release tag vX.Y.Z becomes version X.Y.Z of the npm package @rheinwolf/display-warden on
+    # GitHub Packages: the files of that tag without .github, tests and wiki, the exe and SHA256SUMS.txt
+    # of its release in bin/, and a package.json made here. Versions published already are skipped and
+    # nothing is ever unpublished, so a run also adds every older release that is missing. The newest
+    # version gets the npm tag latest, older ones the tag archive. The package is an archive: the exe
+    # is downloaded from the release page as before.
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v7.2.0
+        with:
+          node-version: '24'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@rheinwolf'
+
+      - name: Publish the versions that are missing
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          PKG: '@rheinwolf/display-warden'
+        run: |
+          set -o pipefail
+          if published=$(npm view "$PKG" versions --json 2> "$RUNNER_TEMP/view.err"); then
+            echo "Published already: $published"
+          elif [[ "$published $(cat "$RUNNER_TEMP/view.err")" == *E404* ]]; then
+            echo "No version published yet."
+            published='[]'
+          else
+            echo "$published"; cat "$RUNNER_TEMP/view.err"; exit 1
+          fi
+          tags=$(git tag --list 'v*.*.*' | sort -V)
+          newest=$(echo "$tags" | tail -n 1)
+          for tag in $tags; do
+            v="${tag#v}"
+            if PUBLISHED="$published" V="$v" node -e 'process.exit([].concat(JSON.parse(process.env.PUBLISHED)).includes(process.env.V) ? 0 : 1)'; then
+              continue
+            fi
+            dir="$RUNNER_TEMP/pkg/$v"
+            mkdir -p "$dir/bin"
+            git archive "$tag" -- . ':(exclude).github' ':(exclude)tests' ':(exclude)wiki' | tar -x -C "$dir"
+            gh release download "$tag" --dir "$dir/bin" --pattern DisplayWarden.exe --pattern SHA256SUMS.txt
+            DIR="$dir" V="$v" node -e '
+              const fs = require("fs"), path = require("path")
+              const pkg = {
+                name: "@rheinwolf/display-warden",
+                version: process.env.V,
+                description: "Windows tray program that restores the display layout, mirroring included, when a screen comes back on",
+                license: "MIT",
+                author: "Rheinwolf",
+                os: ["win32"],
+                repository: { type: "git", url: "https://github.com/" + process.env.GITHUB_REPOSITORY + ".git" },
+                homepage: "https://github.com/" + process.env.GITHUB_REPOSITORY + "#readme",
+                keywords: ["windows", "display", "monitor", "mirroring", "tray"],
+                publishConfig: { registry: "https://npm.pkg.github.com" },
+              }
+              fs.writeFileSync(path.join(process.env.DIR, "package.json"), JSON.stringify(pkg, null, 2) + "\n")'
+            if [ "$tag" = "$newest" ]; then dist=latest; else dist=archive; fi
+            echo "Publishing $PKG@$v (npm tag $dist)"
+            (cd "$dir" && npm publish --ignore-scripts --tag "$dist")
+          done
+          echo "GitHub Packages has every released version."

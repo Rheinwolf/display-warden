@@ -15,3 +15,7 @@ log.txt*
 Thumbs.db
 desktop.ini
 .vscode/
+
+# Python caches of the check scripts
+__pycache__/
+*.pyc
