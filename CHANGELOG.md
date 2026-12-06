@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.3
+- `build.sh` works on Windows with [WinLibs](https://winlibs.com/) (its `bin` folder in `PATH`, for
+  example in Git Bash): it checks `gcc` and `windres` each on its own, because WinLibs has the long
+  name `x86_64-w64-mingw32-...` only for `gcc`
+- A local build with WinLibs no longer gets a second manifest: WinLibs links its own default manifest
+  into every program, so the exe had two and Windows might have taken the wrong one (without
+  per-monitor DPI awareness and the modern controls). The releases built by GitHub were not affected
+
 ## 0.0.2
 - The program, the docs and the wiki now speak 16 languages: English, Simplified Chinese, Hindi, Spanish,
   Arabic, French, Bengali, Portuguese, Russian, Indonesian, Urdu, German, Japanese, Italian, Polish and

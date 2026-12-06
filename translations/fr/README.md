@@ -10,7 +10,7 @@
 > [!NOTE]
 > Cette traduction a été réalisée avec l'aide de l'IA. L'[original anglais](../../README.md) fait foi.
 
-**Version 0.0.2** · Licence MIT · [Journal des modifications](../../CHANGELOG.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md) · [Accessibilité](ACCESSIBILITY.md) · [Wiki](../../wiki/fr/Home-fr.md)
+**Version 0.0.3** · Licence MIT · [Journal des modifications](../../CHANGELOG.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md) · [Accessibilité](ACCESSIBILITY.md) · [Wiki](../../wiki/fr/Home-fr.md)
 
 Un petit programme pour la zone de notification de Windows qui mémorise la disposition de vos écrans,
 duplication comprise, et la remet en place dès qu'un moniteur ou un téléviseur éteint se rallume.

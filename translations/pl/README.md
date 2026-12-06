@@ -10,7 +10,7 @@
 > [!NOTE]
 > To tłumaczenie powstało z pomocą AI. Obowiązujący jest [angielski oryginał](../../README.md).
 
-**Version 0.0.2** · licencja MIT · [Dziennik zmian](../../CHANGELOG.md) · [Bezpieczeństwo](SECURITY.md) · [Współpraca](CONTRIBUTING.md) · [Dostępność](ACCESSIBILITY.md) · [Wiki](../../wiki/pl/Home-pl.md)
+**Version 0.0.3** · licencja MIT · [Dziennik zmian](../../CHANGELOG.md) · [Bezpieczeństwo](SECURITY.md) · [Współpraca](CONTRIBUTING.md) · [Dostępność](ACCESSIBILITY.md) · [Wiki](../../wiki/pl/Home-pl.md)
 
 Mały program dla obszaru powiadomień Windows, który zapamiętuje układ twoich ekranów, razem z duplikowaniem,
 i przywraca go, gdy wyłączony wcześniej monitor lub telewizor znów się włączy.

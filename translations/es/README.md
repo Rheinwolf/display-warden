@@ -10,7 +10,7 @@
 > [!NOTE]
 > Esta traducción se hizo con ayuda de IA. El [original en inglés](../../README.md) es el que vale.
 
-**Version 0.0.2** · Licencia MIT · [Changelog](../../CHANGELOG.md) · [Seguridad](SECURITY.md) · [Colaborar](CONTRIBUTING.md) · [Accesibilidad](ACCESSIBILITY.md) · [Wiki](../../wiki/es/Home-es.md)
+**Version 0.0.3** · Licencia MIT · [Changelog](../../CHANGELOG.md) · [Seguridad](SECURITY.md) · [Colaborar](CONTRIBUTING.md) · [Accesibilidad](ACCESSIBILITY.md) · [Wiki](../../wiki/es/Home-es.md)
 
 Un pequeño programa de la bandeja del sistema para Windows que recuerda la distribución de tus pantallas,
 duplicación incluida, y la vuelve a poner cuando un monitor o un televisor que estaba apagado se enciende de nuevo.

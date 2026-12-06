@@ -10,7 +10,7 @@
 > [!NOTE]
 > この翻訳は AI の助けを借りて作成されました。正式な内容は[英語の原文](../../README.md)です。
 
-**Version 0.0.2** · MIT ライセンス · [変更履歴](../../CHANGELOG.md) · [セキュリティ](SECURITY.md) · [コントリビュート](CONTRIBUTING.md) · [アクセシビリティ](ACCESSIBILITY.md) · [Wiki](../../wiki/ja/Home-ja.md)
+**Version 0.0.3** · MIT ライセンス · [変更履歴](../../CHANGELOG.md) · [セキュリティ](SECURITY.md) · [コントリビュート](CONTRIBUTING.md) · [アクセシビリティ](ACCESSIBILITY.md) · [Wiki](../../wiki/ja/Home-ja.md)
 
 ディスプレイのレイアウトをミラーリングも含めて記憶し、電源を切っていたモニターやテレビが再びオンになったときに元に戻す、Windows 用の小さなタスクトレイ常駐プログラムです。
 

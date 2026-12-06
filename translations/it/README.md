@@ -10,7 +10,7 @@
 > [!NOTE]
 > Questa traduzione è stata realizzata con l'aiuto dell'IA. Fa fede l'[originale inglese](../../README.md).
 
-**Version 0.0.2** · Licenza MIT · [Changelog](../../CHANGELOG.md) · [Sicurezza](SECURITY.md) · [Contribuire](CONTRIBUTING.md) · [Accessibilità](ACCESSIBILITY.md) · [Wiki](../../wiki/it/Home-it.md)
+**Version 0.0.3** · Licenza MIT · [Changelog](../../CHANGELOG.md) · [Sicurezza](SECURITY.md) · [Contribuire](CONTRIBUTING.md) · [Accessibilità](ACCESSIBILITY.md) · [Wiki](../../wiki/it/Home-it.md)
 
 Un piccolo programma per l'area di notifica di Windows che ricorda la disposizione dei tuoi schermi,
 duplicazione compresa, e la rimette a posto quando un monitor o un televisore spento torna acceso.
