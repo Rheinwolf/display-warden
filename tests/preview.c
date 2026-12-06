@@ -240,6 +240,9 @@ int wmain(int argc, wchar_t **argv)
     v.undone = TRUE;
     win_update(&v);
     window_shot(L"window-undone-en");
+    v.undoneAtStart = TRUE;                /* the same, found at the start */
+    win_update(&v);
+    window_shot(L"window-undone-start-en");
     demo(&v, DW_STATE_DIFFERS, TRUE);      /* paused while the screens are changed */
     v.changing = TRUE;
     v.autoRestore = FALSE;
@@ -259,6 +262,9 @@ int wmain(int argc, wchar_t **argv)
     v.undone = TRUE;
     win_update(&v);
     window_shot(L"window-undone-de");
+    v.undoneAtStart = TRUE;
+    win_update(&v);
+    window_shot(L"window-undone-start-de");
     demo(&v, DW_STATE_DIFFERS, TRUE);
     v.changing = TRUE;
     v.autoRestore = FALSE;
@@ -286,7 +292,12 @@ int wmain(int argc, wchar_t **argv)
         _snwprintf(name, 64, L"lang\\window-undone-%hs", dw_languages[i].code);
         name[63] = 0;
         window_shot(name);
-        v.undone = FALSE;
+        v.undoneAtStart = TRUE;
+        win_update(&v);
+        _snwprintf(name, 64, L"lang\\window-undone-start-%hs", dw_languages[i].code);
+        name[63] = 0;
+        window_shot(name);
+        v.undone = v.undoneAtStart = FALSE;
         v.changing = TRUE;
         v.autoRestore = FALSE;             /* as the program does it while paused */
         win_update(&v);

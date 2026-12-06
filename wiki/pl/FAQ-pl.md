@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md edad58ec347b4c12 -->
+<!-- translation: FAQ.md a1041899bc1b3f73 -->
 # FAQ
 
 <!-- languages -->
@@ -34,6 +34,7 @@ w powiadomieniu. Kliknij je, a wtedy **Zachowaj moją zmianę** ustawi twoją zm
 kilku zmianach z rzędu wybierz **Wstrzymaj**, ustaw wszystko, a potem **Zapisz nowy układ**. Możesz też zapisać
 nowy układ z menu (kliknij prawym przyciskiem myszy → **Zapisz bieżący układ**) albo na jakiś czas wyłączyć
 **Przywracaj automatycznie**.
+Tak samo jest, gdy Display Warden przy starcie zastanie układ zmieniony w czasie, gdy nie działał.
 
 ## Czy mogę mieć różne układy, na przykład jeden do grania na telewizorze?
 

@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md edad58ec347b4c12 -->
+<!-- translation: FAQ.md a1041899bc1b3f73 -->
 # FAQ
 
 <!-- languages -->
@@ -34,6 +34,8 @@ em uma notificação. Clique nela, e **Manter minha mudança** define a sua muda
 várias mudanças seguidas, escolha **Pausar**, configure tudo e depois **Salvar novo layout**. Você também pode
 salvar o novo layout pelo menu (clique com o botão direito → **Salvar layout atual**) ou desativar
 **Restaurar automaticamente** por um tempo.
+A mesma oferta aparece quando o Display Warden inicia e encontra um layout que você mudou enquanto ele não
+estava rodando.
 
 ## Posso ter layouts diferentes, por exemplo um para jogar na TV?
 

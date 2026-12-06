@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md edad58ec347b4c12 -->
+<!-- translation: FAQ.md a1041899bc1b3f73 -->
 # FAQ
 
 <!-- languages -->
@@ -34,6 +34,8 @@ dice con una notifica. Fai clic sulla notifica, poi **Mantieni la modifica** rei
 salva. Per più modifiche di fila, scegli **Pausa**, sistema tutto, poi **Salva la nuova disposizione**. Puoi
 anche salvare la nuova disposizione dal menu (clic destro → **Salva la disposizione attuale**) oppure
 disattivare per un po' **Ripristina automaticamente**.
+La stessa offerta arriva quando Display Warden si avvia e trova una disposizione che hai cambiato mentre non
+era in esecuzione.
 
 ## Posso avere disposizioni diverse, per esempio una per giocare sul televisore?
 

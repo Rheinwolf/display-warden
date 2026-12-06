@@ -1,4 +1,4 @@
-<!-- translation: README.md 08ad73af119cb583 -->
+<!-- translation: README.md f2afd3d2c1f3562e -->
 <img src="../../res/app.ico" width="64" alt="Icona di Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Questa traduzione è stata realizzata con l'aiuto dell'IA. Fa fede l'[originale inglese](../../README.md).
 
-**Version 0.2.1** · Licenza MIT · [Changelog](../../CHANGELOG.md) · [Sicurezza](SECURITY.md) · [Contribuire](CONTRIBUTING.md) · [Accessibilità](ACCESSIBILITY.md) · [Wiki](../../wiki/it/Home-it.md)
+**Version 0.2.2** · Licenza MIT · [Changelog](../../CHANGELOG.md) · [Sicurezza](SECURITY.md) · [Contribuire](CONTRIBUTING.md) · [Accessibilità](ACCESSIBILITY.md) · [Wiki](../../wiki/it/Home-it.md)
 
 Un piccolo programma per l'area di notifica di Windows che ricorda la disposizione dei tuoi schermi,
 duplicazione compresa, e la rimette a posto quando un monitor o un televisore spento torna acceso.
@@ -62,6 +62,8 @@ Da quel momento:
 - Cambi tu la disposizione mentre tutti gli schermi sono accesi (ruoti uno schermo, un'altra risoluzione, Win+P):
   anche in questo caso viene rimessa la disposizione salvata, e una notifica te lo dice. Fai clic sulla notifica
   per mantenere la tua modifica con un clic, oppure per mettere in pausa Display Warden mentre cambi altro.
+- Hai cambiato la disposizione mentre Display Warden non era in esecuzione: al suo prossimo avvio la
+  disposizione salvata viene rimessa, e la notifica ti offre allo stesso modo di mantenere la tua.
 - Un gioco a schermo intero esclusivo cambia la risoluzione: Display Warden lo lascia stare finché il gioco non finisce.
 
 ## La finestra

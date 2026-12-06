@@ -1,4 +1,4 @@
-<!-- translation: README.md 08ad73af119cb583 -->
+<!-- translation: README.md f2afd3d2c1f3562e -->
 <img src="../../res/app.ico" width="64" alt="Display-Warden-Symbol">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Diese Übersetzung wurde mit Hilfe von KI erstellt. Maßgeblich ist das [englische Original](../../README.md).
 
-**Version 0.2.1** · MIT-Lizenz · [Changelog](../../CHANGELOG.md) · [Sicherheit](SECURITY.md) · [Mitmachen](CONTRIBUTING.md) · [Barrierefreiheit](ACCESSIBILITY.md) · [Wiki](../../wiki/de/Home-de.md)
+**Version 0.2.2** · MIT-Lizenz · [Changelog](../../CHANGELOG.md) · [Sicherheit](SECURITY.md) · [Mitmachen](CONTRIBUTING.md) · [Barrierefreiheit](ACCESSIBILITY.md) · [Wiki](../../wiki/de/Home-de.md)
 
 Ein kleines Programm für den Infobereich von Windows, das sich deine Bildschirmanordnung merkt,
 Spiegelung inklusive, und sie zurückbaut, sobald ein ausgeschalteter Monitor oder Fernseher wieder an ist.
@@ -62,6 +62,8 @@ Ab dann gilt:
 - Du änderst die Anordnung selbst, während alle Bildschirme an sind (einen Bildschirm drehen, eine andere
   Auflösung, Win+P): Auch das wird zurückgestellt, und eine Benachrichtigung sagt es dir. Ein Klick darauf,
   und du behältst deine Änderung mit einem Klick oder pausierst Display Warden, während du weiter umstellst.
+- Du hast das Layout geändert, während Display Warden nicht lief: Beim nächsten Start wird das gespeicherte
+  Layout zurückgestellt, und die Benachrichtigung bietet dir genauso an, deins zu behalten.
 - Ein Spiel im exklusiven Vollbild ändert die Auflösung: Display Warden lässt es in Ruhe, bis das Spiel endet.
 
 ## Das Fenster

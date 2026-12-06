@@ -1,4 +1,4 @@
-<!-- translation: README.md 08ad73af119cb583 -->
+<!-- translation: README.md f2afd3d2c1f3562e -->
 <img src="../../res/app.ico" width="64" alt="Ikon Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Terjemahan ini dibuat dengan bantuan AI. [Versi asli bahasa Inggris](../../README.md) adalah acuan yang berlaku.
 
-**Version 0.2.1** · Lisensi MIT · [Changelog](../../CHANGELOG.md) · [Keamanan](SECURITY.md) · [Berkontribusi](CONTRIBUTING.md) · [Aksesibilitas](ACCESSIBILITY.md) · [Wiki](../../wiki/id/Home-id.md)
+**Version 0.2.2** · Lisensi MIT · [Changelog](../../CHANGELOG.md) · [Keamanan](SECURITY.md) · [Berkontribusi](CONTRIBUTING.md) · [Aksesibilitas](ACCESSIBILITY.md) · [Wiki](../../wiki/id/Home-id.md)
 
 Program kecil di area pemberitahuan Windows yang mengingat tata letak layar Anda, termasuk pencerminan,
 dan mengembalikannya saat monitor atau TV yang tadi dimatikan menyala lagi.
@@ -61,6 +61,8 @@ Mulai saat itu:
 - Anda sendiri mengubah tata letak saat semua layar menyala (memutar layar, resolusi lain, Win+P): itu juga
   dikembalikan, dan sebuah pemberitahuan memberi tahu Anda. Klik pemberitahuan itu untuk mempertahankan
   perubahan Anda dengan satu klik, atau untuk menjeda Display Warden selagi Anda mengubah lagi.
+- Anda mengubah tata letak saat Display Warden tidak berjalan: saat mulai berikutnya, tata letak yang tersimpan
+  dipasang lagi, dan notifikasinya juga menawarkan untuk mempertahankan tata letak Anda.
 - Sebuah game dalam layar penuh eksklusif mengubah resolusi: Display Warden membiarkannya sampai game selesai.
 
 ## Jendela

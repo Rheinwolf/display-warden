@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md edad58ec347b4c12 -->
+<!-- translation: FAQ.md a1041899bc1b3f73 -->
 # FAQ
 
 <!-- languages -->
@@ -34,6 +34,8 @@ einer Benachrichtigung. Klick darauf, dann stellt **Änderung behalten** deine �
 speichert sie. Für mehrere Änderungen hintereinander wähle **Pausieren**, stell alles ein, dann **Neues
 Layout speichern**. Du kannst die neue Anordnung auch über das Menü speichern (Rechtsklick → **Aktuelles
 Layout speichern**) oder **Automatisch wiederherstellen** eine Weile ausschalten.
+Dasselbe Angebot kommt, wenn Display Warden beim Start ein Layout vorfindet, das du geändert hast, während
+es nicht lief.
 
 ## Kann ich verschiedene Anordnungen haben, zum Beispiel eine zum Spielen am Fernseher?
 

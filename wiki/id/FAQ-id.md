@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md edad58ec347b4c12 -->
+<!-- translation: FAQ.md a1041899bc1b3f73 -->
 # FAQ
 
 <!-- languages -->
@@ -34,6 +34,8 @@ ini memberi tahu Anda lewat pemberitahuan. Klik pemberitahuan itu, lalu **Pertah
 lagi perubahan Anda dan menyimpannya. Untuk beberapa perubahan berturut-turut, pilih **Jeda**, atur semuanya,
 lalu **Simpan tata letak baru**. Anda juga bisa menyimpan tata letak yang baru lewat menu (klik kanan →
 **Simpan tata letak saat ini**), atau matikan **Pulihkan otomatis** untuk sementara.
+Tawaran yang sama muncul saat Display Warden mulai dan menemukan tata letak yang Anda ubah ketika ia tidak
+berjalan.
 
 ## Bisakah saya punya beberapa tata letak, misalnya satu untuk bermain di TV?
 

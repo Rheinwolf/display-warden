@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md edad58ec347b4c12 -->
+<!-- translation: FAQ.md a1041899bc1b3f73 -->
 # Preguntas frecuentes
 
 <!-- languages -->
@@ -34,6 +34,8 @@ Haz clic en ella y **Mantener mi cambio** vuelve a aplicar tu cambio y lo guarda
 seguidos, elige **Pausar**, configúralo todo y luego **Guardar nueva distribución**. También puedes guardar
 la nueva distribución desde el menú (clic con el botón derecho → **Guardar distribución actual**) o
 desactivar **Restaurar automáticamente** durante un rato.
+La misma oferta aparece cuando Display Warden se inicia y encuentra una distribución que cambiaste mientras
+no estaba en marcha.
 
 ## ¿Puedo tener distribuciones distintas, por ejemplo una para jugar en el televisor?
 

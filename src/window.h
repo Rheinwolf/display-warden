@@ -25,6 +25,7 @@ typedef struct {
     DwState state;
     BOOL autoRestore, notify, startup;
     BOOL undone;                       /* a change made by hand was just put back: keep it or pause? */
+    BOOL undoneAtStart;                /* ... found at the start, so maybe made while Display Warden was off */
     BOOL changing;                     /* paused while the user changes the screens (Save new layout) */
     wchar_t layout[512];               /* the saved layout in words (nothing saved: the current one) */
     wchar_t savedOn[64];               /* date and time it was saved */

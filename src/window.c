@@ -61,7 +61,8 @@ static void status_of(UiMood *mood, const wchar_t **head, const wchar_t **text, 
         return;
     }
     if (g.v.undone) {
-        *mood = UI_MOOD_WARN; *head = dw_text(S_UNDONE_HEAD); *text = dw_text(S_UNDONE_TEXT);
+        *mood = UI_MOOD_WARN; *head = dw_text(g.v.undoneAtStart ? S_UNDONE_START : S_UNDONE_HEAD);
+        *text = dw_text(S_UNDONE_TEXT);
         return;
     }
     switch (g.v.state) {

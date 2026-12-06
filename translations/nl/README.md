@@ -1,4 +1,4 @@
-<!-- translation: README.md 08ad73af119cb583 -->
+<!-- translation: README.md f2afd3d2c1f3562e -->
 <img src="../../res/app.ico" width="64" alt="Display Warden-pictogram">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Deze vertaling is met behulp van AI gemaakt. Het [Engelse origineel](../../README.md) is leidend.
 
-**Version 0.2.1** · MIT-licentie · [Changelog](../../CHANGELOG.md) · [Beveiliging](SECURITY.md) · [Meewerken](CONTRIBUTING.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Wiki](../../wiki/nl/Home-nl.md)
+**Version 0.2.2** · MIT-licentie · [Changelog](../../CHANGELOG.md) · [Beveiliging](SECURITY.md) · [Meewerken](CONTRIBUTING.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Wiki](../../wiki/nl/Home-nl.md)
 
 Een klein programma voor het systeemvak van Windows dat de indeling van je beeldschermen onthoudt,
 spiegeling inbegrepen, en die terugzet zodra een monitor of tv die was uitgezet weer aangaat.
@@ -62,6 +62,8 @@ Vanaf dan geldt:
 - Je verandert de indeling zelf terwijl alle schermen aan zijn (een scherm draaien, een andere resolutie, Win+P):
   ook dat wordt teruggezet, en een melding zegt dat. Klik erop om je wijziging met één klik te behouden, of om
   Display Warden te pauzeren terwijl je meer verandert.
+- Je hebt de indeling veranderd terwijl Display Warden niet draaide: bij de volgende start wordt de opgeslagen
+  indeling teruggezet, en de melding biedt je net zo aan om de jouwe te houden.
 - Een game in exclusief volledig scherm verandert de resolutie: Display Warden laat dat met rust tot de game is afgelopen.
 
 ## Het venster

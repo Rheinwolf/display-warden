@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md edad58ec347b4c12 -->
+<!-- translation: FAQ.md a1041899bc1b3f73 -->
 # FAQ
 
 <!-- languages -->
@@ -35,6 +35,8 @@ l'enregistre. Pour plusieurs modifications à la suite, choisissez **Mettre en p
 **Enregistrer la nouvelle disposition**. Vous pouvez aussi enregistrer la nouvelle disposition depuis le menu
 (clic droit → **Enregistrer la disposition actuelle**) ou désactiver **Restaurer automatiquement** pendant un
 moment.
+La même proposition apparaît quand Display Warden démarre et trouve une disposition que vous avez modifiée
+pendant qu'il ne tournait pas.
 
 ## Puis-je avoir plusieurs dispositions, par exemple une pour jouer sur le téléviseur ?
 

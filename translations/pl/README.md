@@ -1,4 +1,4 @@
-<!-- translation: README.md 08ad73af119cb583 -->
+<!-- translation: README.md f2afd3d2c1f3562e -->
 <img src="../../res/app.ico" width="64" alt="Ikona Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > To tłumaczenie powstało z pomocą AI. Obowiązujący jest [angielski oryginał](../../README.md).
 
-**Version 0.2.1** · licencja MIT · [Dziennik zmian](../../CHANGELOG.md) · [Bezpieczeństwo](SECURITY.md) · [Współpraca](CONTRIBUTING.md) · [Dostępność](ACCESSIBILITY.md) · [Wiki](../../wiki/pl/Home-pl.md)
+**Version 0.2.2** · licencja MIT · [Dziennik zmian](../../CHANGELOG.md) · [Bezpieczeństwo](SECURITY.md) · [Współpraca](CONTRIBUTING.md) · [Dostępność](ACCESSIBILITY.md) · [Wiki](../../wiki/pl/Home-pl.md)
 
 Mały program dla obszaru powiadomień Windows, który zapamiętuje układ twoich ekranów, razem z duplikowaniem,
 i przywraca go, gdy wyłączony wcześniej monitor lub telewizor znów się włączy.
@@ -61,6 +61,8 @@ Od tej chwili:
 - Sam zmieniasz układ, gdy wszystkie ekrany są włączone (obrót ekranu, inna rozdzielczość, Win+P): ta zmiana
   też zostaje cofnięta, a powiadomienie o tym informuje. Kliknij je, aby jednym kliknięciem zachować zmianę
   albo wstrzymać Display Warden na czas dalszych zmian.
+- Zmieniasz układ, gdy Display Warden nie działa: przy następnym starcie zapisany układ zostaje przywrócony,
+  a powiadomienie tak samo pozwala zachować twoją zmianę.
 - Gra w wyłącznym trybie pełnoekranowym zmienia rozdzielczość: Display Warden nie rusza jej, dopóki gra się nie zakończy.
 
 ## Okno

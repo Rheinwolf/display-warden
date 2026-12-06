@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.2
+- **A layout changed while Display Warden was not running is no longer put back without a word.** Up to
+  0.2.1, a difference found at the start counted as made by Windows: the saved layout was set again
+  silently. Whoever had quit Display Warden, rotated a screen and started it again saw the screen turn
+  back without being asked. Now such a difference counts as made by hand: the saved layout is still put
+  back, but the notification (or the window, when it is open) says "Layout put back at the start" and
+  offers **Keep my change** and **Pause**, as for a change made while it was running
+- When Display Warden starts with **Restore automatically** off and it is switched on later, a difference
+  counts as made by hand as well, with the usual heading "Your change was undone"; up to 0.2.1 it was put
+  back silently
+- If a screen of the saved layout is missing at the start, nothing changes: Display Warden waits, and
+  when the screen comes back, the difference counts as made by Windows, as before
+- 1 new text in all 16 languages; README and FAQ describe it
+- `build/preview.exe` draws the window with the new heading in every language
+
 ## 0.2.1
 - **Two downloads with clear names:** every release now carries `DisplayWarden-<version>-setup.exe`
   (installs) and `DisplayWarden-<version>-portable.exe` (the program on its own, nothing installed),

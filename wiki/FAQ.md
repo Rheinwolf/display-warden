@@ -30,6 +30,7 @@ notification. Click it, then **Keep my change** sets your change again and saves
 in a row, choose **Pause**, set everything up, then **Save new layout**. You can also save the new
 layout from the menu (right-click → **Save current layout**) or turn off **Restore automatically** for
 a while.
+The same offer comes when Display Warden starts and finds a layout you changed while it was not running.
 
 ## Can I have different layouts, for example one for playing on the TV?
 

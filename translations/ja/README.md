@@ -1,4 +1,4 @@
-<!-- translation: README.md 08ad73af119cb583 -->
+<!-- translation: README.md f2afd3d2c1f3562e -->
 <img src="../../res/app.ico" width="64" alt="Display Warden のアイコン">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > この翻訳は AI の助けを借りて作成されました。正式な内容は[英語の原文](../../README.md)です。
 
-**Version 0.2.1** · MIT ライセンス · [変更履歴](../../CHANGELOG.md) · [セキュリティ](SECURITY.md) · [コントリビュート](CONTRIBUTING.md) · [アクセシビリティ](ACCESSIBILITY.md) · [Wiki](../../wiki/ja/Home-ja.md)
+**Version 0.2.2** · MIT ライセンス · [変更履歴](../../CHANGELOG.md) · [セキュリティ](SECURITY.md) · [コントリビュート](CONTRIBUTING.md) · [アクセシビリティ](ACCESSIBILITY.md) · [Wiki](../../wiki/ja/Home-ja.md)
 
 ディスプレイのレイアウトをミラーリングも含めて記憶し、電源を切っていたモニターやテレビが再びオンになったときに元に戻す、Windows 用の小さなタスクトレイ常駐プログラムです。
 
@@ -42,6 +42,7 @@
 - ディスプレイの電源が切れたとき: 保存したレイアウトのディスプレイが欠けている間、Display Warden は待機し、何も変更しません。
 - ディスプレイが再びオンになったとき: 約 3 秒後に、保存したレイアウトが再設定されます。一瞬ちらつくのは正常です。
 - すべてのディスプレイがオンのときに自分でレイアウトを変更したとき (ディスプレイの回転、別の解像度、Win+P): それも元に戻され、そのことが通知で知らされます。通知をクリックすると、ワンクリックで変更を残すことも、さらに変更する間 Display Warden を一時停止することもできます。
+- Display Warden が動いていない間にレイアウトを変更したとき: 次の起動時に保存したレイアウトに戻され、同じように通知から変更を残せます。
 - 排他的フルスクリーンのゲームが解像度を変えたとき: ゲームが終わるまで、Display Warden は何もしません。
 
 ## ウィンドウ

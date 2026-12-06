@@ -47,9 +47,13 @@ static wchar_t g_lastAvailable[SIG_LEN];
 static DwLayout g_saved;
 static BOOL g_haveSaved;
 /* Who changed the layout? After a screen came, went or woke up, Windows did. With all screens there the
- * whole time, the user did (rotated a screen, picked another resolution, pressed Win+P). */
-static BOOL g_screenEvent = TRUE;  /* since the layout last matched; at the start nobody knows */
+ * whole time, the user did (rotated a screen, picked another resolution, pressed Win+P). A difference
+ * found at the start counts as the user's too: they may have changed the screens while Display Warden
+ * was not running. It is put back all the same, but the offer to keep it is there. */
+static BOOL g_screenEvent;         /* since the layout last matched */
+static BOOL g_sinceStart = TRUE;   /* no match, no screen event and no switch of restoring since the start */
 static BOOL g_undone;              /* the last restore undid such a change; g_handMade holds it */
+static BOOL g_undoneAtStart;       /* ... and it was found at the start */
 static DwLayout g_handMade;
 static BOOL g_changing;            /* paused while the user changes the screens, until Save new layout */
 static BOOL g_gameLogged;
@@ -227,6 +231,7 @@ static void FillView(DwView *v)
     v->notify = g_notify;
     v->startup = StartupEnabled();
     v->undone = g_undone;
+    v->undoneAtStart = g_undone && g_undoneAtStart;
     v->changing = g_changing;
     v->state = DW_STATE_NONE;
     if (!g_haveSaved) {
@@ -346,6 +351,7 @@ static BOOL SaveCurrent(void)
     g_tries = 0;
     g_failed = FALSE;
     g_screenEvent = FALSE;             /* what is there now is what is saved */
+    g_sinceStart = FALSE;
     static wchar_t sig[SIG_LEN], desc[512];
     dw_signature(&g_saved, sig, SIG_LEN);
     dw_describe(&g_saved, L"(mirrored)", desc, 512);
@@ -359,6 +365,7 @@ static void ForgetHandMade(void)
 {
     if (g_undone) dw_free(&g_handMade);
     g_undone = FALSE;
+    g_undoneAtStart = FALSE;
 }
 
 /* Something happened to the screens themselves: plugged in or out, switched on or off, the PC woke up
@@ -366,6 +373,7 @@ static void ForgetHandMade(void)
 static void ScreenEvent(void)
 {
     g_screenEvent = TRUE;
+    g_sinceStart = FALSE;
     ForgetHandMade();
 }
 
@@ -432,9 +440,10 @@ static void Check(BOOL manual)
     dw_available(&all, available, SIG_LEN);
     dw_free(&all);
     if (wcscmp(available, g_lastAvailable) != 0) {    /* other screens plugged in: a new chance */
+        BOOL first = g_lastAvailable[0] == 0;          /* the first look since the start is no event */
         wcsncpy(g_lastAvailable, available, SIG_LEN - 1);
         g_tries = 0;
-        ScreenEvent();
+        if (!first) ScreenEvent();
     }
     if (!dw_all_available(&g_saved, available, missing, 512)) {
         if (manual) {
@@ -454,6 +463,7 @@ static void Check(BOOL manual)
         g_tries = 0;
         g_failed = FALSE;
         g_screenEvent = FALSE;
+        g_sinceStart = FALSE;
         g_gameLogged = FALSE;
         if (manual) Notify(UI_MOOD_OK, dw_text(S_STATE_OK_HEAD), dw_text(S_ALREADY), TRUE);
         return;
@@ -470,7 +480,8 @@ static void Check(BOOL manual)
 
     BOOL byHand = !manual && !g_screenEvent;
     g_tries++;
-    Log(L"Layout differs (attempt %d%s).", g_tries, byHand ? L", changed while all screens were on" : L"");
+    Log(L"Layout differs (attempt %d%s).", g_tries, !byHand ? L"" :
+        g_sinceStart ? L", found at the start" : L", changed while all screens were on");
     Log(L"  is:        %s", now);
     Log(L"  should be: %s", want);
     DwApplyResult r = dw_apply(&g_saved);
@@ -481,9 +492,12 @@ static void Check(BOOL manual)
         ForgetHandMade();
         g_handMade = active;           /* g_handMade owns it now */
         g_undone = TRUE;
+        g_undoneAtStart = g_sinceStart;
+        g_sinceStart = FALSE;
         Log(L"  Put back; the window offers to keep the change or to pause.");
         if (win_visible()) Refresh();
-        else if (g_notify) Balloon(UI_MOOD_INFO, dw_text(S_UNDONE_HEAD), dw_text(S_UNDONE_NOTE));
+        else if (g_notify)
+            Balloon(UI_MOOD_INFO, dw_text(g_undoneAtStart ? S_UNDONE_START : S_UNDONE_HEAD), dw_text(S_UNDONE_NOTE));
         return;
     }
     dw_free(&active);
@@ -625,8 +639,9 @@ static LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
             }
             break;
         case ID_RESTORE: ForgetHandMade(); EndChanging(); g_tries = 0; Check(TRUE); break;
-        case ID_AUTO:              /* switched by hand: a pause for changes is over */
+        case ID_AUTO:              /* switched by hand: a pause for changes is over, and so is the start */
             g_changing = FALSE;
+            g_sinceStart = FALSE;
             g_auto = !g_auto; RegSetDword(L"AutoRestore", g_auto); UpdateTip(); if (g_auto) Kick();
             break;
         case ID_KEEP: KeepChange(); break;

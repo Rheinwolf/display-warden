@@ -1,4 +1,4 @@
-<!-- translation: README.md 08ad73af119cb583 -->
+<!-- translation: README.md f2afd3d2c1f3562e -->
 <img src="../../res/app.ico" width="64" alt="Icono de Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Esta traducción se hizo con ayuda de IA. El [original en inglés](../../README.md) es el que vale.
 
-**Version 0.2.1** · Licencia MIT · [Changelog](../../CHANGELOG.md) · [Seguridad](SECURITY.md) · [Colaborar](CONTRIBUTING.md) · [Accesibilidad](ACCESSIBILITY.md) · [Wiki](../../wiki/es/Home-es.md)
+**Version 0.2.2** · Licencia MIT · [Changelog](../../CHANGELOG.md) · [Seguridad](SECURITY.md) · [Colaborar](CONTRIBUTING.md) · [Accesibilidad](ACCESSIBILITY.md) · [Wiki](../../wiki/es/Home-es.md)
 
 Un pequeño programa de la bandeja del sistema para Windows que recuerda la distribución de tus pantallas,
 duplicación incluida, y la vuelve a poner cuando un monitor o un televisor que estaba apagado se enciende de nuevo.
@@ -61,6 +61,8 @@ A partir de ahí:
 - Cambias tú mismo la distribución mientras todas las pantallas están encendidas (girar una pantalla, otra
   resolución, Win+P): también se vuelve a poner, y una notificación te lo dice. Haz clic en ella para mantener
   tu cambio con un solo clic o para pausar Display Warden mientras cambias más.
+- Cambiaste la distribución mientras Display Warden no estaba en marcha: en su siguiente inicio se vuelve a
+  poner la distribución guardada, y la notificación te ofrece igualmente mantener la tuya.
 - Un juego en pantalla completa exclusiva cambia la resolución: Display Warden no lo toca hasta que el juego termina.
 
 ## La ventana

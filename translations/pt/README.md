@@ -1,4 +1,4 @@
-<!-- translation: README.md 08ad73af119cb583 -->
+<!-- translation: README.md f2afd3d2c1f3562e -->
 <img src="../../res/app.ico" width="64" alt="Ícone do Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Esta tradução foi feita com ajuda de IA. O [original em inglês](../../README.md) é o que vale.
 
-**Version 0.2.1** · Licença MIT · [Changelog](../../CHANGELOG.md) · [Segurança](SECURITY.md) · [Contribuindo](CONTRIBUTING.md) · [Acessibilidade](ACCESSIBILITY.md) · [Wiki](../../wiki/pt/Home-pt.md)
+**Version 0.2.2** · Licença MIT · [Changelog](../../CHANGELOG.md) · [Segurança](SECURITY.md) · [Contribuindo](CONTRIBUTING.md) · [Acessibilidade](ACCESSIBILITY.md) · [Wiki](../../wiki/pt/Home-pt.md)
 
 Um pequeno programa da área de notificação do Windows que lembra o layout das suas telas, espelhamento
 incluído, e o coloca de volta quando um monitor ou uma TV que estava desligado volta a ser ligado.
@@ -61,6 +61,8 @@ Daí em diante:
 - Você mesmo muda o layout enquanto todas as telas estão ligadas (gira uma tela, outra resolução, Win+P): isso
   também é desfeito, e uma notificação avisa. Clique nela para manter a sua mudança com um clique, ou para
   pausar o Display Warden enquanto muda mais.
+- Você mudou o layout enquanto o Display Warden não estava rodando: no próximo início o layout salvo é colocado
+  de volta, e a notificação oferece do mesmo jeito manter o seu.
 - Um jogo em tela cheia exclusiva muda a resolução: o Display Warden não mexe nisso até o jogo terminar.
 
 ## A janela

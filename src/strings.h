@@ -21,6 +21,7 @@ typedef enum {
     /* a change made by hand was undone; pausing for changes */
     S_UNDONE_HEAD, S_UNDONE_NOTE, S_UNDONE_TEXT, S_UNDONE_KEEP, S_UNDONE_PAUSE,
     S_CHANGE_HEAD, S_CHANGE_TEXT, S_CHANGE_SAVE, S_KEEP_FAILED,
+    S_UNDONE_START,                /* the heading instead of S_UNDONE_HEAD when it was found at the start */
     /* the setup */
     S_SETUP_WINDOW, S_SETUP_SUBTITLE, S_STEP_FOLDER, S_STEP_INSTALL, S_STEP_START,
     S_SETUP_FOLDER, S_SETUP_CHANGE, S_SETUP_PICK, S_SETUP_OPT_MENU, S_SETUP_OPT_DESKTOP,

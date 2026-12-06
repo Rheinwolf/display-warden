@@ -1,4 +1,4 @@
-<!-- translation: README.md 08ad73af119cb583 -->
+<!-- translation: README.md f2afd3d2c1f3562e -->
 <img src="../../res/app.ico" width="64" alt="Display Warden 图标">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > 本翻译在 AI 的帮助下完成。以[英文原文](../../README.md)为准。
 
-**Version 0.2.1** · MIT 许可证 · [更新日志](../../CHANGELOG.md) · [安全](SECURITY.md) · [参与贡献](CONTRIBUTING.md) · [无障碍](ACCESSIBILITY.md) · [Wiki](../../wiki/zh-Hans/Home-zh-Hans.md)
+**Version 0.2.2** · MIT 许可证 · [更新日志](../../CHANGELOG.md) · [安全](SECURITY.md) · [参与贡献](CONTRIBUTING.md) · [无障碍](ACCESSIBILITY.md) · [Wiki](../../wiki/zh-Hans/Home-zh-Hans.md)
 
 这是一个适用于 Windows 的小型托盘程序，它会记住你的屏幕布局（包括镜像），并在关闭过的显示器或电视重新开启时把布局恢复原样。
 
@@ -42,6 +42,7 @@
 - 某个屏幕关闭：只要已保存布局中有屏幕缺失，Display Warden 就会等待，什么也不改。
 - 屏幕重新开启：大约 3 秒后，已保存的布局会被重新设置。短暂闪烁是正常的。
 - 所有屏幕都开着时，你自己改了布局（旋转屏幕、换分辨率、Win+P）：同样会被恢复，并有一条通知告诉你。单击通知，一键就能保留你的改动，或者在你继续调整时暂停 Display Warden。
+- 你在 Display Warden 没有运行时改了布局：下次启动时会恢复已保存的布局，同样可以通过通知保留你的改动。
 - 某个游戏以独占全屏方式更改了分辨率：Display Warden 不会干预，直到游戏结束。
 
 ## 窗口

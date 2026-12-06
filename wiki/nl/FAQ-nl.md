@@ -1,4 +1,4 @@
-<!-- translation: FAQ.md edad58ec347b4c12 -->
+<!-- translation: FAQ.md a1041899bc1b3f73 -->
 # FAQ
 
 <!-- languages -->
@@ -34,6 +34,8 @@ Klik op de melding; **Wijziging behouden** stelt je wijziging dan opnieuw in en 
 wijzigingen achter elkaar kies je **Pauzeren**, stel je alles in en klik je daarna op **Nieuwe indeling opslaan**.
 Je kunt de nieuwe indeling ook via het menu opslaan (rechtsklik → **Huidige indeling opslaan**), of
 **Automatisch herstellen** een tijdje uitzetten.
+Hetzelfde aanbod krijg je als Display Warden start en een indeling vindt die je hebt veranderd terwijl het
+niet draaide.
 
 ## Kan ik verschillende indelingen hebben, bijvoorbeeld een om op de tv te gamen?
 

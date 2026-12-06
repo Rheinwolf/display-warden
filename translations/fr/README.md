@@ -1,4 +1,4 @@
-<!-- translation: README.md 08ad73af119cb583 -->
+<!-- translation: README.md f2afd3d2c1f3562e -->
 <img src="../../res/app.ico" width="64" alt="Icône de Display Warden">
 
 # Display Warden
@@ -10,7 +10,7 @@
 > [!NOTE]
 > Cette traduction a été réalisée avec l'aide de l'IA. L'[original anglais](../../README.md) fait foi.
 
-**Version 0.2.1** · Licence MIT · [Journal des modifications](../../CHANGELOG.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md) · [Accessibilité](ACCESSIBILITY.md) · [Wiki](../../wiki/fr/Home-fr.md)
+**Version 0.2.2** · Licence MIT · [Journal des modifications](../../CHANGELOG.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md) · [Accessibilité](ACCESSIBILITY.md) · [Wiki](../../wiki/fr/Home-fr.md)
 
 Un petit programme pour la zone de notification de Windows qui mémorise la disposition de vos écrans,
 duplication comprise, et la remet en place dès qu'un moniteur ou un téléviseur éteint se rallume.
@@ -64,6 +64,8 @@ Ensuite :
 - Vous modifiez vous-même la disposition alors que tous les écrans sont allumés (faire pivoter un écran, une
   autre résolution, Win+P) : elle est également remise en place, et une notification le signale. Cliquez dessus
   pour conserver votre modification en un clic, ou pour mettre Display Warden en pause le temps d'en faire d'autres.
+- Vous avez modifié la disposition pendant que Display Warden ne tournait pas : à son prochain démarrage, la
+  disposition enregistrée est remise, et la notification vous propose de la même façon de garder la vôtre.
 - Un jeu en plein écran exclusif change la résolution : Display Warden le laisse tranquille jusqu'à la fin du jeu.
 
 ## La fenêtre
