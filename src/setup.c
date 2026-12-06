@@ -906,6 +906,8 @@ BOOL setup_preview(HINSTANCE inst, int i, const wchar_t *png)
     return ok;
 }
 
+HWND setup_preview_window(void) { return g.w; }
+
 #else
 /* ---- start ------------------------------------------------------------------------------------- */
 static BOOL has(int argc, wchar_t **argv, const wchar_t *name)

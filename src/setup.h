@@ -18,5 +18,6 @@
 #define SETUP_PREVIEW_COUNT 8
 const wchar_t *setup_preview_name(int i);
 BOOL setup_preview(HINSTANCE inst, int i, const wchar_t *png);
+HWND setup_preview_window(void);   /* the window setup_preview drew, for a picture of the real thing */
 
 #endif

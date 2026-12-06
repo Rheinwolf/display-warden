@@ -36,7 +36,8 @@ UI="src/ui.c src/strings.c"
 "$CC" $FLAGS $NOMANIFEST -municode -mwindows src/setup.c $UI build/setup.res.o \
   -o build/DisplayWarden-setup.exe $LIBS $UI_LIBS
 "$CC" $FLAGS -mconsole tests/test_topology.c src/topology.c -o build/test_topology.exe
-# pictures of both windows (build/preview.exe <folder>): for checking the design and for docs/
-"$CC" $FLAGS -municode -mconsole -DDW_PREVIEW tests/preview.c src/window.c src/setup.c src/topology.c $UI \
-  -o build/preview.exe $LIBS $UI_LIBS
+# pictures of both windows (build/preview.exe <folder>): for checking the design and for docs/. With the
+# program's manifest, so its windows get the same controls as the real ones (build/preview.exe --live).
+"$CC" $FLAGS $NOMANIFEST -municode -mconsole -DDW_PREVIEW tests/preview.c src/window.c src/setup.c src/topology.c \
+  $UI build/app.res.o -o build/preview.exe $LIBS $UI_LIBS
 echo "Built build/DisplayWarden.exe, build/DisplayWarden-setup.exe, build/test_topology.exe and build/preview.exe"

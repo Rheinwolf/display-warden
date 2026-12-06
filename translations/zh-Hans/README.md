@@ -10,7 +10,7 @@
 > [!NOTE]
 > 本翻译在 AI 的帮助下完成。以[英文原文](../../README.md)为准。
 
-**Version 0.1.0** · MIT 许可证 · [更新日志](../../CHANGELOG.md) · [安全](SECURITY.md) · [参与贡献](CONTRIBUTING.md) · [无障碍](ACCESSIBILITY.md) · [Wiki](../../wiki/zh-Hans/Home-zh-Hans.md)
+**Version 0.1.1** · MIT 许可证 · [更新日志](../../CHANGELOG.md) · [安全](SECURITY.md) · [参与贡献](CONTRIBUTING.md) · [无障碍](ACCESSIBILITY.md) · [Wiki](../../wiki/zh-Hans/Home-zh-Hans.md)
 
 这是一个适用于 Windows 的小型托盘程序，它会记住你的屏幕布局（包括镜像），并在关闭过的显示器或电视重新开启时把布局恢复原样。
 

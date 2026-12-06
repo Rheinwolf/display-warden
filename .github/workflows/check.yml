@@ -157,8 +157,16 @@ jobs:
       - name: Pictures of the windows
         run: .\preview.exe pictures
 
+      # The pictures draw every control by hand. Here Windows paints the real windows (outside the screen)
+      # and they must look the same: in 0.1.0 Windows never painted the buttons, the pictures were fine.
+      - name: The real windows look like the pictures
+        run: .\preview.exe --live live
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        if: always()
         with:
           name: pictures
-          path: pictures/
+          path: |
+            pictures/
+            live/
           retention-days: 7

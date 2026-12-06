@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.1
+- **Fixed: the buttons and switches were invisible.** In 0.1.0 the window and the setup showed only
+  their background where the buttons, switches and the link should be; they worked when clicked, but
+  could not be seen. Windows asks a button twice whether to paint it itself, first for the background,
+  then for the button. Display Warden already said "I do it" the first time, and Windows then skipped
+  the second question, so the buttons were never painted. The pictures in `docs/` and of the tests drew
+  the buttons by hand and so looked right
+- New test: `build/preview.exe --live` shows the real window and the real setup outside the screen,
+  lets Windows paint them, takes a picture and compares it pixel by pixel with the drawn one. GitHub
+  runs it on every push; with the mistake of 0.1.0 it fails
+- `preview.exe` now carries the program's manifest, so its windows get the same Windows controls as the
+  real programs
+
 ## 0.1.0
 - **A window.** A click on the tray icon opens it: the saved layout as a small map of the screens with
   the date it was saved, the state (everything in place, waiting for a screen, layout changed, paused,

@@ -3,6 +3,8 @@
  * the screen: for checking the design and for the screenshots in docs/.
  *
  *     preview.exe [folder] [scale]        (default: build\preview, 1 = 100 %)
+ *     preview.exe --live [folder]         (default: build\live) the real windows, painted by Windows
+ *                                         outside the screen, compared with the drawn pictures
  *
  * Nothing here touches the real display layout, the registry or the Start menu.
  */
@@ -61,8 +63,122 @@ static void demo(DwView *v, DwState state, BOOL saved)
     wcscpy(v->missing, L"LG OLED TV");
 }
 
+static void pump(HWND w, DWORD ms)
+{
+    DWORD end = GetTickCount() + ms;
+    MSG m;
+    while ((LONG)(end - GetTickCount()) > 0) {
+        while (PeekMessageW(&m, NULL, 0, 0, PM_REMOVE)) {
+            if (IsDialogMessageW(w, &m)) continue;
+            TranslateMessage(&m);
+            DispatchMessageW(&m);
+        }
+        Sleep(10);
+    }
+}
+
+/* How many pixels, in 1/10000, differ clearly between a PNG file and a canvas of the same size (10000
+ * when the sizes differ or the file cannot be read) */
+static int differ(const wchar_t *file, const UiCanvas *c)
+{
+    GpBitmap *b = NULL;
+    UINT w = 0, h = 0;
+    if (GdipCreateBitmapFromFile(file, &b) != Ok) return 10000;
+    GdipGetImageWidth((GpImage *)b, &w);
+    GdipGetImageHeight((GpImage *)b, &h);
+    GpRect r = { 0, 0, (INT)w, (INT)h };
+    BitmapData d;
+    if ((int)w != c->w || (int)h != c->h || GdipBitmapLockBits(b, &r, ImageLockModeRead, PixelFormat32bppRGB, &d) != Ok) {
+        GdipDisposeImage((GpImage *)b);
+        return 10000;
+    }
+    long long bad = 0;
+    for (UINT y = 0; y < h; y++) {
+        const BYTE *p = (const BYTE *)d.Scan0 + (size_t)y * (size_t)d.Stride;
+        const BYTE *q = (const BYTE *)c->bits + (size_t)y * (size_t)c->w * 4;
+        for (UINT x = 0; x < w; x++, p += 4, q += 4)
+            if (abs(p[0] - q[0]) > 40 || abs(p[1] - q[1]) > 40 || abs(p[2] - q[2]) > 40) bad++;
+    }
+    GdipBitmapUnlockBits(b, &d);
+    GdipDisposeImage((GpImage *)b);
+    return (int)(bad * 10000 / ((long long)w * h));
+}
+
+/* The pictures above draw every control by hand into one bitmap. This one shows the real window and lets
+ * Windows paint it, as on a user's screen: far outside the screen, without a taskbar button and without
+ * taking the focus, faded in like the programs do it (fade = TRUE) or shown at once, then photographed
+ * with PrintWindow, which takes what Windows really has on the screen for it. It must look like the drawn
+ * picture: 0.1.0 had buttons that Windows never painted, while the drawn pictures were fine. */
+static void live_shot(HWND w, const wchar_t *name, BOOL fade, const wchar_t *drawn)
+{
+    wchar_t path[MAX_PATH];
+    _snwprintf(path, MAX_PATH, L"%ls\\%ls.png", g_dir, name);
+    path[MAX_PATH - 1] = 0;
+    SetWindowLongW(w, GWL_EXSTYLE, (GetWindowLongW(w, GWL_EXSTYLE) & ~WS_EX_APPWINDOW) | WS_EX_TOOLWINDOW);
+    SetWindowPos(w, NULL, -20000, -20000, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+    if (fade) {   /* ui_fade_in, but without activating the window */
+        SetWindowLongW(w, GWL_EXSTYLE, GetWindowLongW(w, GWL_EXSTYLE) | WS_EX_LAYERED);
+        SetLayeredWindowAttributes(w, 0, 0, LWA_ALPHA);
+        SetPropW(w, L"DwFade", (HANDLE)(INT_PTR)1);
+        ShowWindow(w, SW_SHOWNA);
+        SetTimer(w, UI_FADE_TIMER, 15, NULL);
+    } else {
+        ShowWindow(w, SW_SHOWNA);
+    }
+    pump(w, 1500);
+    RECT r;
+    GetWindowRect(w, &r);
+    UiCanvas c;
+    /* A window outside the screen is only put together by Windows once a picture of it is asked for, so
+     * the first picture can still miss parts: take one, let it finish, then take the real one. */
+    if (cv_init(&c, r.right - r.left, r.bottom - r.top)) {
+        PrintWindow(w, cv_dc(&c), 2 /* PW_RENDERFULLCONTENT */);
+        cv_free(&c);
+    }
+    pump(w, 1000);
+    BOOL ok = cv_init(&c, r.right - r.left, r.bottom - r.top) &&
+              PrintWindow(w, cv_dc(&c), 2 /* PW_RENDERFULLCONTENT */) && cv_save_png(&c, path);
+    if (ok) {
+        wchar_t file[MAX_PATH];
+        _snwprintf(file, MAX_PATH, L"%ls\\%ls.png", g_dir, drawn);
+        file[MAX_PATH - 1] = 0;
+        int d = differ(file, &c);
+        wprintf(L"  %ls: %d.%02d %% of the pixels differ from %ls\n", name, d / 100, d % 100, drawn);
+        if (d > 100) {   /* more than 1 %: a control is missing or in the wrong place */
+            fwprintf(stderr, L"FAILED %ls does not look like %ls\n", name, drawn);
+            g_failed++;
+        }
+    }
+    if (c.dc) cv_free(&c);
+    ShowWindow(w, SW_HIDE);
+    shot(name, ok);
+}
+
 int wmain(int argc, wchar_t **argv)
 {
+    if (argc > 1 && wcscmp(argv[1], L"--live") == 0) {
+        _snwprintf(g_dir, MAX_PATH, L"%ls", argc > 2 ? argv[2] : L"build\\live");
+        g_dir[MAX_PATH - 1] = 0;
+        CreateDirectoryW(g_dir, NULL);
+        HINSTANCE inst = GetModuleHandleW(NULL);
+        wchar_t path[MAX_PATH];
+        DwView v;
+        language("en");
+        demo(&v, DW_STATE_OK, TRUE);
+        HWND w = win_create(inst, NULL, &v);   /* first: it starts GDI+ */
+        if (!w) { fwprintf(stderr, L"no window\n"); return 1; }
+        window_shot(L"window-drawn");
+        live_shot(w, L"window-live-plain", FALSE, L"window-drawn");
+        live_shot(w, L"window-live-fade", TRUE, L"window-drawn");
+        _snwprintf(path, MAX_PATH, L"%ls\\setup-drawn.png", g_dir);
+        path[MAX_PATH - 1] = 0;
+        shot(L"setup-drawn", setup_preview(inst, 0, path));
+        live_shot(setup_preview_window(), L"setup-live-plain", FALSE, L"setup-drawn");
+        live_shot(setup_preview_window(), L"setup-live-fade", TRUE, L"setup-drawn");
+        win_destroy();
+        ui_done();
+        return g_failed ? 1 : 0;
+    }
     _snwprintf(g_dir, MAX_PATH, L"%ls", argc > 1 ? argv[1] : L"build\\preview");
     g_dir[MAX_PATH - 1] = 0;
     CreateDirectoryW(g_dir, NULL);

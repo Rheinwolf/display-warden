@@ -997,7 +997,9 @@ static void paint_child(HWND parent, HWND child, HDC dc, UINT state, const UiCan
 
 LRESULT ui_custom_draw(HWND parent, NMCUSTOMDRAW *cd, const UiCanvas *scene)
 {
-    if (cd->dwDrawStage == CDDS_PREERASE) return CDRF_SKIPDEFAULT;
+    /* Only the paint stage is ours. A button asks first whether to erase (CDDS_PREERASE): answering
+     * CDRF_SKIPDEFAULT there makes it skip the whole paint, CDDS_PREPAINT included, so nothing would be
+     * drawn at all. Its erase only lays the parent's background under it, which is painted over here. */
     if (cd->dwDrawStage != CDDS_PREPAINT) return CDRF_DODEFAULT;
     paint_child(parent, cd->hdr.hwndFrom, cd->hdc, cd->uItemState, scene);
     return CDRF_SKIPDEFAULT;
