@@ -1,4 +1,4 @@
-<!-- translation: README.md b92deb6755f372ac -->
+<!-- translation: README.md 12bc7dd512d90f90 -->
 <img src="../../res/app.ico" width="64" alt="Display Warden-pictogram">
 
 # Display Warden
@@ -10,10 +10,12 @@
 > [!NOTE]
 > Deze vertaling is met behulp van AI gemaakt. Het [Engelse origineel](../../README.md) is leidend.
 
-**Version 0.0.3** · MIT-licentie · [Changelog](../../CHANGELOG.md) · [Beveiliging](SECURITY.md) · [Meewerken](CONTRIBUTING.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Wiki](../../wiki/nl/Home-nl.md)
+**Version 0.1.0** · MIT-licentie · [Changelog](../../CHANGELOG.md) · [Beveiliging](SECURITY.md) · [Meewerken](CONTRIBUTING.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Wiki](../../wiki/nl/Home-nl.md)
 
 Een klein programma voor het systeemvak van Windows dat de indeling van je beeldschermen onthoudt,
 spiegeling inbegrepen, en die terugzet zodra een monitor of tv die was uitgezet weer aangaat.
+
+<img src="../../docs/window.png" width="480" alt="Het venster van Display Warden: de opgeslagen indeling als kleine kaart van de schermen, de status, drie schakelaars en de knoppen Opnieuw opslaan en Nu herstellen">
 
 > [!NOTE]
 > **Vroege versie.** De logica wordt gedekt door automatische tests, maar tot nu toe is het pas op een paar
@@ -35,16 +37,23 @@ opgeslagen indeling opnieuw in. Wil je dat Windows het helemaal niet merkt, zie 
 
 ## Zo gebruik je het
 
-1. Download `DisplayWarden.exe` uit de [nieuwste release](https://github.com/Rheinwolf/display-warden/releases/latest)
-   en zet het in een map die blijft, bijvoorbeeld `C:\Tools`. Geen installatie, geen .NET,
-   geen beheerdersrechten.
-2. Start het. Windows SmartScreen waarschuwt misschien, omdat de exe niet is ondertekend: kies
-   **Meer informatie → Toch uitvoeren**. In de release staat de SHA256-controlesom van de exe, zodat je kunt
+1. Download `DisplayWarden-setup.exe` uit de [nieuwste release](https://github.com/Rheinwolf/display-warden/releases/latest).
+   Windows SmartScreen waarschuwt misschien, omdat het programma niet is ondertekend: kies
+   **Meer informatie → Toch uitvoeren**. In de release staan de SHA256-controlesommen, zodat je kunt
    nagaan of je download degene is die uit deze repository is gebouwd (zie [SECURITY.md](SECURITY.md)).
-3. Rechtsonder in het systeemvak verschijnt een pictogram met twee schermen (misschien achter **^**).
+2. De setup laat zien waar hij installeert (alleen voor je eigen Windows-account: geen beheerdersrechten,
+   geen .NET, geen internet) en drie schakelaars: **Starten met Windows**, **Item in het Startmenu** en
+   **Snelkoppeling op het bureaublad**. Klik op **Installeren** en daarna op **Display Warden starten**.
+3. Het venster van Display Warden gaat open, en rechtsonder in het systeemvak verschijnt een pictogram met
+   twee schermen (misschien achter **^**).
 4. Zet alle schermen aan en stel ze in de Windows-beeldscherminstellingen in zoals je ze wilt hebben.
-5. Klik met de rechtermuisknop op het pictogram → **Huidige indeling opslaan**.
-6. Rechtsklik → **Starten met Windows**, als je dat wilt.
+5. Klik in het venster op **Indeling opslaan**.
+
+<img src="../../docs/setup.png" width="480" alt="De setup: de installatiemap, de schakelaars Starten met Windows, Item in het Startmenu en Snelkoppeling op het bureaublad, en de knop Installeren">
+
+Je kunt de setup ook overslaan: `DisplayWarden.exe` uit dezelfde release is het programma op zichzelf. Zet
+het in een map die blijft, bijvoorbeeld `C:\Tools`, en start het; **Starten met Windows** is dan een
+schakelaar in het venster.
 
 Vanaf dan geldt:
 
@@ -52,10 +61,28 @@ Vanaf dan geldt:
 - Het scherm gaat weer aan: ongeveer 3 seconden later is de opgeslagen indeling weer ingesteld. Even flikkeren is normaal.
 - Iets anders wijkt af terwijl alle schermen er zijn (bijvoorbeeld doordat een game de indeling heeft veranderd): ook dat wordt teruggezet.
 
+## Het venster
+
+Een klik op het pictogram opent het venster; Display Warden een tweede keer starten doet hetzelfde. Het toont:
+
+- **De opgeslagen indeling** als kleine kaart van de schermen, met wanneer ze is opgeslagen en
+  **Opnieuw opslaan**.
+- **De status:** alles zoals opgeslagen, wachten op een scherm, iets wijkt af, gepauzeerd of een fout.
+  Berichten als "Beeldschermindeling hersteld" verschijnen hier zolang het venster openstaat.
+- **Drie schakelaars:** automatisch herstellen, meldingen weergeven, starten met Windows.
+- **Logbestand openen**, **Nu herstellen**, een taalmenu (wordt onthouden voor de volgende keer) en een link
+  naar deze pagina.
+
+Het venster sluiten (**×**, Esc of Alt+F4) verbergt het alleen: Display Warden blijft opletten in het
+systeemvak. Afsluiten doe je met rechtsklik op het pictogram → **Afsluiten**.
+
 ## Het menu
+
+Klik met de rechtermuisknop op het pictogram (of selecteer het met het toetsenbord en druk op Shift+F10 of de menutoets).
 
 | Item | Wat het doet |
 |---|---|
+| **Display Warden openen** | Opent het venster. Een klik op het pictogram doet hetzelfde. |
 | **Huidige indeling opslaan** | Onthoudt de indeling zoals die nu is en vervangt de oude. |
 | **Indeling nu herstellen** | Zet de opgeslagen indeling meteen terug. Dubbelklikken op het pictogram doet hetzelfde. |
 | **Automatisch herstellen** | Uit = gepauzeerd. Handig als je een tijdje een andere indeling wilt. |
@@ -84,7 +111,10 @@ omsteken.
 |---|---|
 | `DisplayWarden.exe --save` | Slaat de huidige indeling op en sluit af. |
 | `DisplayWarden.exe --restore` | Zet de opgeslagen indeling één keer terug en sluit af (afsluitcode 0 = klaar). |
-| `DisplayWarden.exe --lang de` | Start in een andere taal dan die van Windows. |
+| `DisplayWarden.exe --lang de` | Start in een andere taal dan die van Windows (of die in het venster is gekozen). |
+| `DisplayWarden.exe --autostart` | Start in het systeemvak zonder het venster te openen. **Starten met Windows** gebruikt dit. |
+| `DisplayWarden-setup.exe --quiet` | Installeert zonder venster (afsluitcode 0 = klaar). Voeg zo nodig `--dir <map>`, `--no-startup`, `--no-menu`, `--desktop` of `--lang <code>` toe. |
+| `uninstall.exe --uninstall --quiet` | In de installatiemap: verwijdert Display Warden zonder venster. Voeg `--purge` toe om ook de opgeslagen indeling en het log te verwijderen. |
 
 ## Helemaal zonder software
 
@@ -113,16 +143,25 @@ Display Warden bestaat omdat geen van deze tools beide kon voor de opstelling wa
 
 ## Privacy
 
-Display Warden stuurt nergens iets naartoe en maakt geen netwerkverbindingen. Het leest de beeldschermindeling
-van Windows en schrijft twee bestanden naar `%APPDATA%\DisplayWarden`: de opgeslagen indeling en een log. De
-instellingen staan in het register onder `HKEY_CURRENT_USER\Software\DisplayWarden`, het autostart-item onder
-`...\CurrentVersion\Run`.
+Display Warden stuurt nergens iets naartoe en maakt geen netwerkverbindingen, en de setup ook niet. Het leest
+de beeldschermindeling van Windows en schrijft twee bestanden naar `%APPDATA%\DisplayWarden`: de opgeslagen
+indeling en een log. De instellingen, ook de in het venster gekozen taal, staan in het register onder
+`HKEY_CURRENT_USER\Software\DisplayWarden`, het autostart-item onder `...\CurrentVersion\Run`.
+
+De setup zet het programma en `uninstall.exe` in `%LOCALAPPDATA%\Programs\Display Warden` (of de map die je
+koos), de gekozen snelkoppelingen in je Startmenu en op je bureaublad, en het item voor
+**Instellingen → Apps** onder `HKEY_CURRENT_USER\...\CurrentVersion\Uninstall\DisplayWarden`. Alles hoort
+alleen bij je eigen Windows-account.
 
 ## Verwijderen
 
-Rechtsklik → zet **Starten met Windows** uit → **Afsluiten**. Verwijder daarna de exe en de map
-`%APPDATA%\DisplayWarden`. Het enige wat overblijft is de hierboven genoemde instellingensleutel, die je met de
-Register-editor kunt verwijderen.
+**Geïnstalleerd met de setup:** Instellingen → Apps → Geïnstalleerde apps → Display Warden →
+**Verwijderen**. Het verwijderprogramma haalt het programma, de snelkoppelingen en het autostart-item weg;
+vink **Ook de opgeslagen indeling en het logbestand verwijderen** aan om niets achter te laten.
+
+**Alleen de exe:** rechtsklik → zet **Starten met Windows** uit → **Afsluiten**. Verwijder daarna de exe en
+de map `%APPDATA%\DisplayWarden`. Het enige wat overblijft is de hierboven genoemde instellingensleutel,
+die je met de Register-editor kunt verwijderen.
 
 ## Projectstatistieken
 

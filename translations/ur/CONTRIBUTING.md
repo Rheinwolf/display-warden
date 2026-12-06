@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md f89d94fe3562b865 -->
+<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
 # حصہ ڈالنا
 
 <!-- languages -->
@@ -48,15 +48,19 @@ README، یہ فائل، [SECURITY.md](SECURITY.md)، [ACCESSIBILITY.md](ACCESSI
 
 ## کوڈ
 
-پورا پروگرام سادہ C ہے جس میں Windows API استعمال ہوتا ہے، کوئی فریم ورک نہیں اور کوئی اور لائبریری نہیں:
+پورا پروگرام سادہ C ہے جس میں Windows API استعمال ہوتا ہے، کوئی فریم ورک نہیں اور کوئی اور لائبریری نہیں۔ ونڈوز GDI+ سے بنائی جاتی ہیں، جو Windows کا حصہ ہے:
 
 | فائل | اس میں کیا ہے |
 |---|---|
-| [`src/topology.c`](../../src/topology.c) | ترتیب بطور ڈیٹا: موازنہ، بیان، یہ جانچنا کہ کون سی اسکرینیں موجود ہیں، فائل میں محفوظ کرنا اور واپس پڑھنا۔ Windows کی کوئی کال نہیں، اس لیے ہر جگہ ٹیسٹ ہو سکتا ہے۔ |
+| [`src/topology.c`](../../src/topology.c) | ترتیب بطور ڈیٹا: موازنہ، بیان، یہ جانچنا کہ کون سی اسکرینیں موجود ہیں، فائل میں محفوظ کرنا اور واپس پڑھنا، اور اسکرینیں ونڈو کے لیے ایک چھوٹے نقشے کی صورت میں۔ Windows کی کوئی کال نہیں، اس لیے ہر جگہ ٹیسٹ ہو سکتا ہے۔ |
 | [`src/display.c`](../../src/display.c) | Windows سے بات چیت: `QueryDisplayConfig`، `SetDisplayConfig`، `DisplayConfigGetDeviceInfo`۔ |
-| [`src/main.c`](../../src/main.c) | ٹرے آئیکن، مینو، واقعات (`WM_DISPLAYCHANGE`، مانیٹر کا آنا اور ہٹنا، resume، unlock)، لاگ۔ |
-| [`src/strings.c`](../../src/strings.c) | پروگرام کی تمام عبارتیں، ہر زبان کے لیے۔ |
+| [`src/main.c`](../../src/main.c) | ٹرے آئیکن، مینو، واقعات (`WM_DISPLAYCHANGE`، مانیٹر کا آنا اور ہٹنا، resume، unlock)، لاگ، سیٹنگز۔ |
+| [`src/window.c`](../../src/window.c) | Display Warden کی ونڈو: وہ دکھاتی ہے جو `main.c` دیتا ہے اور `main.c` کو بتاتی ہے کہ کس پر کلک ہوا۔ |
+| [`src/setup.c`](../../src/setup.c) | سیٹ اپ اور اَن انسٹالر (`DisplayWarden-setup.exe`، جس کے اندر `DisplayWarden.exe` ہے، دیکھیں [`res/setup.rc`](../../res/setup.rc))۔ |
+| [`src/ui.c`](../../src/ui.c) | دونوں ونڈوز کی مشترکہ شکل: رنگ، فونٹس، اصلی Windows کنٹرولز کے اوپر بنے ہوئے بٹن اور سوئچ، اسکیلنگ، دائیں سے بائیں۔ |
+| [`src/strings.c`](../../src/strings.c) | پروگرام اور سیٹ اپ کی تمام عبارتیں، ہر زبان کے لیے۔ |
 | [`tests/test_topology.c`](../../tests/test_topology.c) | من گھڑت ترتیبوں کے ساتھ `topology.c` کے ٹیسٹ۔ |
+| [`tests/preview.c`](../../tests/preview.c) | دونوں ونڈوز کو ان کی تمام حالتوں میں تصویروں کی صورت میں بناتا ہے (`build/preview.exe <فولڈر> [اسکیل]`)، کچھ انسٹال کیے بغیر۔ |
 
 اہم اصول:
 
@@ -67,13 +71,13 @@ README، یہ فائل، [SECURITY.md](SECURITY.md)، [ACCESSIBILITY.md](ACCESSI
 
 ### بنانا
 
-[MinGW-w64](https://www.mingw-w64.org/) کے ساتھ، Linux پر (`sudo apt install gcc-mingw-w64-x86-64`) یا Windows پر [MSYS2](https://www.msys2.org/) کے MinGW64 شیل میں (`pacman -S mingw-w64-x86_64-gcc`):
+[MinGW-w64](https://www.mingw-w64.org/) کے ساتھ، Linux پر (`sudo apt install gcc-mingw-w64-x86-64`) یا Windows پر [MSYS2](https://www.msys2.org/) کے MinGW64 شیل میں (`pacman -S mingw-w64-x86_64-gcc`) یا [WinLibs](https://winlibs.com/) کے ساتھ (اس کا `bin` فولڈر `PATH` میں، مثلاً Git Bash میں):
 
 ```sh
 sh build.sh
 ```
 
-اس سے `build/DisplayWarden.exe` اور `build/test_topology.exe` بنتے ہیں۔ وارننگز کو خرابی گنا جاتا ہے۔ ریلیزز بھی GitHub Actions اسی طرح بناتا ہے۔
+اس سے `build/DisplayWarden.exe` بنتی ہے، پھر اس پروگرام کو اندر رکھ کر `build/DisplayWarden-setup.exe`، `build/test_topology.exe` اور `build/preview.exe`۔ وارننگز کو خرابی گنا جاتا ہے۔ ریلیزز بھی GitHub Actions اسی طرح بناتا ہے۔
 
 ### جانچ
 
@@ -83,9 +87,10 @@ sh build.sh
 python3 .github/check.py      # ریپوزٹری، ورژنز، عبارتیں، تراجم
 sh tests/run.sh               # AddressSanitizer کے ساتھ منطق کے ٹیسٹ (Linux یا macOS)
 build/test_topology.exe       # وہی ٹیسٹ Windows پر، build.sh کے بعد
+build/preview.exe pictures    # دونوں ونڈوز تمام حالتوں میں PNG فائلوں کی صورت میں، ڈیزائن کی تبدیلی دیکھنے کے لیے
 ```
 
-`check.py` "All good" پر ختم ہوتا ہے یا بتاتا ہے کہ کیا ناکام ہوا۔ `python3 .github/check.py --fix-bars` زبان شامل ہونے پر زبانوں کی پٹیاں دوبارہ لکھتا ہے۔ GitHub ہر push اور Pull request پر یہ سب چلاتا ہے (دیکھیں [`.github/workflows/check.yml`](../../.github/workflows/check.yml))، اور Windows کے ٹیسٹ ایک حقیقی Windows مشین پر۔
+`check.py` "All good" پر ختم ہوتا ہے یا بتاتا ہے کہ کیا ناکام ہوا۔ `python3 .github/check.py --fix-bars` زبان شامل ہونے پر زبانوں کی پٹیاں دوبارہ لکھتا ہے۔ GitHub ہر push اور Pull request پر یہ سب چلاتا ہے (دیکھیں [`.github/workflows/check.yml`](../../.github/workflows/check.yml))، اور Windows کے ٹیسٹ ایک حقیقی Windows مشین پر۔ وہاں GitHub سیٹ اپ کو خاموشی سے انسٹال بھی کرتا ہے، ہر فائل، رجسٹری ویلیو اور شارٹ کٹ جانچتا ہے، اسے دوبارہ اَن انسٹال کرتا ہے، اور ونڈوز کی تصویریں ایک ہفتے تک رکھتا ہے (آرٹیفیکٹ `pictures`)۔
 
 خودکار ٹیسٹ جو نہیں کر سکتے وہ حقیقی اسکرینوں کو بند اور آن کرنا ہے۔ اس لیے `display.c` یا `main.c` میں تبدیلی پر براہ کرم Pull request میں بتائیں کہ آپ نے اسے کن اسکرینوں کے ساتھ آزمایا۔
 
@@ -93,8 +98,8 @@ build/test_topology.exe       # وہی ٹیسٹ Windows پر، build.sh کے ب�
 
 `main` پر ہر commit ایک نیا ورژن ہے، اور ہر ورژن کو یہ سب کچھ GitHub Actions سے خودکار طور پر ملتا ہے ([`release.yml`](../../.github/workflows/release.yml)):
 
-- **Release:** جانچیں چلتی ہیں، exe بنتی ہے، ٹیگ `vX.Y.Z` اور ریلیز بنتے ہیں جن کے نوٹس میں `CHANGELOG.md` سے اس ورژن کا حصہ ہوتا ہے، ساتھ exe، ایک zip اور ان کے SHA256 چیک سم۔ changelog کا حصہ غائب ہو تو ریلیز ناکام ہو جاتی ہے۔
-- **Package:** GitHub Packages پر npm پیکیج `@rheinwolf/display-warden` کا ورژن X.Y.Z، اس ٹیگ کے سورس اور اس کی ریلیز کی exe کے ساتھ۔ جو ورژن وہاں غائب ہوں وہ شامل کیے جاتے ہیں، کبھی کچھ ہٹایا نہیں جاتا۔
+- **Release:** جانچیں چلتی ہیں، پروگرام بنتے ہیں، ٹیگ `vX.Y.Z` اور ریلیز بنتے ہیں جن کے نوٹس میں `CHANGELOG.md` سے اس ورژن کا حصہ ہوتا ہے، ساتھ سیٹ اپ، exe، ایک zip اور ان کے SHA256 چیک سم۔ changelog کا حصہ غائب ہو تو ریلیز ناکام ہو جاتی ہے۔
+- **Package:** GitHub Packages پر npm پیکیج `@rheinwolf/display-warden` کا ورژن X.Y.Z، اس ٹیگ کے سورس اور اس کی ریلیز کی exe اور سیٹ اپ کے ساتھ۔ جو ورژن وہاں غائب ہوں وہ شامل کیے جاتے ہیں، کبھی کچھ ہٹایا نہیں جاتا۔
 - **Deployment:** ریلیز کا رن ماحول `release` میں ایک deployment ہے، جو ریلیز کے صفحے سے جڑا ہے، اس لیے ریپوزٹری کی *Deployments* فہرست ہر ورژن دکھاتی ہے۔
 - **Project entry:** Pull request پروجیکٹ کے بلٹ اِن *Auto-add to project* ورک فلو کے ذریعے GitHub پروجیکٹ *Display Warden* میں پہنچ جاتا ہے۔
 

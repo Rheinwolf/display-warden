@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 81516e1f855e91f8 -->
+<!-- translation: SECURITY.md 8e9d35b655372292 -->
 # Política de segurança
 
 <!-- languages -->
@@ -14,7 +14,7 @@ Apenas a versão mais recente recebe correções.
 
 | Versão | Com suporte |
 |---|---|
-| 0.0.x | sim |
+| 0.1.x | sim |
 | mais antigas | não, por favor atualize |
 
 ## Relatando um problema
@@ -25,7 +25,7 @@ Security. Você recebe uma resposta o mais rápido possível; é um projeto de h
 
 ## O que o Display Warden faz no seu PC
 
-É um único exe que roda com os seus direitos normais de usuário. Ele nunca pede direitos de administrador.
+É um único exe que roda com os seus direitos normais de usuário. Ele nunca pede direitos de administrador, e o instalador também não.
 
 - Ele lê e define o layout das telas com as funções do Windows `QueryDisplayConfig`,
   `SetDisplayConfig` e `DisplayConfigGetDeviceInfo`, as mesmas que as configurações de vídeo do Windows usam.
@@ -34,12 +34,35 @@ Security. Você recebe uma resposta o mais rápido possível; é um projeto de h
 - Ele guarda as configurações em `HKEY_CURRENT_USER\Software\DisplayWarden` e, só se você ativar, uma entrada
   de inicialização automática em `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`.
 - Ele **não faz conexões de rede** e não inicia outros programas, exceto que **Abrir arquivo de log** e
-  **Abrir pasta de dados** pedem ao Windows para abrir o arquivo ou a pasta com o seu programa habitual.
+  **Abrir pasta de dados** pedem ao Windows para abrir o arquivo ou a pasta com o seu programa habitual, e o
+  link na janela abre a página deste projeto no seu navegador.
+
+## O que o instalador faz
+
+O `DisplayWarden-setup.exe` leva o programa dentro e o instala apenas para a sua conta do Windows:
+
+- Ele copia o `DisplayWarden.exe` e a si mesmo como `uninstall.exe` para
+  `%LOCALAPPDATA%\Programs\Display Warden` ou para a pasta que você escolher (uma pasta em uma unidade com
+  letra; caminhos de rede, `..` e caracteres estranhos são recusados). Um Display Warden em execução é fechado
+  antes, e o programa novo é gravado ao lado do antigo e só depois assume o nome dele, então uma atualização
+  que falha nunca deixa meio programa para trás.
+- Ele grava a entrada de **Configurações → Aplicativos** em
+  `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\DisplayWarden`, a entrada de
+  inicialização automática se você quiser e os atalhos que você escolheu. Nada fora das suas próprias pastas
+  de usuário e do seu registro.
+- O desinstalador apaga apenas os arquivos que o instalador colocou ali, e a entrada de inicialização
+  automática só se ela apontar para a pasta de instalação. Com **Apagar também o layout salvo e o arquivo de
+  log** ele também apaga `%APPDATA%\DisplayWarden` e as configurações. Como um programa em execução não
+  consegue se apagar, um `cmd.exe` oculto apaga o `uninstall.exe` e a pasta vazia dois segundos depois.
+- Ele não faz conexões de rede e não baixa nada.
 
 ## Como ele se protege
 
 - **Sem DLLs plantadas:** as DLLs do Windows são carregadas apenas de `System32`, nunca da pasta em que o exe
-  foi baixado.
+  foi baixado. Os programas importam apenas DLLs que o Windows sempre pega de `System32` (as "known DLLs") e
+  os controles comuns, que o manifesto pega do repositório side-by-side do Windows; qualquer outra DLL é
+  carregada depois e só de `System32`. O GitHub confere a lista de importações dos dois programas a cada
+  push.
 - **O layout salvo é verificado antes do uso:** o `layout.dat` só é lido se o tamanho, a versão e os
   tamanhos das estruturas estiverem exatamente certos, cada referência interna apontar para um lugar válido e
   cada nome tiver um fim. Um arquivo quebrado ou plantado é ignorado, nunca usado pela metade. Os testes em
@@ -51,20 +74,24 @@ Security. Você recebe uma resposta o mais rápido possível; é um projeto de h
   espera até que as telas conectadas mudem.
 - **Salvamento seguro:** um novo layout é gravado em um arquivo novo que depois assume o nome, então uma falha
   durante o salvamento nunca deixa um layout gravado pela metade.
-- **Compilação reforçada:** o exe é compilado com ASLR (também de alta entropia), DEP, proteção de pilha e
+- **Instalação testada:** a cada push o GitHub instala o instalador em silêncio em uma máquina Windows de
+  verdade, confere cada arquivo, valor do registro e atalho, desinstala e confere que nada sobrou.
+- **Compilação reforçada:** os dois programas são compilados com ASLR (também de alta entropia), DEP, proteção de pilha e
   `_FORTIFY_SOURCE`, os avisos contam como erros, e as GitHub Actions estão fixadas em commits completos.
 
-## O exe não tem assinatura de código
+## Os programas não têm assinatura de código
 
-A assinatura de código custa dinheiro todo ano, então o exe não é assinado e o Windows SmartScreen pode avisar
-você. Cada versão publicada lista a soma de verificação SHA256 do exe e do zip, gerada pelo GitHub Actions a
-partir do código deste repositório. Para conferir o seu download, no PowerShell:
+A assinatura de código custa dinheiro todo ano, então nem o instalador nem o exe são assinados e o Windows
+SmartScreen pode avisar você. Cada versão publicada lista as somas de verificação SHA256 do instalador, do exe
+e do zip, geradas pelo GitHub Actions a partir do código deste repositório. Para conferir o seu download, no
+PowerShell:
 
 ```powershell
-Get-FileHash .\DisplayWarden.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
 ```
 
-O resultado deve ser igual à linha de `DisplayWarden.exe` na versão publicada.
+O resultado deve ser igual à linha de `DisplayWarden-setup.exe` na versão publicada (para o exe sozinho:
+`DisplayWarden.exe`).
 
 ## O que o log contém
 

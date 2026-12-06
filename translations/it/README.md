@@ -1,4 +1,4 @@
-<!-- translation: README.md b92deb6755f372ac -->
+<!-- translation: README.md 12bc7dd512d90f90 -->
 <img src="../../res/app.ico" width="64" alt="Icona di Display Warden">
 
 # Display Warden
@@ -10,10 +10,12 @@
 > [!NOTE]
 > Questa traduzione è stata realizzata con l'aiuto dell'IA. Fa fede l'[originale inglese](../../README.md).
 
-**Version 0.0.3** · Licenza MIT · [Changelog](../../CHANGELOG.md) · [Sicurezza](SECURITY.md) · [Contribuire](CONTRIBUTING.md) · [Accessibilità](ACCESSIBILITY.md) · [Wiki](../../wiki/it/Home-it.md)
+**Version 0.1.0** · Licenza MIT · [Changelog](../../CHANGELOG.md) · [Sicurezza](SECURITY.md) · [Contribuire](CONTRIBUTING.md) · [Accessibilità](ACCESSIBILITY.md) · [Wiki](../../wiki/it/Home-it.md)
 
 Un piccolo programma per l'area di notifica di Windows che ricorda la disposizione dei tuoi schermi,
 duplicazione compresa, e la rimette a posto quando un monitor o un televisore spento torna acceso.
+
+<img src="../../docs/window.png" width="480" alt="La finestra di Display Warden: la disposizione salvata come piccola mappa degli schermi, lo stato, tre interruttori e i pulsanti Salva di nuovo e Ripristina ora">
 
 > [!NOTE]
 > **Versione iniziale.** La logica è coperta da test automatici, ma finora il programma è stato provato
@@ -35,16 +37,23 @@ imposta di nuovo la disposizione salvata. Se vuoi che Windows non se ne accorga 
 
 ## Come si usa
 
-1. Scarica `DisplayWarden.exe` dall'[ultima release](https://github.com/Rheinwolf/display-warden/releases/latest)
-   e mettilo in una cartella che resta dov'è, per esempio `C:\Tools`. Nessuna installazione, niente .NET,
-   nessun diritto di amministratore.
-2. Avvialo. Windows SmartScreen potrebbe avvisarti perché l'exe non è firmato: scegli
-   **Ulteriori informazioni → Esegui comunque**. La release riporta il checksum SHA256 dell'exe, così puoi
+1. Scarica `DisplayWarden-setup.exe` dall'[ultima release](https://github.com/Rheinwolf/display-warden/releases/latest).
+   Windows SmartScreen potrebbe avvisarti perché il programma non è firmato: scegli
+   **Ulteriori informazioni → Esegui comunque**. La release riporta i checksum SHA256, così puoi
    verificare che il tuo download sia quello costruito da questo repository (vedi [SECURITY.md](SECURITY.md)).
-3. In basso a destra, nell'area di notifica, compare un'icona con due schermi (forse dietro **^**).
+2. Il setup mostra dove si installerà (solo per il tuo account Windows: nessun diritto di amministratore,
+   niente .NET, niente internet) e tre interruttori: **Avvia con Windows**, **Voce nel menu Start** e
+   **Collegamento sul desktop**. Fai clic su **Installa**, poi su **Avvia Display Warden**.
+3. Si apre la finestra di Display Warden e in basso a destra, nell'area di notifica, compare un'icona con
+   due schermi (forse dietro **^**).
 4. Accendi tutti gli schermi e impostali come vuoi nelle impostazioni dello schermo di Windows.
-5. Clic con il pulsante destro sull'icona → **Salva la disposizione attuale**.
-6. Clic destro → **Avvia con Windows**, se lo vuoi.
+5. Fai clic su **Salva la disposizione** nella finestra.
+
+<img src="../../docs/setup.png" width="480" alt="Il setup: la cartella di installazione, gli interruttori Avvia con Windows, Voce nel menu Start e Collegamento sul desktop, e il pulsante Installa">
+
+Puoi anche saltare il setup: `DisplayWarden.exe` della stessa release è il programma da solo. Mettilo in
+una cartella che resta dov'è, per esempio `C:\Tools`, e avvialo; **Avvia con Windows** è allora un
+interruttore nella finestra.
 
 Da quel momento:
 
@@ -52,10 +61,28 @@ Da quel momento:
 - Lo schermo si riaccende: circa 3 secondi dopo la disposizione salvata viene impostata di nuovo. Un breve sfarfallio è normale.
 - Qualcos'altro è diverso mentre tutti gli schermi ci sono (per esempio un gioco ha cambiato la disposizione): anche questo viene rimesso a posto.
 
+## La finestra
+
+Un clic sull'icona apre la finestra; avviare Display Warden una seconda volta fa lo stesso. Mostra:
+
+- **La disposizione salvata** come piccola mappa degli schermi, con quando è stata salvata e
+  **Salva di nuovo**.
+- **Lo stato:** tutto come salvato, in attesa di uno schermo, qualcosa è diverso, in pausa oppure un errore.
+  Messaggi come «Disposizione degli schermi ripristinata» compaiono qui finché la finestra è aperta.
+- **Tre interruttori:** ripristina automaticamente, mostra notifiche, avvia con Windows.
+- **Apri il file di log**, **Ripristina ora**, un menu delle lingue (ricordata per la volta dopo) e un
+  link a questa pagina.
+
+Chiudere la finestra (**×**, Esc o Alt+F4) la nasconde soltanto: Display Warden continua a sorvegliare
+nell'area di notifica. Per uscire: clic destro sull'icona → **Esci**.
+
 ## Il menu
+
+Clic destro sull'icona (oppure selezionala con la tastiera e premi Maiusc+F10 o il tasto Menu).
 
 | Voce | Cosa fa |
 |---|---|
+| **Apri Display Warden** | Apre la finestra. Un clic sull'icona fa lo stesso. |
 | **Salva la disposizione attuale** | Ricorda la disposizione com'è adesso, sostituendo la vecchia. |
 | **Ripristina ora la disposizione** | Imposta subito la disposizione salvata. Un doppio clic sull'icona fa lo stesso. |
 | **Ripristina automaticamente** | Disattivato = pausa. Utile se per un po' vuoi una disposizione diversa. |
@@ -84,7 +111,10 @@ dopo aver cambiato i collegamenti.
 |---|---|
 | `DisplayWarden.exe --save` | Salva la disposizione attuale ed esce. |
 | `DisplayWarden.exe --restore` | Imposta una volta la disposizione salvata ed esce (codice di uscita 0 = fatto). |
-| `DisplayWarden.exe --lang de` | Si avvia in una lingua diversa da quella di Windows. |
+| `DisplayWarden.exe --lang de` | Si avvia in una lingua diversa da quella di Windows (o da quella scelta nella finestra). |
+| `DisplayWarden.exe --autostart` | Si avvia nell'area di notifica senza aprire la finestra. **Avvia con Windows** usa questo. |
+| `DisplayWarden-setup.exe --quiet` | Installa senza finestra (codice di uscita 0 = fatto). Aggiungi `--dir <cartella>`, `--no-startup`, `--no-menu`, `--desktop` o `--lang <codice>` se serve. |
+| `uninstall.exe --uninstall --quiet` | Nella cartella di installazione: rimuove Display Warden senza finestra. Aggiungi `--purge` per eliminare anche la disposizione salvata e il log. |
 
 ## Senza alcun software
 
@@ -113,14 +143,23 @@ Display Warden esiste perché nessuno di questi faceva entrambe le cose per il s
 
 ## Privacy
 
-Display Warden non invia nulla da nessuna parte e non apre connessioni di rete. Legge la disposizione degli
-schermi da Windows e scrive due file in `%APPDATA%\DisplayWarden`: la disposizione salvata e un log. Le sue
-impostazioni sono nel registro in `HKEY_CURRENT_USER\Software\DisplayWarden`, la voce di avvio automatico
-in `...\CurrentVersion\Run`.
+Display Warden non invia nulla da nessuna parte e non apre connessioni di rete, e nemmeno il setup. Legge la
+disposizione degli schermi da Windows e scrive due file in `%APPDATA%\DisplayWarden`: la disposizione
+salvata e un log. Le sue impostazioni, compresa la lingua scelta nella finestra, sono nel registro in
+`HKEY_CURRENT_USER\Software\DisplayWarden`, la voce di avvio automatico in `...\CurrentVersion\Run`.
+
+Il setup mette il programma e `uninstall.exe` in `%LOCALAPPDATA%\Programs\Display Warden` (o nella cartella
+che hai scelto), i collegamenti che hai scelto nel tuo menu Start e sul tuo desktop, e la voce per
+**Impostazioni → App** in `HKEY_CURRENT_USER\...\CurrentVersion\Uninstall\DisplayWarden`. Tutto appartiene
+solo al tuo account Windows.
 
 ## Rimozione
 
-Clic destro → disattiva **Avvia con Windows** → **Esci**. Poi elimina l'exe e la cartella
+**Installato con il setup:** Impostazioni → App → App installate → Display Warden → **Disinstalla**.
+Il programma di disinstallazione rimuove il programma, i suoi collegamenti e la sua voce di avvio
+automatico; seleziona **Elimina anche la disposizione salvata e il file di log** per non lasciare nulla.
+
+**Solo l'exe:** clic destro → disattiva **Avvia con Windows** → **Esci**. Poi elimina l'exe e la cartella
 `%APPDATA%\DisplayWarden`. Resta solo la chiave delle impostazioni citata sopra, che puoi eliminare con
 l'Editor del Registro di sistema.
 

@@ -1,4 +1,4 @@
-<!-- translation: README.md b92deb6755f372ac -->
+<!-- translation: README.md 12bc7dd512d90f90 -->
 <img src="../../res/app.ico" width="64" alt="Icono de Display Warden">
 
 # Display Warden
@@ -10,10 +10,12 @@
 > [!NOTE]
 > Esta traducción se hizo con ayuda de IA. El [original en inglés](../../README.md) es el que vale.
 
-**Version 0.0.3** · Licencia MIT · [Changelog](../../CHANGELOG.md) · [Seguridad](SECURITY.md) · [Colaborar](CONTRIBUTING.md) · [Accesibilidad](ACCESSIBILITY.md) · [Wiki](../../wiki/es/Home-es.md)
+**Version 0.1.0** · Licencia MIT · [Changelog](../../CHANGELOG.md) · [Seguridad](SECURITY.md) · [Colaborar](CONTRIBUTING.md) · [Accesibilidad](ACCESSIBILITY.md) · [Wiki](../../wiki/es/Home-es.md)
 
 Un pequeño programa de la bandeja del sistema para Windows que recuerda la distribución de tus pantallas,
 duplicación incluida, y la vuelve a poner cuando un monitor o un televisor que estaba apagado se enciende de nuevo.
+
+<img src="../../docs/window.png" width="480" alt="La ventana de Display Warden: la distribución guardada como un pequeño mapa de las pantallas, el estado, tres interruptores y los botones Volver a guardar y Restaurar ahora">
 
 > [!NOTE]
 > **Versión temprana.** La lógica está cubierta por pruebas automáticas, pero hasta ahora solo se ha probado
@@ -34,16 +36,23 @@ Si quieres que Windows ni siquiera se entere, consulta [Sin ningún software](#s
 
 ## Cómo usarlo
 
-1. Descarga `DisplayWarden.exe` del [último release](https://github.com/Rheinwolf/display-warden/releases/latest)
-   y ponlo en una carpeta que se quede ahí, por ejemplo `C:\Tools`. Sin instalación, sin .NET, sin
-   permisos de administrador.
-2. Ejecútalo. Windows SmartScreen puede avisarte porque el exe no está firmado: elige
-   **Más información → Ejecutar de todas formas**. El release indica la suma de comprobación SHA256 del exe,
+1. Descarga `DisplayWarden-setup.exe` del [último release](https://github.com/Rheinwolf/display-warden/releases/latest).
+   Windows SmartScreen puede avisarte porque el programa no está firmado: elige
+   **Más información → Ejecutar de todas formas**. El release indica las sumas de comprobación SHA256,
    para que puedas verificar que tu descarga es la compilada a partir de este repositorio (consulta [SECURITY.md](SECURITY.md)).
-3. Aparece un icono con dos pantallas en el área de notificación, abajo a la derecha (quizá detrás de **^**).
+2. El instalador muestra dónde se instalará (solo para tu cuenta de Windows: sin permisos de administrador,
+   sin .NET, sin internet) y tres interruptores: **Iniciar con Windows**, **Entrada en el menú Inicio** y
+   **Acceso directo en el escritorio**. Haz clic en **Instalar** y después en **Iniciar Display Warden**.
+3. Se abre la ventana de Display Warden y aparece un icono con dos pantallas en el área de notificación,
+   abajo a la derecha (quizá detrás de **^**).
 4. Enciende todas las pantallas y configúralas como quieras en la configuración de pantalla de Windows.
-5. Haz clic con el botón derecho en el icono → **Guardar distribución actual**.
-6. Haz clic con el botón derecho → **Iniciar con Windows**, si lo quieres.
+5. Haz clic en **Guardar distribución** en la ventana.
+
+<img src="../../docs/setup.png" width="480" alt="El instalador: la carpeta de instalación, los interruptores Iniciar con Windows, Entrada en el menú Inicio y Acceso directo en el escritorio, y el botón Instalar">
+
+También puedes saltarte el instalador: `DisplayWarden.exe`, del mismo release, es el programa solo. Ponlo en
+una carpeta que se quede ahí, por ejemplo `C:\Tools`, y ejecútalo; **Iniciar con Windows** es entonces un
+interruptor de la ventana.
 
 A partir de ahí:
 
@@ -51,10 +60,27 @@ A partir de ahí:
 - La pantalla se vuelve a encender: unos 3 segundos después se restablece la distribución guardada. Un parpadeo breve es normal.
 - Algo más se desvía mientras están todas las pantallas (por ejemplo, un juego cambió la distribución): también se vuelve a poner.
 
+## La ventana
+
+Un clic en el icono abre la ventana; iniciar Display Warden por segunda vez hace lo mismo. Muestra:
+
+- **La distribución guardada** como un pequeño mapa de las pantallas, con cuándo se guardó y **Volver a guardar**.
+- **El estado:** todo como está guardado, esperando una pantalla, algo difiere, en pausa o un error.
+  Mensajes como «Distribución de pantallas restaurada» aparecen aquí mientras la ventana está abierta.
+- **Tres interruptores:** restaurar automáticamente, mostrar notificaciones, iniciar con Windows.
+- **Abrir archivo de registro**, **Restaurar ahora**, un menú de idioma (se recuerda para la próxima vez) y un
+  enlace a esta página.
+
+Cerrar la ventana (**×**, Esc o Alt+F4) solo la oculta: Display Warden sigue vigilando en el área de
+notificación. Para salir, clic con el botón derecho en el icono → **Salir**.
+
 ## El menú
+
+Haz clic con el botón derecho en el icono (o selecciónalo con el teclado y pulsa Mayús+F10 o la tecla de menú).
 
 | Entrada | Qué hace |
 |---|---|
+| **Abrir Display Warden** | Abre la ventana. Un clic en el icono hace lo mismo. |
 | **Guardar distribución actual** | Recuerda la distribución tal como está ahora y sustituye la anterior. |
 | **Restaurar distribución ahora** | Restablece la distribución guardada al instante. Un doble clic en el icono hace lo mismo. |
 | **Restaurar automáticamente** | Desactivado = en pausa. Útil si quieres otra distribución durante un rato. |
@@ -81,7 +107,10 @@ pantalla cambiada a otro puerto cuenta como una pantalla distinta: guarda la dis
 |---|---|
 | `DisplayWarden.exe --save` | Guarda la distribución actual y se cierra. |
 | `DisplayWarden.exe --restore` | Restablece la distribución guardada una vez y se cierra (código de salida 0 = hecho). |
-| `DisplayWarden.exe --lang de` | Se inicia en un idioma distinto al de Windows. |
+| `DisplayWarden.exe --lang de` | Se inicia en un idioma distinto al de Windows (o al elegido en la ventana). |
+| `DisplayWarden.exe --autostart` | Se inicia en el área de notificación sin abrir la ventana. **Iniciar con Windows** usa esto. |
+| `DisplayWarden-setup.exe --quiet` | Instala sin ventana (código de salida 0 = hecho). Añade `--dir <carpeta>`, `--no-startup`, `--no-menu`, `--desktop` o `--lang <código>` según haga falta. |
+| `uninstall.exe --uninstall --quiet` | En la carpeta de instalación: quita Display Warden sin ventana. Añade `--purge` para borrar también la distribución guardada y el registro. |
 
 ## Sin ningún software
 
@@ -110,16 +139,26 @@ Display Warden existe porque ninguna de ellas hacía ambas cosas en la configura
 
 ## Privacidad
 
-Display Warden no envía nada a ninguna parte y no hace conexiones de red. Lee la distribución de pantallas de
-Windows y escribe dos archivos en `%APPDATA%\DisplayWarden`: la distribución guardada y un registro. Su
-configuración está en el registro de Windows en `HKEY_CURRENT_USER\Software\DisplayWarden`, y la entrada de
-inicio automático en `...\CurrentVersion\Run`.
+Display Warden no envía nada a ninguna parte y no hace conexiones de red, y el instalador tampoco. Lee la
+distribución de pantallas de Windows y escribe dos archivos en `%APPDATA%\DisplayWarden`: la distribución
+guardada y un registro. Su configuración, incluido el idioma elegido en la ventana, está en el registro de
+Windows en `HKEY_CURRENT_USER\Software\DisplayWarden`, y la entrada de inicio automático en
+`...\CurrentVersion\Run`.
+
+El instalador pone el programa y `uninstall.exe` en `%LOCALAPPDATA%\Programs\Display Warden` (o en la carpeta
+que elijas), los accesos directos que elijas en tu menú Inicio y en tu escritorio, y la entrada de
+**Configuración → Aplicaciones** en `HKEY_CURRENT_USER\...\CurrentVersion\Uninstall\DisplayWarden`. Todo ello
+pertenece solo a tu cuenta de Windows.
 
 ## Cómo quitarlo
 
-Clic con el botón derecho → desactiva **Iniciar con Windows** → **Salir**. Después borra el exe y la carpeta
-`%APPDATA%\DisplayWarden`. Lo único que queda es la clave de configuración mencionada arriba, que puedes
-borrar con el Editor del Registro.
+**Instalado con el instalador:** Configuración → Aplicaciones → Aplicaciones instaladas → Display Warden →
+**Desinstalar**. El desinstalador quita el programa, sus accesos directos y su entrada de inicio automático;
+marca **Borrar también la distribución guardada y el archivo de registro** para no dejar nada.
+
+**Solo el exe:** clic con el botón derecho → desactiva **Iniciar con Windows** → **Salir**. Después borra el
+exe y la carpeta `%APPDATA%\DisplayWarden`. Lo único que queda es la clave de configuración mencionada
+arriba, que puedes borrar con el Editor del Registro.
 
 ## Estadísticas del proyecto
 

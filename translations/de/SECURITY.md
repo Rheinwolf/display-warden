@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 81516e1f855e91f8 -->
+<!-- translation: SECURITY.md 8e9d35b655372292 -->
 # Sicherheitsrichtlinie
 
 <!-- languages -->
@@ -14,7 +14,7 @@ Nur das neueste Release bekommt Korrekturen.
 
 | Version | Unterstützt |
 |---|---|
-| 0.0.x | ja |
+| 0.1.x | ja |
 | ältere | nein, bitte aktualisieren |
 
 ## Ein Problem melden
@@ -25,7 +25,7 @@ Security. Du bekommst so bald wie möglich eine Antwort; es ist ein Hobbyprojekt
 
 ## Was Display Warden auf deinem PC tut
 
-Es ist eine einzige exe, die mit deinen normalen Benutzerrechten läuft. Es fragt nie nach Adminrechten.
+Es ist eine einzige exe, die mit deinen normalen Benutzerrechten läuft. Es fragt nie nach Adminrechten, das Setup auch nicht.
 
 - Es liest und setzt die Bildschirmanordnung mit den Windows-Funktionen `QueryDisplayConfig`,
   `SetDisplayConfig` und `DisplayConfigGetDeviceInfo`, denselben, die auch die Windows-Anzeigeeinstellungen benutzen.
@@ -35,12 +35,35 @@ Es ist eine einzige exe, die mit deinen normalen Benutzerrechten läuft. Es frag
   einschaltest, einen Autostart-Eintrag unter `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`.
 - Es baut **keine Netzwerkverbindungen** auf und startet keine anderen Programme, außer dass
   **Logdatei öffnen** und **Datenordner öffnen** Windows bitten, die Datei oder den Ordner mit deinem
-  üblichen Programm zu öffnen.
+  üblichen Programm zu öffnen, und der Link im Fenster die Seite dieses Projekts in deinem Browser öffnet.
+
+## Was das Setup tut
+
+`DisplayWarden-setup.exe` trägt das Programm in sich und installiert es nur für dein Windows-Konto:
+
+- Es kopiert `DisplayWarden.exe` und sich selbst als `uninstall.exe` nach `%LOCALAPPDATA%\Programs\Display Warden`
+  oder in den Ordner, den du wählst (ein Ordner auf einem Laufwerk mit Buchstaben; Netzwerkpfade, `..` und
+  seltsame Zeichen werden abgelehnt). Ein laufendes Display Warden wird zuerst beendet, und das neue
+  Programm wird neben das alte geschrieben und übernimmt dann dessen Namen, sodass ein fehlgeschlagenes
+  Update nie ein halbes Programm zurücklässt.
+- Es schreibt den Eintrag für **Einstellungen → Apps** unter
+  `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\DisplayWarden`, den
+  Autostart-Eintrag, wenn du ihn willst, und die gewählten Verknüpfungen. Nichts außerhalb deiner eigenen
+  Benutzerordner und deiner Registry.
+- Das Deinstallationsprogramm löscht nur die Dateien, die das Setup dort angelegt hat, und den
+  Autostart-Eintrag nur, wenn er in den Installationsordner zeigt. Mit **Auch das gespeicherte Layout und
+  die Logdatei löschen** löscht es auch `%APPDATA%\DisplayWarden` und die Einstellungen. Weil sich ein
+  laufendes Programm nicht selbst löschen kann, löscht ein verstecktes `cmd.exe` zwei Sekunden später
+  `uninstall.exe` und den leeren Ordner.
+- Es baut keine Netzwerkverbindungen auf und lädt nichts herunter.
 
 ## Wie es sich schützt
 
 - **Keine untergeschobenen DLLs:** Windows-DLLs werden nur aus `System32` geladen, nie aus dem Ordner,
-  in den die exe heruntergeladen wurde.
+  in den die exe heruntergeladen wurde. Die Programme importieren nur DLLs, die Windows immer aus `System32`
+  nimmt (die „Known DLLs“), und die Common Controls, die das Manifest aus dem Side-by-Side-Speicher von
+  Windows nimmt; jede andere DLL wird später und nur aus `System32` geladen. GitHub prüft bei jedem Push
+  die Importliste beider Programme.
 - **Die gespeicherte Anordnung wird vor der Benutzung geprüft:** `layout.dat` wird nur gelesen, wenn
   Größe, Version und Strukturgrößen genau stimmen, jeder Verweis darin auf eine gültige Stelle zeigt und
   jeder Name ein Ende hat. Eine kaputte oder untergeschobene Datei wird ignoriert, nie halb benutzt. Die
@@ -52,20 +75,24 @@ Es ist eine einzige exe, die mit deinen normalen Benutzerrechten läuft. Es frag
   Display Warden, bis sich die angeschlossenen Bildschirme ändern.
 - **Sicheres Speichern:** Eine neue Anordnung wird in eine neue Datei geschrieben, die dann den Namen
   übernimmt, so bleibt bei einem Absturz während des Speicherns nie eine halb geschriebene Anordnung zurück.
-- **Gehärteter Build:** Die exe wird mit ASLR (auch High Entropy), DEP, Stack-Schutz und
+- **Getestete Installation:** Bei jedem Push installiert GitHub das Setup still auf einem echten
+  Windows-Rechner, prüft jede Datei, jeden Registry-Wert und jede Verknüpfung, deinstalliert es und prüft,
+  dass nichts übrig bleibt.
+- **Gehärteter Build:** Beide Programme werden mit ASLR (auch High Entropy), DEP, Stack-Schutz und
   `_FORTIFY_SOURCE` gebaut, Warnungen zählen als Fehler, und die GitHub Actions sind auf volle Commits festgelegt.
 
-## Die exe ist nicht signiert
+## Die Programme sind nicht signiert
 
-Code-Signierung kostet jedes Jahr Geld, darum ist die exe nicht signiert und Windows SmartScreen warnt
-eventuell. Jedes Release nennt die SHA256-Prüfsumme der exe und des Zips, gebaut von GitHub Actions aus
-dem Code in diesem Repository. Um deinen Download zu prüfen, in PowerShell:
+Code-Signierung kostet jedes Jahr Geld, darum sind weder das Setup noch die exe signiert und Windows
+SmartScreen warnt eventuell. Jedes Release nennt die SHA256-Prüfsummen des Setups, der exe und des Zips,
+gebaut von GitHub Actions aus dem Code in diesem Repository. Um deinen Download zu prüfen, in PowerShell:
 
 ```powershell
-Get-FileHash .\DisplayWarden.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
 ```
 
-Das Ergebnis muss mit der Zeile für `DisplayWarden.exe` im Release übereinstimmen.
+Das Ergebnis muss mit der Zeile für `DisplayWarden-setup.exe` im Release übereinstimmen (für die exe
+allein: `DisplayWarden.exe`).
 
 ## Was im Log steht
 

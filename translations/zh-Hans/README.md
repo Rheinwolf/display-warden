@@ -1,4 +1,4 @@
-<!-- translation: README.md b92deb6755f372ac -->
+<!-- translation: README.md 12bc7dd512d90f90 -->
 <img src="../../res/app.ico" width="64" alt="Display Warden 图标">
 
 # Display Warden
@@ -10,9 +10,11 @@
 > [!NOTE]
 > 本翻译在 AI 的帮助下完成。以[英文原文](../../README.md)为准。
 
-**Version 0.0.3** · MIT 许可证 · [更新日志](../../CHANGELOG.md) · [安全](SECURITY.md) · [参与贡献](CONTRIBUTING.md) · [无障碍](ACCESSIBILITY.md) · [Wiki](../../wiki/zh-Hans/Home-zh-Hans.md)
+**Version 0.1.0** · MIT 许可证 · [更新日志](../../CHANGELOG.md) · [安全](SECURITY.md) · [参与贡献](CONTRIBUTING.md) · [无障碍](ACCESSIBILITY.md) · [Wiki](../../wiki/zh-Hans/Home-zh-Hans.md)
 
 这是一个适用于 Windows 的小型托盘程序，它会记住你的屏幕布局（包括镜像），并在关闭过的显示器或电视重新开启时把布局恢复原样。
+
+<img src="../../docs/window.png" width="480" alt="Display Warden 窗口：以屏幕小地图显示的已保存布局、状态、三个开关，以及“重新保存”和“立即恢复”按钮">
 
 > [!NOTE]
 > **早期版本。** 程序逻辑有自动测试覆盖，但目前只在少数真实环境中试用过。如果它在你的环境中不能正常工作，请[提交一个 Issue](https://github.com/Rheinwolf/display-warden/issues/new/choose)，并附上日志文件中的相关行。
@@ -25,12 +27,15 @@
 
 ## 使用方法
 
-1. 从[最新版本](https://github.com/Rheinwolf/display-warden/releases/latest)下载 `DisplayWarden.exe`，放进一个长期保留的文件夹，例如 `C:\Tools`。无需安装，无需 .NET，无需管理员权限。
-2. 启动它。因为这个 exe 没有代码签名，Windows SmartScreen 可能会发出警告：请选择 **更多信息 → 仍要运行**。发布页面上列出了这个 exe 的 SHA256 校验值，你可以据此确认下载的文件就是由本仓库构建的（见 [SECURITY.md](SECURITY.md)）。
-3. 右下角的通知区域会出现一个带有两个屏幕的图标（可能藏在 **^** 后面）。
+1. 从[最新版本](https://github.com/Rheinwolf/display-warden/releases/latest)下载 `DisplayWarden-setup.exe`。因为这个程序没有代码签名，Windows SmartScreen 可能会发出警告：请选择 **更多信息 → 仍要运行**。发布页面上列出了 SHA256 校验值，你可以据此确认下载的文件就是由本仓库构建的（见 [SECURITY.md](SECURITY.md)）。
+2. 安装程序会显示安装位置（仅为你的 Windows 账户安装：无需管理员权限，无需 .NET，无需联网）和三个开关：**随 Windows 启动**、**“开始”菜单项** 和 **桌面快捷方式**。点击 **安装**，然后点击 **启动 Display Warden**。
+3. Display Warden 的窗口会打开，右下角的通知区域会出现一个带有两个屏幕的图标（可能藏在 **^** 后面）。
 4. 打开所有屏幕，并在 Windows 的显示设置中把它们设置成你想要的样子。
-5. 右键单击图标 → **保存当前布局**。
-6. 如果需要，右键单击 → **随 Windows 启动**。
+5. 在窗口中点击 **保存布局**。
+
+<img src="../../docs/setup.png" width="480" alt="安装程序：安装文件夹、开关“随 Windows 启动”“开始”菜单项和桌面快捷方式，以及“安装”按钮">
+
+你也可以跳过安装程序：同一个发布页面上的 `DisplayWarden.exe` 就是单独的程序。把它放进一个长期保留的文件夹，例如 `C:\Tools`，然后启动它；**随 Windows 启动** 这时是窗口中的一个开关。
 
 从此以后：
 
@@ -38,10 +43,24 @@
 - 屏幕重新开启：大约 3 秒后，已保存的布局会被重新设置。短暂闪烁是正常的。
 - 所有屏幕都在时出现了别的差异（例如某个游戏改了布局）：同样会被恢复。
 
+## 窗口
+
+点击图标会打开窗口；再次启动 Display Warden 也一样。窗口里显示：
+
+- **已保存的布局**：以屏幕小地图的形式显示，并注明保存时间，旁边是 **重新保存**。
+- **状态：** 一切与已保存的一致、正在等待屏幕、有差异、已暂停或出错。窗口打开时，“显示布局已恢复”这类提示会出现在这里。
+- **三个开关：** 自动恢复、显示通知、随 Windows 启动。
+- **打开日志文件**、**立即恢复**、一个语言菜单（会记住供下次使用）以及指向本页面的链接。
+
+关闭窗口（**×**、Esc 或 Alt+F4）只是把它隐藏：Display Warden 会继续在通知区域监视。要退出，请右键单击图标 → **退出**。
+
 ## 菜单
+
+右键单击图标（或用键盘选中它，然后按 Shift+F10 或菜单键）。
 
 | 菜单项 | 作用 |
 |---|---|
+| **打开 Display Warden** | 打开窗口。单击图标效果相同。 |
 | **保存当前布局** | 记住现在的布局，并替换旧的。 |
 | **立即恢复布局** | 立刻设置已保存的布局。双击图标效果相同。 |
 | **自动恢复** | 关闭 = 暂停。如果你想暂时使用另一种布局，这会很方便。 |
@@ -64,7 +83,10 @@
 |---|---|
 | `DisplayWarden.exe --save` | 保存当前布局并退出。 |
 | `DisplayWarden.exe --restore` | 设置一次已保存的布局并退出（退出码 0 = 完成）。 |
-| `DisplayWarden.exe --lang de` | 使用与 Windows 不同的语言启动。 |
+| `DisplayWarden.exe --lang de` | 使用与 Windows 不同的语言启动（或使用在窗口中选择的语言）。 |
+| `DisplayWarden.exe --autostart` | 在通知区域启动，不打开窗口。**随 Windows 启动** 使用的就是它。 |
+| `DisplayWarden-setup.exe --quiet` | 不显示窗口地安装（退出码 0 = 完成）。按需添加 `--dir <文件夹>`、`--no-startup`、`--no-menu`、`--desktop` 或 `--lang <代码>`。 |
+| `uninstall.exe --uninstall --quiet` | 在安装文件夹中：不显示窗口地移除 Display Warden。添加 `--purge` 可同时删除已保存的布局和日志。 |
 
 ## 不借助任何软件
 
@@ -89,11 +111,15 @@ Display Warden 和这两种办法可以很好地配合。
 
 ## 隐私
 
-Display Warden 不会向任何地方发送任何数据，也不建立任何网络连接。它从 Windows 读取屏幕布局，并向 `%APPDATA%\DisplayWarden` 写入两个文件：已保存的布局和一个日志。它的设置保存在注册表的 `HKEY_CURRENT_USER\Software\DisplayWarden` 下，开机自启动项在 `...\CurrentVersion\Run` 下。
+Display Warden 不会向任何地方发送任何数据，也不建立任何网络连接，安装程序同样如此。它从 Windows 读取屏幕布局，并向 `%APPDATA%\DisplayWarden` 写入两个文件：已保存的布局和一个日志。它的设置（包括在窗口中选择的语言）保存在注册表的 `HKEY_CURRENT_USER\Software\DisplayWarden` 下，开机自启动项在 `...\CurrentVersion\Run` 下。
+
+安装程序会把程序和 `uninstall.exe` 放进 `%LOCALAPPDATA%\Programs\Display Warden`（或你选择的文件夹），把你选择的快捷方式放进“开始”菜单和桌面，并把 **设置 → 应用** 所用的条目写入 `HKEY_CURRENT_USER\...\CurrentVersion\Uninstall\DisplayWarden`。这一切都只属于你的 Windows 账户。
 
 ## 移除方法
 
-右键单击 → 关闭 **随 Windows 启动** → **退出**。然后删除 exe 和文件夹 `%APPDATA%\DisplayWarden`。唯一剩下的是上面提到的设置项，你可以用注册表编辑器把它删除。
+**通过安装程序安装的：** 设置 → 应用 → 已安装的应用 → Display Warden → **卸载**。卸载程序会移除程序、它的快捷方式和开机自启动项；勾选 **同时删除已保存的布局和日志文件**，就不会留下任何东西。
+
+**只有 exe 的：** 右键单击 → 关闭 **随 Windows 启动** → **退出**。然后删除 exe 和文件夹 `%APPDATA%\DisplayWarden`。唯一剩下的是上面提到的设置项，你可以用注册表编辑器把它删除。
 
 ## 项目统计
 

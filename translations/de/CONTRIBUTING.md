@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md f89d94fe3562b865 -->
+<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
 # Mitmachen
 
 <!-- languages -->
@@ -62,15 +62,19 @@ Englisch. Die Wiki-Seiten einer Sprache liegen in `wiki/<code>/` und enden auf i
 
 ## Code
 
-Das ganze Programm ist reines C mit der Windows-API, ohne Frameworks und ohne weitere Bibliotheken:
+Das ganze Programm ist reines C mit der Windows-API, ohne Frameworks und ohne weitere Bibliotheken. Die Fenster werden mit GDI+ gezeichnet, das zu Windows gehört:
 
 | Datei | Was drinsteht |
 |---|---|
-| [`src/topology.c`](../../src/topology.c) | Die Anordnung als Daten: vergleichen, beschreiben, prüfen, welche Bildschirme da sind, in eine Datei speichern und zurücklesen. Keine Windows-Aufrufe, darum überall testbar. |
+| [`src/topology.c`](../../src/topology.c) | Die Anordnung als Daten: vergleichen, beschreiben, prüfen, welche Bildschirme da sind, in eine Datei speichern und zurücklesen, und die Bildschirme als kleine Karte für das Fenster. Keine Windows-Aufrufe, darum überall testbar. |
 | [`src/display.c`](../../src/display.c) | Das Gespräch mit Windows: `QueryDisplayConfig`, `SetDisplayConfig`, `DisplayConfigGetDeviceInfo`. |
-| [`src/main.c`](../../src/main.c) | Das Symbol, das Menü, die Ereignisse (`WM_DISPLAYCHANGE`, Monitor an und ab, Aufwachen, Entsperren), das Log. |
-| [`src/strings.c`](../../src/strings.c) | Alle Texte des Programms, pro Sprache. |
+| [`src/main.c`](../../src/main.c) | Das Symbol, das Menü, die Ereignisse (`WM_DISPLAYCHANGE`, Monitor an und ab, Aufwachen, Entsperren), das Log, die Einstellungen. |
+| [`src/window.c`](../../src/window.c) | Das Display-Warden-Fenster: zeigt, was `main.c` ihm gibt, und sagt `main.c`, was angeklickt wurde. |
+| [`src/setup.c`](../../src/setup.c) | Das Setup und das Deinstallationsprogramm (`DisplayWarden-setup.exe`, das `DisplayWarden.exe` in sich trägt, siehe [`res/setup.rc`](../../res/setup.rc)). |
+| [`src/ui.c`](../../src/ui.c) | Das Aussehen, das beide Fenster teilen: Farben, Schriften, die gezeichneten Knöpfe und Schalter über echten Windows-Elementen, Skalierung, Rechts-nach-links. |
+| [`src/strings.c`](../../src/strings.c) | Alle Texte des Programms und des Setups, pro Sprache. |
 | [`tests/test_topology.c`](../../tests/test_topology.c) | Tests für `topology.c` mit ausgedachten Anordnungen. |
+| [`tests/preview.c`](../../tests/preview.c) | Zeichnet beide Fenster in allen Zuständen als Bilder (`build/preview.exe <Ordner> [Skalierung]`), ohne etwas zu installieren. |
 
 Regeln, auf die es ankommt:
 
@@ -84,14 +88,16 @@ Regeln, auf die es ankommt:
 ### Bauen
 
 Mit [MinGW-w64](https://www.mingw-w64.org/), unter Linux (`sudo apt install gcc-mingw-w64-x86-64`) oder
-unter Windows in einer [MSYS2](https://www.msys2.org/)-MinGW64-Shell (`pacman -S mingw-w64-x86_64-gcc`):
+unter Windows in einer [MSYS2](https://www.msys2.org/)-MinGW64-Shell (`pacman -S mingw-w64-x86_64-gcc`) oder mit
+[WinLibs](https://winlibs.com/) (sein `bin`-Ordner im `PATH`, zum Beispiel in Git Bash):
 
 ```sh
 sh build.sh
 ```
 
-Das baut `build/DisplayWarden.exe` und `build/test_topology.exe`. Warnungen zählen als Fehler. Die
-Releases werden genauso von GitHub Actions gebaut.
+Das baut `build/DisplayWarden.exe`, dann `build/DisplayWarden-setup.exe` mit diesem Programm darin,
+`build/test_topology.exe` und `build/preview.exe`. Warnungen zählen als Fehler. Die Releases werden
+genauso von GitHub Actions gebaut.
 
 ### Testen
 
@@ -101,12 +107,15 @@ Alle Prüfungen, im Ordner des Repositorys:
 python3 .github/check.py      # Repository, Versionen, Texte, Übersetzungen
 sh tests/run.sh               # Logiktests mit AddressSanitizer (Linux oder macOS)
 build/test_topology.exe       # dieselben Tests unter Windows, nach build.sh
+build/preview.exe pictures    # beide Fenster in allen Zuständen als PNG-Dateien, um eine Designänderung anzusehen
 ```
 
 `check.py` endet mit „All good“ oder nennt, was fehlgeschlagen ist. `python3 .github/check.py --fix-bars`
 schreibt die Sprachleisten neu, wenn eine Sprache dazukam. GitHub führt alle bei jedem Push und Pull
 Request aus (siehe [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), die Windows-Tests
-auf einem echten Windows-Rechner.
+auf einem echten Windows-Rechner. Dort installiert GitHub auch das Setup still, prüft jede Datei, jeden
+Registry-Wert und jede Verknüpfung, deinstalliert es wieder und hebt die Bilder der Fenster eine Woche
+lang auf (Artefakt `pictures`).
 
 Was die automatischen Tests nicht können, ist echte Bildschirme aus- und einschalten. Sag darum bei einer
 Änderung in `display.c` oder `main.c` im Pull Request, mit welchen Bildschirmen du es ausprobiert hast.
@@ -116,11 +125,11 @@ Was die automatischen Tests nicht können, ist echte Bildschirme aus- und einsch
 Jeder Commit auf `main` ist eine neue Version, und jede Version bekommt all das automatisch von GitHub
 Actions ([`release.yml`](../../.github/workflows/release.yml)):
 
-- **Release:** die Prüfungen laufen, die exe wird gebaut, der Tag `vX.Y.Z` und das Release werden mit
-  dem Abschnitt dieser Version aus `CHANGELOG.md` als Notizen angelegt, mit der exe, einem Zip und deren
+- **Release:** die Prüfungen laufen, die Programme werden gebaut, der Tag `vX.Y.Z` und das Release werden mit
+  dem Abschnitt dieser Version aus `CHANGELOG.md` als Notizen angelegt, mit dem Setup, der exe, einem Zip und deren
   SHA256-Prüfsummen. Ein fehlender Changelog-Abschnitt lässt das Release scheitern.
 - **Package:** Version X.Y.Z des npm-Pakets `@rheinwolf/display-warden` auf GitHub Packages, mit dem
-  Quelltext dieses Tags und der exe seines Release. Fehlende Versionen werden ergänzt, entfernt wird nie
+  Quelltext dieses Tags sowie der exe und dem Setup seines Release. Fehlende Versionen werden ergänzt, entfernt wird nie
   etwas.
 - **Deployment:** der Release-Lauf ist ein Deployment in die Umgebung `release`, verlinkt mit der
   Release-Seite, sodass die Liste *Deployments* des Repositorys jede Version zeigt.

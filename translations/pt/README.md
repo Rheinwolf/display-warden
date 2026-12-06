@@ -1,4 +1,4 @@
-<!-- translation: README.md b92deb6755f372ac -->
+<!-- translation: README.md 12bc7dd512d90f90 -->
 <img src="../../res/app.ico" width="64" alt="Ícone do Display Warden">
 
 # Display Warden
@@ -10,10 +10,12 @@
 > [!NOTE]
 > Esta tradução foi feita com ajuda de IA. O [original em inglês](../../README.md) é o que vale.
 
-**Version 0.0.3** · Licença MIT · [Changelog](../../CHANGELOG.md) · [Segurança](SECURITY.md) · [Contribuindo](CONTRIBUTING.md) · [Acessibilidade](ACCESSIBILITY.md) · [Wiki](../../wiki/pt/Home-pt.md)
+**Version 0.1.0** · Licença MIT · [Changelog](../../CHANGELOG.md) · [Segurança](SECURITY.md) · [Contribuindo](CONTRIBUTING.md) · [Acessibilidade](ACCESSIBILITY.md) · [Wiki](../../wiki/pt/Home-pt.md)
 
 Um pequeno programa da área de notificação do Windows que lembra o layout das suas telas, espelhamento
 incluído, e o coloca de volta quando um monitor ou uma TV que estava desligado volta a ser ligado.
+
+<img src="../../docs/window.png" width="480" alt="A janela do Display Warden: o layout salvo como um pequeno mapa das telas, o estado, três chaves e os botões Salvar de novo e Restaurar agora">
 
 > [!NOTE]
 > **Versão inicial.** A lógica é coberta por testes automáticos, mas até agora só foi experimentada em
@@ -33,17 +35,24 @@ novo. Se você quer que o Windows nem perceba, veja [Sem nenhum software](#sem-n
 
 ## Como usar
 
-1. Baixe o `DisplayWarden.exe` da [versão mais recente](https://github.com/Rheinwolf/display-warden/releases/latest)
-   e coloque-o em uma pasta que fique ali, por exemplo `C:\Tools`. Sem instalação, sem .NET, sem
-   direitos de administrador.
-2. Inicie o programa. O Windows SmartScreen pode avisar você porque o exe não tem assinatura de código:
-   escolha **Mais informações → Executar assim mesmo**. A versão publicada lista a soma de verificação
-   SHA256 do exe, para você conferir se o seu download é o que foi compilado a partir deste repositório
-   (veja [SECURITY.md](SECURITY.md)).
-3. Um ícone com duas telas aparece na área de notificação, no canto inferior direito (talvez atrás de **^**).
+1. Baixe o `DisplayWarden-setup.exe` da [versão mais recente](https://github.com/Rheinwolf/display-warden/releases/latest).
+   O Windows SmartScreen pode avisar você porque o programa não tem assinatura de código: escolha
+   **Mais informações → Executar assim mesmo**. A versão publicada lista as somas de verificação SHA256,
+   para você conferir se o seu download é o que foi compilado a partir deste repositório (veja
+   [SECURITY.md](SECURITY.md)).
+2. O instalador mostra onde vai instalar (só para a sua conta do Windows: sem direitos de administrador,
+   sem .NET, sem internet) e três chaves: **Iniciar com o Windows**, **Entrada no menu Iniciar** e
+   **Atalho na área de trabalho**. Clique em **Instalar** e depois em **Iniciar o Display Warden**.
+3. A janela do Display Warden abre, e um ícone com duas telas aparece na área de notificação, no canto
+   inferior direito (talvez atrás de **^**).
 4. Ligue todas as telas e configure-as do jeito que quiser nas configurações de vídeo do Windows.
-5. Clique com o botão direito no ícone → **Salvar layout atual**.
-6. Clique com o botão direito → **Iniciar com o Windows**, se quiser.
+5. Clique em **Salvar layout** na janela.
+
+<img src="../../docs/setup.png" width="480" alt="O instalador: a pasta de instalação, as chaves Iniciar com o Windows, Entrada no menu Iniciar e Atalho na área de trabalho, e o botão Instalar">
+
+Você também pode pular o instalador: o `DisplayWarden.exe` da mesma versão publicada é o programa sozinho.
+Coloque-o em uma pasta que fique ali, por exemplo `C:\Tools`, e inicie-o; **Iniciar com o Windows** passa a
+ser uma chave na janela.
 
 Daí em diante:
 
@@ -51,10 +60,27 @@ Daí em diante:
 - A tela é ligada de novo: cerca de 3 segundos depois o layout salvo é definido novamente. Uma piscada rápida é normal.
 - Algo mais difere enquanto todas as telas estão presentes (por exemplo, um jogo mudou o layout): isso também é desfeito.
 
+## A janela
+
+Um clique no ícone abre a janela; iniciar o Display Warden uma segunda vez faz o mesmo. Ela mostra:
+
+- **O layout salvo** como um pequeno mapa das telas, com a data em que foi salvo e **Salvar de novo**.
+- **O estado:** tudo como salvo, esperando uma tela, algo difere, em pausa ou um erro. Mensagens como
+  "Layout das telas restaurado" aparecem aqui enquanto a janela está aberta.
+- **Três chaves:** restaurar automaticamente, mostrar notificações, iniciar com o Windows.
+- **Abrir arquivo de log**, **Restaurar agora**, um menu de idiomas (lembrado para a próxima vez) e um link
+  para esta página.
+
+Fechar a janela (**×**, Esc ou Alt+F4) só a esconde: o Display Warden continua vigiando na área de
+notificação. Para sair, clique com o botão direito no ícone → **Sair**.
+
 ## O menu
+
+Clique com o botão direito no ícone (ou selecione-o com o teclado e pressione Shift+F10 ou a tecla de menu).
 
 | Item | O que faz |
 |---|---|
+| **Abrir o Display Warden** | Abre a janela. Um clique no ícone faz o mesmo. |
 | **Salvar layout atual** | Lembra o layout como está agora, substituindo o antigo. |
 | **Restaurar layout agora** | Define o layout salvo imediatamente. Um clique duplo no ícone faz o mesmo. |
 | **Restaurar automaticamente** | Desativado = pausado. Útil se você quiser um layout diferente por um tempo. |
@@ -81,7 +107,10 @@ movida para outra porta conta como uma tela diferente: salve o layout de novo de
 |---|---|
 | `DisplayWarden.exe --save` | Salva o layout atual e fecha. |
 | `DisplayWarden.exe --restore` | Define o layout salvo uma vez e fecha (código de saída 0 = concluído). |
-| `DisplayWarden.exe --lang de` | Inicia em outro idioma que não o do Windows. |
+| `DisplayWarden.exe --lang de` | Inicia em outro idioma que não o do Windows (ou o escolhido na janela). |
+| `DisplayWarden.exe --autostart` | Inicia na área de notificação sem abrir a janela. **Iniciar com o Windows** usa isto. |
+| `DisplayWarden-setup.exe --quiet` | Instala sem janela (código de saída 0 = concluído). Acrescente `--dir <pasta>`, `--no-startup`, `--no-menu`, `--desktop` ou `--lang <código>` conforme precisar. |
+| `uninstall.exe --uninstall --quiet` | Na pasta de instalação: remove o Display Warden sem janela. Acrescente `--purge` para apagar também o layout salvo e o log. |
 
 ## Sem nenhum software
 
@@ -110,16 +139,26 @@ O Display Warden existe porque nenhuma delas fazia as duas coisas na configuraç
 
 ## Privacidade
 
-O Display Warden não envia nada para lugar nenhum e não faz conexões de rede. Ele lê o layout das telas do
-Windows e grava dois arquivos em `%APPDATA%\DisplayWarden`: o layout salvo e um log. As configurações dele
-ficam no registro em `HKEY_CURRENT_USER\Software\DisplayWarden`, e a entrada de inicialização automática em
+O Display Warden não envia nada para lugar nenhum e não faz conexões de rede, e o instalador também não. Ele
+lê o layout das telas do Windows e grava dois arquivos em `%APPDATA%\DisplayWarden`: o layout salvo e um log.
+As configurações dele, inclusive o idioma escolhido na janela, ficam no registro em
+`HKEY_CURRENT_USER\Software\DisplayWarden`, e a entrada de inicialização automática em
 `...\CurrentVersion\Run`.
+
+O instalador coloca o programa e o `uninstall.exe` em `%LOCALAPPDATA%\Programs\Display Warden` (ou na pasta
+que você escolheu), os atalhos que você escolheu no menu Iniciar e na área de trabalho, e a entrada de
+**Configurações → Aplicativos** em `HKEY_CURRENT_USER\...\CurrentVersion\Uninstall\DisplayWarden`. Tudo isso
+pertence apenas à sua conta do Windows.
 
 ## Como remover
 
-Clique com o botão direito → desative **Iniciar com o Windows** → **Sair**. Depois apague o exe e a pasta
-`%APPDATA%\DisplayWarden`. A única coisa que sobra é a chave de configurações mencionada acima, que você
-pode apagar com o Editor do Registro.
+**Instalado com o instalador:** Configurações → Aplicativos → Aplicativos instalados → Display Warden →
+**Desinstalar**. O desinstalador remove o programa, os atalhos e a entrada de inicialização automática;
+marque **Apagar também o layout salvo e o arquivo de log** para não deixar nada para trás.
+
+**Só o exe:** clique com o botão direito → desative **Iniciar com o Windows** → **Sair**. Depois apague o exe
+e a pasta `%APPDATA%\DisplayWarden`. A única coisa que sobra é a chave de configurações mencionada acima, que
+você pode apagar com o Editor do Registro.
 
 ## Estatísticas do projeto
 

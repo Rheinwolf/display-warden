@@ -1,4 +1,4 @@
-<!-- translation: README.md b92deb6755f372ac -->
+<!-- translation: README.md 12bc7dd512d90f90 -->
 <img src="../../res/app.ico" width="64" alt="Display-Warden-Symbol">
 
 # Display Warden
@@ -10,10 +10,12 @@
 > [!NOTE]
 > Diese Übersetzung wurde mit Hilfe von KI erstellt. Maßgeblich ist das [englische Original](../../README.md).
 
-**Version 0.0.3** · MIT-Lizenz · [Changelog](../../CHANGELOG.md) · [Sicherheit](SECURITY.md) · [Mitmachen](CONTRIBUTING.md) · [Barrierefreiheit](ACCESSIBILITY.md) · [Wiki](../../wiki/de/Home-de.md)
+**Version 0.1.0** · MIT-Lizenz · [Changelog](../../CHANGELOG.md) · [Sicherheit](SECURITY.md) · [Mitmachen](CONTRIBUTING.md) · [Barrierefreiheit](ACCESSIBILITY.md) · [Wiki](../../wiki/de/Home-de.md)
 
 Ein kleines Programm für den Infobereich von Windows, das sich deine Bildschirmanordnung merkt,
 Spiegelung inklusive, und sie zurückbaut, sobald ein ausgeschalteter Monitor oder Fernseher wieder an ist.
+
+<img src="../../docs/window.png" width="480" alt="Das Display-Warden-Fenster: die gespeicherte Anordnung als kleine Karte der Bildschirme, der Zustand, drei Schalter und die Knöpfe Neu speichern und Jetzt wiederherstellen">
 
 > [!NOTE]
 > **Frühe Version.** Die Logik ist durch automatische Tests abgedeckt, auf echten Setups wurde es bisher
@@ -35,16 +37,23 @@ ist, stellt es die gespeicherte Anordnung wieder ein. Wenn Windows es gar nicht 
 
 ## So benutzt du es
 
-1. Lade `DisplayWarden.exe` aus dem [neuesten Release](https://github.com/Rheinwolf/display-warden/releases/latest)
-   herunter und leg es in einen Ordner, der bleibt, zum Beispiel `C:\Tools`. Keine Installation, kein .NET,
-   keine Adminrechte.
-2. Starte es. Windows SmartScreen warnt eventuell, weil die exe nicht signiert ist: wähle
-   **Weitere Informationen → Trotzdem ausführen**. Im Release steht die SHA256-Prüfsumme der exe, damit
-   du prüfen kannst, dass dein Download der aus diesem Repository gebaute ist (siehe [SECURITY.md](SECURITY.md)).
-3. Unten rechts im Infobereich erscheint ein Symbol mit zwei Bildschirmen (eventuell hinter **^**).
+1. Lade `DisplayWarden-setup.exe` aus dem [neuesten Release](https://github.com/Rheinwolf/display-warden/releases/latest)
+   herunter. Windows SmartScreen warnt eventuell, weil das Programm nicht signiert ist: wähle
+   **Weitere Informationen → Trotzdem ausführen**. Im Release stehen die SHA256-Prüfsummen, damit du
+   prüfen kannst, dass dein Download der aus diesem Repository gebaute ist (siehe [SECURITY.md](SECURITY.md)).
+2. Das Setup zeigt, wohin es installiert (nur für dein Windows-Konto: keine Adminrechte, kein .NET, kein
+   Internet), und drei Schalter: **Mit Windows starten**, **Eintrag im Startmenü** und
+   **Verknüpfung auf dem Desktop**. Klicke auf **Installieren**, dann auf **Display Warden starten**.
+3. Das Display-Warden-Fenster öffnet sich, und unten rechts im Infobereich erscheint ein Symbol mit zwei
+   Bildschirmen (eventuell hinter **^**).
 4. Schalte alle Bildschirme ein und richte sie in den Windows-Anzeigeeinstellungen so ein, wie du sie willst.
-5. Rechtsklick aufs Symbol → **Aktuelles Layout speichern**.
-6. Rechtsklick → **Mit Windows starten**, wenn du das möchtest.
+5. Klicke im Fenster auf **Layout speichern**.
+
+<img src="../../docs/setup.png" width="480" alt="Das Setup: der Installationsordner, die Schalter Mit Windows starten, Eintrag im Startmenü und Verknüpfung auf dem Desktop, und der Knopf Installieren">
+
+Du kannst das Setup auch überspringen: `DisplayWarden.exe` aus demselben Release ist das Programm für sich
+allein. Leg es in einen Ordner, der bleibt, zum Beispiel `C:\Tools`, und starte es; **Mit Windows starten**
+ist dann ein Schalter im Fenster.
 
 Ab dann gilt:
 
@@ -52,10 +61,28 @@ Ab dann gilt:
 - Der Bildschirm geht wieder an: etwa 3 Sekunden später ist die gespeicherte Anordnung wieder eingestellt. Ein kurzes Flackern ist normal.
 - Etwas anderes weicht ab, während alle Bildschirme da sind (zum Beispiel hat ein Spiel die Anordnung geändert): Auch das wird zurückgestellt.
 
+## Das Fenster
+
+Ein Klick aufs Symbol öffnet das Fenster; Display Warden ein zweites Mal zu starten tut dasselbe. Es zeigt:
+
+- **Die gespeicherte Anordnung** als kleine Karte der Bildschirme, mit dem Zeitpunkt des Speicherns und
+  **Neu speichern**.
+- **Den Zustand:** alles wie gespeichert, Warten auf einen Bildschirm, etwas weicht ab, Pause oder ein
+  Fehler. Meldungen wie „Bildschirm-Layout wiederhergestellt“ erscheinen hier, solange das Fenster offen ist.
+- **Drei Schalter:** automatisch wiederherstellen, Benachrichtigungen anzeigen, mit Windows starten.
+- **Logdatei öffnen**, **Jetzt wiederherstellen**, ein Sprachmenü (wird für das nächste Mal gemerkt) und
+  einen Link zu dieser Seite.
+
+Das Fenster zu schließen (**×**, Esc oder Alt+F4) versteckt es nur: Display Warden passt weiter im
+Infobereich auf. Zum Beenden: Rechtsklick aufs Symbol → **Beenden**.
+
 ## Das Menü
+
+Rechtsklick aufs Symbol (oder mit der Tastatur auswählen und Umschalt+F10 oder die Menütaste drücken).
 
 | Eintrag | Was er tut |
 |---|---|
+| **Display Warden öffnen** | Öffnet das Fenster. Ein Klick aufs Symbol tut dasselbe. |
 | **Aktuelles Layout speichern** | Merkt sich die Anordnung, wie sie jetzt ist, und ersetzt die alte. |
 | **Layout jetzt wiederherstellen** | Stellt die gespeicherte Anordnung sofort ein. Ein Doppelklick aufs Symbol tut dasselbe. |
 | **Automatisch wiederherstellen** | Aus = Pause. Praktisch, wenn du eine Zeit lang eine andere Anordnung willst. |
@@ -84,7 +111,10 @@ nach dem Umstecken neu.
 |---|---|
 | `DisplayWarden.exe --save` | Speichert die aktuelle Anordnung und beendet sich. |
 | `DisplayWarden.exe --restore` | Stellt die gespeicherte Anordnung einmal ein und beendet sich (Exit-Code 0 = erledigt). |
-| `DisplayWarden.exe --lang de` | Startet in einer anderen Sprache als der von Windows. |
+| `DisplayWarden.exe --lang de` | Startet in einer anderen Sprache als der von Windows (oder der im Fenster gewählten). |
+| `DisplayWarden.exe --autostart` | Startet im Infobereich, ohne das Fenster zu öffnen. **Mit Windows starten** nutzt das. |
+| `DisplayWarden-setup.exe --quiet` | Installiert ohne Fenster (Exit-Code 0 = erledigt). Je nach Bedarf `--dir <Ordner>`, `--no-startup`, `--no-menu`, `--desktop` oder `--lang <Code>` dazu. |
+| `uninstall.exe --uninstall --quiet` | Im Installationsordner: entfernt Display Warden ohne Fenster. Mit `--purge` werden auch die gespeicherte Anordnung und das Log gelöscht. |
 
 ## Ganz ohne Software
 
@@ -113,16 +143,26 @@ Display Warden gibt es, weil keins davon für das Setup, für das es geschrieben
 
 ## Datenschutz
 
-Display Warden sendet nichts irgendwohin und baut keine Netzwerkverbindungen auf. Es liest die
-Bildschirmanordnung von Windows und schreibt zwei Dateien nach `%APPDATA%\DisplayWarden`: die gespeicherte
-Anordnung und ein Log. Seine Einstellungen liegen in der Registry unter
-`HKEY_CURRENT_USER\Software\DisplayWarden`, der Autostart-Eintrag unter `...\CurrentVersion\Run`.
+Display Warden sendet nichts irgendwohin und baut keine Netzwerkverbindungen auf, das Setup auch nicht. Es
+liest die Bildschirmanordnung von Windows und schreibt zwei Dateien nach `%APPDATA%\DisplayWarden`: die
+gespeicherte Anordnung und ein Log. Seine Einstellungen, auch die im Fenster gewählte Sprache, liegen in
+der Registry unter `HKEY_CURRENT_USER\Software\DisplayWarden`, der Autostart-Eintrag unter
+`...\CurrentVersion\Run`.
+
+Das Setup legt das Programm und `uninstall.exe` in `%LOCALAPPDATA%\Programs\Display Warden` (oder den
+Ordner, den du gewählt hast), die gewählten Verknüpfungen in dein Startmenü und auf deinen Desktop und den
+Eintrag für **Einstellungen → Apps** unter `HKEY_CURRENT_USER\...\CurrentVersion\Uninstall\DisplayWarden`.
+Alles gehört nur zu deinem Windows-Konto.
 
 ## Entfernen
 
-Rechtsklick → **Mit Windows starten** ausschalten → **Beenden**. Dann die exe und den Ordner
-`%APPDATA%\DisplayWarden` löschen. Übrig bleibt nur der oben genannte Einstellungsschlüssel, den du mit
-dem Registrierungs-Editor löschen kannst.
+**Mit dem Setup installiert:** Einstellungen → Apps → Installierte Apps → Display Warden → **Deinstallieren**.
+Das Deinstallationsprogramm entfernt das Programm, seine Verknüpfungen und seinen Autostart-Eintrag; hake
+**Auch das gespeicherte Layout und die Logdatei löschen** an, damit nichts zurückbleibt.
+
+**Nur die exe:** Rechtsklick → **Mit Windows starten** ausschalten → **Beenden**. Dann die exe und den
+Ordner `%APPDATA%\DisplayWarden` löschen. Übrig bleibt nur der oben genannte Einstellungsschlüssel, den du
+mit dem Registrierungs-Editor löschen kannst.
 
 ## Projektstatistik
 

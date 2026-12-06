@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.1.0
+- **A window.** A click on the tray icon opens it: the saved layout as a small map of the screens with
+  the date it was saved, the state (everything in place, waiting for a screen, layout changed, paused,
+  error) with a coloured badge, switches for restore automatically, notifications and start with
+  Windows, and the buttons **Save layout** / **Save again**, **Restore now** and **Open log file**.
+  Dark, with brass accents, drawn with GDI+ (part of Windows, nothing to install), sharp on every
+  scaling level and on every monitor, mirrored for Arabic and Urdu, fully usable with the keyboard
+  and screen readers
+- **A setup**, `DisplayWarden-setup.exe`, in the same look: installs for the current Windows account
+  only (no admin rights) into `%LOCALAPPDATA%\Programs\Display Warden`, with switches for start with
+  Windows, a Start menu entry and a desktop shortcut. It recognises an installed version and offers
+  **Update**, **Install again** or **Remove**, closes a running Display Warden first, and adds Display
+  Warden to **Settings → Apps**, where **Uninstall** opens the same window as an uninstaller (optionally
+  also deleting the saved layout and the log). `--quiet` and the other options make it usable from
+  scripts. `DisplayWarden.exe` on its own stays available for everyone who prefers no installation
+- A single click on the tray icon (or Enter on it) now opens the window; the menu opens with a right
+  click, Shift+F10 or the menu key. A double click still restores the layout right away
+- The tray menu has a new first entry, **Open Display Warden**, in bold
+- Starting Display Warden while it is already running opens the window of the running one instead of
+  showing a message
+- New command line option `--autostart`: starts in the notification area without opening the window.
+  **Start with Windows** now writes the autostart entry with it; an entry written by an older version
+  gets it at the next start of Display Warden (and the setup writes it right away)
+- While the window is open, notifications appear in it instead of as a Windows message; the headings of
+  the Windows messages now say what happened ("Waiting for a screen", "Partly restored", ...) instead of
+  always "Display Warden"
+- Closing the window only hides it; the first time, a message says that Display Warden keeps running in
+  the notification area
+- The language chosen in the window is remembered (`HKEY_CURRENT_USER\Software\DisplayWarden`,
+  value `Language`); `--lang` still wins for one start
+- 66 new texts in all 16 languages, for the window, the setup and the uninstaller
+- Tests: the map of the screens (which screens make up the layout, which are missing, how they fit into
+  the picture) is covered by the automatic tests; `build/preview.exe` draws both windows in all their
+  states as pictures, without installing anything
+- On GitHub the setup is tested on every push: a quiet install into a temporary folder, a check of
+  every file, registry value and shortcut, then a quiet uninstall and a check that nothing is left
+
 ## 0.0.3
 - `build.sh` works on Windows with [WinLibs](https://winlibs.com/) (its `bin` folder in `PATH`, for
   example in Git Bash): it checks `gcc` and `windres` each on its own, because WinLibs has the long

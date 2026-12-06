@@ -48,6 +48,25 @@ BOOL dw_all_available(const DwLayout *saved, const wchar_t *available, wchar_t *
 BOOL dw_remap(const DwLayout *saved, const DwLayout *current,
               DISPLAYCONFIG_PATH_INFO *paths, DISPLAYCONFIG_MODE_INFO *modes);
 
+/* One picture on the desktop, for the small map in the window: a screen, or several that mirror each
+ * other (members > 1). */
+#define DW_MAX_SCREENS 16
+typedef struct {
+    int x, y, w, h;                     /* position and size on the desktop */
+    int members;                        /* how many screens show this picture */
+    BOOL primary;                       /* at 0,0: the main screen */
+    BOOL present;                       /* every one of its screens is plugged in and on */
+    wchar_t name[DW_NAME_LEN * 2];      /* "LG 32UN880 = SONY TV" */
+} DwScreen;
+
+/* The pictures of the active layout, in path order. available as from dw_available, or NULL when every
+ * screen counts as present. Returns how many were written (at most max). */
+int dw_screens(const DwLayout *l, const wchar_t *available, DwScreen *out, int max);
+
+/* Fits the screens into a box of w x h (proportions kept, centered), gap pixels between neighbours.
+ * out[i] is relative to the top left of the box. */
+void dw_fit(const DwScreen *s, int n, int w, int h, int gap, RECT *out);
+
 /* File format "DWL1". Returns the number of bytes (dw_serialize with buf NULL gives the size). */
 size_t dw_serialize(const DwLayout *l, unsigned char *buf);
 BOOL   dw_deserialize(DwLayout *l, const unsigned char *buf, size_t len);

@@ -55,15 +55,20 @@ The wiki pages of a language are in `wiki/<code>/` and end with its code, for ex
 
 ## Code
 
-The whole program is plain C with the Windows API, no frameworks and no other libraries:
+The whole program is plain C with the Windows API, no frameworks and no other libraries. The windows
+are drawn with GDI+, which is part of Windows:
 
 | File | What is in it |
 |---|---|
-| [`src/topology.c`](src/topology.c) | The layout as data: compare, describe, check which screens are there, save to a file and read back. No Windows calls, so it can be tested anywhere. |
+| [`src/topology.c`](src/topology.c) | The layout as data: compare, describe, check which screens are there, save to a file and read back, and the screens as a little map for the window. No Windows calls, so it can be tested anywhere. |
 | [`src/display.c`](src/display.c) | Talking to Windows: `QueryDisplayConfig`, `SetDisplayConfig`, `DisplayConfigGetDeviceInfo`. |
-| [`src/main.c`](src/main.c) | The tray icon, the menu, the events (`WM_DISPLAYCHANGE`, monitor arrival and removal, resume, unlock), the log. |
-| [`src/strings.c`](src/strings.c) | All texts of the program, per language. |
+| [`src/main.c`](src/main.c) | The tray icon, the menu, the events (`WM_DISPLAYCHANGE`, monitor arrival and removal, resume, unlock), the log, the settings. |
+| [`src/window.c`](src/window.c) | The Display Warden window: shows what `main.c` hands it and tells `main.c` what was clicked. |
+| [`src/setup.c`](src/setup.c) | The setup and uninstaller (`DisplayWarden-setup.exe`, which carries `DisplayWarden.exe` inside, see [`res/setup.rc`](res/setup.rc)). |
+| [`src/ui.c`](src/ui.c) | The look both windows share: colours, fonts, the drawn buttons and switches on top of real Windows controls, scaling, right-to-left. |
+| [`src/strings.c`](src/strings.c) | All texts of the program and the setup, per language. |
 | [`tests/test_topology.c`](tests/test_topology.c) | Tests for `topology.c` with made-up layouts. |
+| [`tests/preview.c`](tests/preview.c) | Draws both windows in all their states as pictures (`build/preview.exe <folder> [scale]`), without installing anything. |
 
 Rules that matter:
 
@@ -77,14 +82,16 @@ Rules that matter:
 ### Building
 
 With [MinGW-w64](https://www.mingw-w64.org/), on Linux (`sudo apt install gcc-mingw-w64-x86-64`) or on
-Windows in an [MSYS2](https://www.msys2.org/) MinGW64 shell (`pacman -S mingw-w64-x86_64-gcc`):
+Windows in an [MSYS2](https://www.msys2.org/) MinGW64 shell (`pacman -S mingw-w64-x86_64-gcc`) or with
+[WinLibs](https://winlibs.com/) (its `bin` folder in `PATH`, for example in Git Bash):
 
 ```sh
 sh build.sh
 ```
 
-This builds `build/DisplayWarden.exe` and `build/test_topology.exe`. Warnings count as errors. The
-releases are built the same way by GitHub Actions.
+This builds `build/DisplayWarden.exe`, then `build/DisplayWarden-setup.exe` with that program inside,
+`build/test_topology.exe` and `build/preview.exe`. Warnings count as errors. The releases are built the
+same way by GitHub Actions.
 
 ### Testing
 
@@ -94,12 +101,14 @@ All checks, in the repository folder:
 python3 .github/check.py      # repository, versions, texts, translations
 sh tests/run.sh               # logic tests with AddressSanitizer (Linux or macOS)
 build/test_topology.exe       # the same tests on Windows, after build.sh
+build/preview.exe pictures    # both windows in all states as PNG files, to look at a design change
 ```
 
 `check.py` ends with "All good" or names what failed. `python3 .github/check.py --fix-bars` rewrites
 the language bars when a language was added. GitHub runs all of them for every push and pull request
 (see [`.github/workflows/check.yml`](.github/workflows/check.yml)), the Windows tests on a real Windows
-machine.
+machine. There GitHub also installs the setup quietly, checks every file, registry value and shortcut,
+uninstalls it again, and keeps the pictures of the windows for a week (artifact `pictures`).
 
 What the automatic tests can't do is switch real screens off and on. So for a change in `display.c` or
 `main.c`, please say in the pull request which screens you tried it with.
@@ -109,11 +118,11 @@ What the automatic tests can't do is switch real screens off and on. So for a ch
 Every commit on `main` is a new version, and every version gets all of this automatically from GitHub
 Actions ([`release.yml`](.github/workflows/release.yml)):
 
-- **Release:** the checks run, the exe is built, the tag `vX.Y.Z` and the release are created with that
-  version's section from `CHANGELOG.md` as notes, with the exe, a zip and their SHA256 checksums. A
-  missing changelog section fails the release.
+- **Release:** the checks run, the programs are built, the tag `vX.Y.Z` and the release are created with
+  that version's section from `CHANGELOG.md` as notes, with the setup, the exe, a zip and their SHA256
+  checksums. A missing changelog section fails the release.
 - **Package:** version X.Y.Z of the npm package `@rheinwolf/display-warden` on GitHub Packages, with the
-  source of that tag and the exe of its release. Versions that are missing there are added, nothing is
+  source of that tag and the exe and setup of its release. Versions that are missing there are added, nothing is
   ever removed.
 - **Deployment:** the release run is a deployment to the environment `release`, linked to the release
   page, so the repository's *Deployments* list shows every version.

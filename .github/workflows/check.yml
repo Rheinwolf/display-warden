@@ -54,8 +54,29 @@ jobs:
       - name: Install MinGW-w64
         run: sudo apt-get update -q && sudo apt-get install -y -q gcc-mingw-w64-x86-64
 
-      - name: Build the exe (warnings are errors)
+      - name: Build the program, the setup and the tests (warnings are errors)
         run: sh build.sh
+
+      # For most DLLs Windows looks into the exe's own folder first, for a downloaded setup that is
+      # Downloads, where a planted DLL would run with it. Safe are only the "known DLLs" (Windows always
+      # takes them from System32), the common controls (the manifest takes them from the Windows
+      # side-by-side store) and the api-ms-win-* names (not files at all). Anything else fails here.
+      - name: The programs load no DLL that could be planted next to them
+        run: |
+          set -o pipefail
+          safe='^(advapi32|comctl32|comdlg32|gdi32|gdiplus|kernel32|msvcrt|ole32|oleaut32|shcore|shell32|shlwapi|user32|ws2_32|api-ms-win-[a-z0-9-]+)\.dll$'
+          bad=0
+          for f in build/DisplayWarden.exe build/DisplayWarden-setup.exe; do
+            for d in $(x86_64-w64-mingw32-objdump -p "$f" | sed -n 's/^[[:space:]]*DLL Name: //p'); do
+              if printf '%s\n' "$d" | tr 'A-Z' 'a-z' | grep -Eq "$safe"; then
+                echo "$f: $d"
+              else
+                echo "$f: $d is not one of the DLLs Windows only takes from System32"; bad=1
+              fi
+            done
+            grep -q 'Microsoft.Windows.Common-Controls' "$f" || { echo "$f: no manifest with the common controls"; bad=1; }
+          done
+          exit $bad
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
         with:
@@ -75,9 +96,69 @@ jobs:
       - name: Logic tests on Windows (real Windows headers)
         run: .\test_topology.exe
 
-      - name: The exe starts and knows its version
+      - name: The program and the setup know their version
         shell: pwsh
         run: |
           $v = (Get-Item .\DisplayWarden.exe).VersionInfo
-          "File version: $($v.FileVersion), product: $($v.ProductName)"
-          if ($v.ProductName -ne 'Display Warden') { throw 'Version resource missing' }
+          $s = (Get-Item .\DisplayWarden-setup.exe).VersionInfo
+          "Program: $($v.FileVersion) ($($v.ProductName)), setup: $($s.FileVersion) ($($s.FileDescription))"
+          if ($v.ProductName -ne 'Display Warden') { throw 'Version resource of the program missing' }
+          if ($s.FileDescription -ne 'Display Warden Setup') { throw 'Version resource of the setup missing' }
+          if ($s.FileVersion -ne $v.FileVersion) { throw 'The setup has another version than the program' }
+
+      # A real installation on the GitHub machine, into a temporary folder, without a window
+      - name: The setup installs everything in the right place
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'Display Warden'
+          $p = Start-Process .\DisplayWarden-setup.exe -ArgumentList "--quiet --desktop --dir `"$dir`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "The setup ended with $($p.ExitCode)" }
+          foreach ($f in 'DisplayWarden.exe', 'uninstall.exe') {
+            if (-not (Test-Path (Join-Path $dir $f))) { throw "$f is missing" }
+          }
+          if ((Get-FileHash "$dir\DisplayWarden.exe").Hash -ne (Get-FileHash .\DisplayWarden.exe).Hash) {
+            throw 'The installed program is not the one just built'
+          }
+          $u = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\DisplayWarden'
+          "Settings > Apps: $($u.DisplayName) $($u.DisplayVersion) by $($u.Publisher), $($u.InstallLocation)"
+          if ($u.DisplayVersion -ne (Get-Item .\DisplayWarden.exe).VersionInfo.ProductVersion) { throw 'Wrong DisplayVersion' }
+          if ($u.InstallLocation -ne $dir) { throw 'Wrong InstallLocation' }
+          if ($u.UninstallString -notlike '*uninstall.exe" --uninstall') { throw "Wrong UninstallString: $($u.UninstallString)" }
+          $run = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').DisplayWarden
+          "Autostart: $run"
+          if ($run -ne "`"$dir\DisplayWarden.exe`" --autostart") { throw 'Wrong autostart entry' }
+          $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Display Warden.lnk'
+          $desk = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Display Warden.lnk'
+          foreach ($l in $menu, $desk) {
+            if (-not (Test-Path $l)) { throw "Shortcut missing: $l" }
+            $t = (New-Object -ComObject WScript.Shell).CreateShortcut($l).TargetPath
+            if ($t -ne "$dir\DisplayWarden.exe") { throw "Shortcut $l points to $t" }
+          }
+          'Installed.'
+
+      - name: The uninstaller removes everything again
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'Display Warden'
+          $p = Start-Process "$dir\uninstall.exe" -ArgumentList '--uninstall --quiet --purge' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "The uninstaller ended with $($p.ExitCode)" }
+          # uninstall.exe cannot delete itself while it runs: a hidden cmd.exe does it 2 seconds later
+          for ($i = 0; $i -lt 30 -and (Test-Path $dir); $i++) { Start-Sleep -Seconds 1 }
+          if (Test-Path $dir) { Get-ChildItem $dir; throw 'The install folder is still there' }
+          if (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\DisplayWarden') { throw 'Still in Settings > Apps' }
+          if ((Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').DisplayWarden) { throw 'Autostart entry still there' }
+          foreach ($f in 'Programs', 'DesktopDirectory') {
+            if (Test-Path (Join-Path ([Environment]::GetFolderPath($f)) 'Display Warden.lnk')) { throw "Shortcut in $f still there" }
+          }
+          if (Test-Path 'HKCU:\Software\DisplayWarden') { throw 'Settings still there after --purge' }
+          'Nothing left.'
+
+      # Both windows in all their states as pictures (nothing installed, nothing shown on screen)
+      - name: Pictures of the windows
+        run: .\preview.exe pictures
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: pictures
+          path: pictures/
+          retention-days: 7

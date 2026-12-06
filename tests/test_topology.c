@@ -236,6 +236,44 @@ static void test_file(void)
     dw_free(&saved);
 }
 
+static void test_screens(void)
+{
+    static wchar_t avail[4096];
+    DwScreen s[DW_MAX_SCREENS];
+    DwLayout saved = make(luid(1), GPU, SETUP, 3);
+
+    /* the mirrored pair is one picture with two members, the second monitor another */
+    int n = dw_screens(&saved, NULL, s, DW_MAX_SCREENS);
+    CHECK(n == 2);
+    CHECK(s[0].members == 2 && s[0].primary && s[0].present);
+    CHECK(wcscmp(s[0].name, L"Main 4K = TV") == 0);
+    CHECK(s[1].members == 1 && !s[1].primary && s[1].x == 3840 && s[1].w == 1920);
+
+    /* the TV off: its picture counts as missing, the other one not */
+    Spec now[3] = { SETUP[0], SETUP[1], SETUP[2] };
+    now[1].available = FALSE;
+    DwLayout all = make(luid(5), GPU, now, 3);
+    dw_available(&all, avail, 4096);
+    n = dw_screens(&saved, avail, s, DW_MAX_SCREENS);
+    CHECK(n == 2 && !s[0].present && s[1].present);
+    dw_free(&all);
+
+    /* never more than max */
+    CHECK(dw_screens(&saved, NULL, s, 1) == 1);
+
+    /* fitted into 120 x 60: 5760 x 2160 becomes 120 x 45, centered, proportions kept */
+    RECT r[2];
+    n = dw_screens(&saved, NULL, s, DW_MAX_SCREENS);
+    dw_fit(s, n, 120, 60, 0, r);
+    CHECK(r[0].left == 0 && r[1].right == 120);
+    CHECK(r[0].top == 8 && r[0].bottom == 53);           /* (60 - 45) / 2 = 7.5 */
+    CHECK(r[0].right == r[1].left);                       /* side by side, no gap asked for */
+    CHECK(r[1].bottom - r[1].top < r[0].bottom - r[0].top);
+    dw_fit(s, n, 120, 60, 4, r);
+    CHECK(r[1].left - r[0].right == 4);
+    dw_free(&saved);
+}
+
 int main(void)
 {
     test_signature();
@@ -243,6 +281,7 @@ int main(void)
     test_available();
     test_remap();
     test_file();
+    test_screens();
     printf("%d passed, %d failed\n", passed, failed);
     return failed ? 1 : 0;
 }

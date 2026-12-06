@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md f89d94fe3562b865 -->
+<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
 # المساهمة
 
 <!-- languages -->
@@ -48,15 +48,19 @@ README وهذا الملف و[SECURITY.md](SECURITY.md) و[ACCESSIBILITY.md](ACC
 
 ## الشيفرة
 
-البرنامج كله C صرف مع واجهة Windows البرمجية، بلا أطر عمل ولا مكتبات أخرى:
+البرنامج كله C صرف مع واجهة Windows البرمجية، بلا أطر عمل ولا مكتبات أخرى. تُرسم النوافذ بـ GDI+، وهي جزء من Windows:
 
 | الملف | ما فيه |
 |---|---|
-| [`src/topology.c`](../../src/topology.c) | الترتيب كبيانات: المقارنة، والوصف، وفحص أي الشاشات موجودة، والحفظ في ملف والقراءة منه. بلا استدعاءات لـ Windows، لذا يمكن اختباره في أي مكان. |
+| [`src/topology.c`](../../src/topology.c) | الترتيب كبيانات: المقارنة، والوصف، وفحص أي الشاشات موجودة، والحفظ في ملف والقراءة منه، والشاشات كخريطة صغيرة للنافذة. بلا استدعاءات لـ Windows، لذا يمكن اختباره في أي مكان. |
 | [`src/display.c`](../../src/display.c) | التحدث مع Windows: `QueryDisplayConfig` و`SetDisplayConfig` و`DisplayConfigGetDeviceInfo`. |
-| [`src/main.c`](../../src/main.c) | أيقونة شريط المهام، والقائمة، والأحداث (`WM_DISPLAYCHANGE`، ووصول الشاشة وإزالتها، والاستئناف، وفتح القفل)، والسجل. |
-| [`src/strings.c`](../../src/strings.c) | كل نصوص البرنامج، لكل لغة. |
+| [`src/main.c`](../../src/main.c) | أيقونة شريط المهام، والقائمة، والأحداث (`WM_DISPLAYCHANGE`، ووصول الشاشة وإزالتها، والاستئناف، وفتح القفل)، والسجل، والإعدادات. |
+| [`src/window.c`](../../src/window.c) | نافذة Display Warden: تعرض ما يسلّمه لها `main.c` وتخبر `main.c` بما جرى النقر عليه. |
+| [`src/setup.c`](../../src/setup.c) | برنامج الإعداد وإلغاء التثبيت (`DisplayWarden-setup.exe`، الذي يحمل `DisplayWarden.exe` بداخله، انظر [`res/setup.rc`](../../res/setup.rc)). |
+| [`src/ui.c`](../../src/ui.c) | المظهر الذي تشترك فيه النافذتان: الألوان والخطوط والأزرار والمفاتيح المرسومة فوق عناصر تحكم حقيقية في Windows، والتحجيم، والاتجاه من اليمين إلى اليسار. |
+| [`src/strings.c`](../../src/strings.c) | كل نصوص البرنامج وبرنامج الإعداد، لكل لغة. |
 | [`tests/test_topology.c`](../../tests/test_topology.c) | اختبارات لـ `topology.c` بترتيبات مُختلَقة. |
+| [`tests/preview.c`](../../tests/preview.c) | يرسم النافذتين في كل حالاتهما كصور (`build/preview.exe <folder> [scale]`)، بلا تثبيت أي شيء. |
 
 قواعد مهمة:
 
@@ -67,13 +71,13 @@ README وهذا الملف و[SECURITY.md](SECURITY.md) و[ACCESSIBILITY.md](ACC
 
 ### البناء
 
-باستخدام [MinGW-w64](https://www.mingw-w64.org/)، على Linux (`sudo apt install gcc-mingw-w64-x86-64`) أو على Windows في صدفة MinGW64 من [MSYS2](https://www.msys2.org/) (`pacman -S mingw-w64-x86_64-gcc`):
+باستخدام [MinGW-w64](https://www.mingw-w64.org/)، على Linux (`sudo apt install gcc-mingw-w64-x86-64`) أو على Windows في صدفة MinGW64 من [MSYS2](https://www.msys2.org/) (`pacman -S mingw-w64-x86_64-gcc`) أو بـ [WinLibs](https://winlibs.com/) (ومجلد `bin` فيه ضمن `PATH`، مثلًا في Git Bash):
 
 ```sh
 sh build.sh
 ```
 
-يبني هذا `build/DisplayWarden.exe` و`build/test_topology.exe`. التحذيرات تُعدّ أخطاء. وتُبنى الإصدارات بالطريقة نفسها بواسطة GitHub Actions.
+يبني هذا `build/DisplayWarden.exe`، ثم `build/DisplayWarden-setup.exe` وبداخله ذلك البرنامج، و`build/test_topology.exe` و`build/preview.exe`. التحذيرات تُعدّ أخطاء. وتُبنى الإصدارات بالطريقة نفسها بواسطة GitHub Actions.
 
 ### الاختبار
 
@@ -83,9 +87,10 @@ sh build.sh
 python3 .github/check.py      # المستودع، والإصدارات، والنصوص، والترجمات
 sh tests/run.sh               # اختبارات المنطق مع AddressSanitizer (Linux أو macOS)
 build/test_topology.exe       # الاختبارات نفسها على Windows، بعد build.sh
+build/preview.exe pictures    # النافذتان في كل الحالات كملفات PNG، لمعاينة تغيير في التصميم
 ```
 
-ينتهي `check.py` بعبارة "All good" أو يذكر ما فشل. ويعيد `python3 .github/check.py --fix-bars` كتابة أشرطة اللغات عند إضافة لغة. يشغّل GitHub كل ذلك عند كل push وكل Pull request (انظر [`.github/workflows/check.yml`](../../.github/workflows/check.yml))، واختبارات Windows على جهاز Windows حقيقي.
+ينتهي `check.py` بعبارة "All good" أو يذكر ما فشل. ويعيد `python3 .github/check.py --fix-bars` كتابة أشرطة اللغات عند إضافة لغة. يشغّل GitHub كل ذلك عند كل push وكل Pull request (انظر [`.github/workflows/check.yml`](../../.github/workflows/check.yml))، واختبارات Windows على جهاز Windows حقيقي. وهناك يثبّت GitHub أيضًا برنامج الإعداد بصمت، ويفحص كل ملف وكل قيمة في السجل وكل اختصار، ثم يزيله من جديد، ويحتفظ بصور النوافذ أسبوعًا (artifact باسم `pictures`).
 
 ما لا تستطيعه الاختبارات التلقائية هو إطفاء شاشات حقيقية وتشغيلها. لذا عند تغيير في `display.c` أو `main.c` اذكر في طلب السحب الشاشات التي جرّبته معها.
 
@@ -93,8 +98,8 @@ build/test_topology.exe       # الاختبارات نفسها على Windows،
 
 كل commit على `main` هو إصدار جديد، وكل إصدار يحصل على كل ما يلي تلقائيًا من GitHub Actions ([`release.yml`](../../.github/workflows/release.yml)):
 
-- **Release:** تُشغَّل الفحوص، ويُبنى ملف exe، وتُنشأ العلامة `vX.Y.Z` والإصدار مع قسم ذلك الإصدار من `CHANGELOG.md` كملاحظات، مع exe وملف zip ومجموعيهما الاختباريين SHA256. غياب قسم في سجل التغييرات يُفشل الإصدار.
-- **Package:** الإصدار X.Y.Z من حزمة npm `@rheinwolf/display-warden` على GitHub Packages، مع مصدر تلك العلامة وملف exe من إصدارها. الإصدارات الناقصة هناك تُضاف، ولا يُزال شيء أبدًا.
+- **Release:** تُشغَّل الفحوص، وتُبنى البرامج، وتُنشأ العلامة `vX.Y.Z` والإصدار مع قسم ذلك الإصدار من `CHANGELOG.md` كملاحظات، مع برنامج الإعداد وexe وملف zip ومجاميعها الاختبارية SHA256. غياب قسم في سجل التغييرات يُفشل الإصدار.
+- **Package:** الإصدار X.Y.Z من حزمة npm `@rheinwolf/display-warden` على GitHub Packages، مع مصدر تلك العلامة وملف exe وبرنامج الإعداد من إصدارها. الإصدارات الناقصة هناك تُضاف، ولا يُزال شيء أبدًا.
 - **Deployment:** تشغيل الإصدار هو نشر (deployment) إلى البيئة `release`، مرتبط بصفحة الإصدار، فتعرض قائمة *Deployments* في المستودع كل إصدار.
 - **Project entry:** يصل طلب السحب إلى مشروع GitHub *Display Warden* بواسطة سير العمل المضمَّن في المشروع *Auto-add to project*.
 

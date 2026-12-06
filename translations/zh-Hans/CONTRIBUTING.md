@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md f89d94fe3562b865 -->
+<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
 # 参与贡献
 
 <!-- languages -->
@@ -48,15 +48,19 @@ README、本文件、[SECURITY.md](SECURITY.md)、[ACCESSIBILITY.md](ACCESSIBILI
 
 ## 代码
 
-整个程序是使用 Windows API 的纯 C，没有框架，也没有其他库：
+整个程序是使用 Windows API 的纯 C，没有框架，也没有其他库。窗口用 GDI+ 绘制，它是 Windows 的一部分：
 
 | 文件 | 内容 |
 |---|---|
-| [`src/topology.c`](../../src/topology.c) | 作为数据的布局：比较、描述、检查哪些屏幕在线、保存到文件并读回。不含 Windows 调用，因此在哪里都能测试。 |
+| [`src/topology.c`](../../src/topology.c) | 作为数据的布局：比较、描述、检查哪些屏幕在线、保存到文件并读回，以及为窗口准备的屏幕小地图。不含 Windows 调用，因此在哪里都能测试。 |
 | [`src/display.c`](../../src/display.c) | 与 Windows 对话：`QueryDisplayConfig`、`SetDisplayConfig`、`DisplayConfigGetDeviceInfo`。 |
-| [`src/main.c`](../../src/main.c) | 托盘图标、菜单、各种事件（`WM_DISPLAYCHANGE`、显示器接入与移除、唤醒、解锁）、日志。 |
-| [`src/strings.c`](../../src/strings.c) | 程序的所有文字，按语言划分。 |
+| [`src/main.c`](../../src/main.c) | 托盘图标、菜单、各种事件（`WM_DISPLAYCHANGE`、显示器接入与移除、唤醒、解锁）、日志、设置。 |
+| [`src/window.c`](../../src/window.c) | Display Warden 窗口：显示 `main.c` 交给它的内容，并告诉 `main.c` 点击了什么。 |
+| [`src/setup.c`](../../src/setup.c) | 安装程序和卸载程序（`DisplayWarden-setup.exe`，里面带着 `DisplayWarden.exe`，见 [`res/setup.rc`](../../res/setup.rc)）。 |
+| [`src/ui.c`](../../src/ui.c) | 两个窗口共用的外观：颜色、字体、画在真正的 Windows 控件之上的按钮和开关、缩放、从右到左。 |
+| [`src/strings.c`](../../src/strings.c) | 程序和安装程序的所有文字，按语言划分。 |
 | [`tests/test_topology.c`](../../tests/test_topology.c) | 用虚构布局对 `topology.c` 做的测试。 |
+| [`tests/preview.c`](../../tests/preview.c) | 把两个窗口在所有状态下画成图片（`build/preview.exe <文件夹> [缩放]`），无需安装任何东西。 |
 
 要紧的规则：
 
@@ -67,13 +71,13 @@ README、本文件、[SECURITY.md](SECURITY.md)、[ACCESSIBILITY.md](ACCESSIBILI
 
 ### 构建
 
-使用 [MinGW-w64](https://www.mingw-w64.org/)，在 Linux 上（`sudo apt install gcc-mingw-w64-x86-64`），或在 Windows 上的 [MSYS2](https://www.msys2.org/) MinGW64 终端中（`pacman -S mingw-w64-x86_64-gcc`）：
+使用 [MinGW-w64](https://www.mingw-w64.org/)，在 Linux 上（`sudo apt install gcc-mingw-w64-x86-64`），或在 Windows 上的 [MSYS2](https://www.msys2.org/) MinGW64 终端中（`pacman -S mingw-w64-x86_64-gcc`），或使用 [WinLibs](https://winlibs.com/)（把它的 `bin` 文件夹放进 `PATH`，例如在 Git Bash 中）：
 
 ```sh
 sh build.sh
 ```
 
-这会构建出 `build/DisplayWarden.exe` 和 `build/test_topology.exe`。警告按错误处理。正式版本也是由 GitHub Actions 用同样的方式构建的。
+这会构建出 `build/DisplayWarden.exe`，然后是带着该程序的 `build/DisplayWarden-setup.exe`，以及 `build/test_topology.exe` 和 `build/preview.exe`。警告按错误处理。正式版本也是由 GitHub Actions 用同样的方式构建的。
 
 ### 测试
 
@@ -83,9 +87,10 @@ sh build.sh
 python3 .github/check.py      # repository, versions, texts, translations
 sh tests/run.sh               # logic tests with AddressSanitizer (Linux or macOS)
 build/test_topology.exe       # the same tests on Windows, after build.sh
+build/preview.exe pictures    # both windows in all states as PNG files, to look at a design change
 ```
 
-`check.py` 以“All good”结束，或者指出哪里失败了。`python3 .github/check.py --fix-bars` 会在新增语言时重写语言栏。GitHub 在每次推送和 Pull request 时都会运行所有这些检查（见 [`.github/workflows/check.yml`](../../.github/workflows/check.yml)），其中 Windows 测试运行在真正的 Windows 机器上。
+`check.py` 以“All good”结束，或者指出哪里失败了。`python3 .github/check.py --fix-bars` 会在新增语言时重写语言栏。GitHub 在每次推送和 Pull request 时都会运行所有这些检查（见 [`.github/workflows/check.yml`](../../.github/workflows/check.yml)），其中 Windows 测试运行在真正的 Windows 机器上。在那里 GitHub 还会静默安装安装程序，检查每个文件、注册表值和快捷方式，再把它卸载，并把窗口的图片保留一周（构件 `pictures`）。
 
 自动测试做不到的，是真正地把屏幕关掉再打开。所以如果你改动了 `display.c` 或 `main.c`，请在 Pull request 中说明你用哪些屏幕试过。
 
@@ -93,8 +98,8 @@ build/test_topology.exe       # the same tests on Windows, after build.sh
 
 `main` 上的每一次提交都是一个新版本，每个版本都会由 GitHub Actions（[`release.yml`](../../.github/workflows/release.yml)）自动获得以下全部内容：
 
-- **Release：** 运行检查，构建 exe，创建标签 `vX.Y.Z` 和发布页面，发布说明取自 `CHANGELOG.md` 中该版本的部分，并附上 exe、一个 zip 及它们的 SHA256 校验值。缺少更新日志部分会让发布失败。
-- **Package：** npm 包 `@rheinwolf/display-warden` 在 GitHub Packages 上的 X.Y.Z 版本，包含该标签的源代码和其发布页面中的 exe。缺失的版本会被补上，从不删除任何东西。
+- **Release：** 运行检查，构建程序，创建标签 `vX.Y.Z` 和发布页面，发布说明取自 `CHANGELOG.md` 中该版本的部分，并附上安装程序、exe、一个 zip 及它们的 SHA256 校验值。缺少更新日志部分会让发布失败。
+- **Package：** npm 包 `@rheinwolf/display-warden` 在 GitHub Packages 上的 X.Y.Z 版本，包含该标签的源代码和其发布页面中的 exe 和安装程序。缺失的版本会被补上，从不删除任何东西。
 - **Deployment：** 发布运行就是一次向环境 `release` 的部署，并与发布页面关联，这样仓库的 *Deployments* 列表会显示每一个版本。
 - **项目条目：** Pull request 会通过项目内置的 *Auto-add to project* 工作流进入 GitHub 项目 *Display Warden*。
 

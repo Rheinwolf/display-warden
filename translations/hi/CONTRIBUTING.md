@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md f89d94fe3562b865 -->
+<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
 # योगदान
 
 <!-- languages -->
@@ -60,15 +60,19 @@ README, यह फ़ाइल, [SECURITY.md](SECURITY.md), [ACCESSIBILITY.md](A
 
 ## कोड
 
-पूरा प्रोग्राम Windows API के साथ सादा C है, कोई फ़्रेमवर्क नहीं और कोई दूसरी लाइब्रेरी नहीं:
+पूरा प्रोग्राम Windows API के साथ सादा C है, कोई फ़्रेमवर्क नहीं और कोई दूसरी लाइब्रेरी नहीं। विंडो GDI+ से बनाई जाती हैं, जो Windows का हिस्सा है:
 
 | फ़ाइल | इसमें क्या है |
 |---|---|
-| [`src/topology.c`](../../src/topology.c) | डेटा के रूप में लेआउट: तुलना करना, बयान करना, जाँचना कि कौन-सी स्क्रीन मौजूद हैं, फ़ाइल में सेव करना और वापस पढ़ना। कोई Windows कॉल नहीं, इसलिए कहीं भी टेस्ट हो सकती है। |
+| [`src/topology.c`](../../src/topology.c) | डेटा के रूप में लेआउट: तुलना करना, बयान करना, जाँचना कि कौन-सी स्क्रीन मौजूद हैं, फ़ाइल में सेव करना और वापस पढ़ना, और विंडो के लिए स्क्रीनों का एक छोटा नक़्शा। कोई Windows कॉल नहीं, इसलिए कहीं भी टेस्ट हो सकती है। |
 | [`src/display.c`](../../src/display.c) | Windows से बातचीत: `QueryDisplayConfig`, `SetDisplayConfig`, `DisplayConfigGetDeviceInfo`। |
-| [`src/main.c`](../../src/main.c) | ट्रे आइकन, मेन्यू, इवेंट (`WM_DISPLAYCHANGE`, मॉनिटर का जुड़ना और हटना, नींद से जागना, अनलॉक), लॉग। |
-| [`src/strings.c`](../../src/strings.c) | प्रोग्राम के सारे टेक्स्ट, भाषा के हिसाब से। |
+| [`src/main.c`](../../src/main.c) | ट्रे आइकन, मेन्यू, इवेंट (`WM_DISPLAYCHANGE`, मॉनिटर का जुड़ना और हटना, नींद से जागना, अनलॉक), लॉग, सेटिंग। |
+| [`src/window.c`](../../src/window.c) | Display Warden की विंडो: जो `main.c` उसे देता है वह दिखाती है और `main.c` को बताती है कि किस पर क्लिक हुआ। |
+| [`src/setup.c`](../../src/setup.c) | सेटअप और अनइंस्टॉलर (`DisplayWarden-setup.exe`, जिसके अंदर `DisplayWarden.exe` है, देखें [`res/setup.rc`](../../res/setup.rc))। |
+| [`src/ui.c`](../../src/ui.c) | वह रूप जो दोनों विंडो साझा करती हैं: रंग, फ़ॉन्ट, असली Windows कंट्रोल के ऊपर बने बटन और स्विच, स्केलिंग, दाएँ से बाएँ। |
+| [`src/strings.c`](../../src/strings.c) | प्रोग्राम और सेटअप के सारे टेक्स्ट, भाषा के हिसाब से। |
 | [`tests/test_topology.c`](../../tests/test_topology.c) | `topology.c` के टेस्ट, गढ़े हुए लेआउट के साथ। |
+| [`tests/preview.c`](../../tests/preview.c) | दोनों विंडो को उनकी सभी स्थितियों में तस्वीरों के रूप में बनाती है (`build/preview.exe <फ़ोल्डर> [स्केल]`), कुछ इंस्टॉल किए बिना। |
 
 ज़रूरी नियम:
 
@@ -81,14 +85,15 @@ README, यह फ़ाइल, [SECURITY.md](SECURITY.md), [ACCESSIBILITY.md](A
 ### बिल्ड करना
 
 [MinGW-w64](https://www.mingw-w64.org/) के साथ, Linux पर (`sudo apt install gcc-mingw-w64-x86-64`) या
-Windows पर [MSYS2](https://www.msys2.org/) MinGW64 शेल में (`pacman -S mingw-w64-x86_64-gcc`):
+Windows पर [MSYS2](https://www.msys2.org/) MinGW64 शेल में (`pacman -S mingw-w64-x86_64-gcc`) या
+[WinLibs](https://winlibs.com/) के साथ (उसका `bin` फ़ोल्डर `PATH` में, जैसे Git Bash में):
 
 ```sh
 sh build.sh
 ```
 
-इससे `build/DisplayWarden.exe` और `build/test_topology.exe` बनती हैं। चेतावनियाँ त्रुटि मानी जाती हैं।
-रिलीज़ भी GitHub Actions इसी तरह बनाता है।
+इससे `build/DisplayWarden.exe` बनती है, फिर उसे अंदर लिए `build/DisplayWarden-setup.exe`, और `build/test_topology.exe` व
+`build/preview.exe`। चेतावनियाँ त्रुटि मानी जाती हैं। रिलीज़ भी GitHub Actions इसी तरह बनाता है।
 
 ### टेस्ट करना
 
@@ -98,11 +103,13 @@ sh build.sh
 python3 .github/check.py      # रिपॉज़िटरी, वर्शन, टेक्स्ट, अनुवाद
 sh tests/run.sh               # AddressSanitizer के साथ लॉजिक टेस्ट (Linux या macOS)
 build/test_topology.exe       # वही टेस्ट Windows पर, build.sh के बाद
+build/preview.exe pictures    # दोनों विंडो सभी स्थितियों में PNG फ़ाइलों के रूप में, डिज़ाइन बदलाव देखने के लिए
 ```
 
 `check.py` "All good" पर खत्म होती है या बताती है कि क्या फ़ेल हुआ। भाषा जुड़ने पर `python3 .github/check.py --fix-bars`
 भाषा पट्टियाँ दोबारा लिख देती है। GitHub हर push और pull request पर इन सबको चलाता है
-(देखें [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), और Windows टेस्ट एक असली Windows मशीन पर।
+(देखें [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), और Windows टेस्ट एक असली Windows मशीन पर। वहाँ GitHub सेटअप को चुपचाप इंस्टॉल भी करता है, हर फ़ाइल, रजिस्ट्री वैल्यू और
+शॉर्टकट जाँचता है, उसे फिर अनइंस्टॉल करता है, और विंडो की तस्वीरें एक हफ़्ते तक रखता है (आर्टिफ़ैक्ट `pictures`)।
 
 ऑटोमैटिक टेस्ट जो नहीं कर सकते, वह है असली स्क्रीन को बंद और चालू करना। इसलिए `display.c` या `main.c` में बदलाव करते समय
 कृपया pull request में बताएँ कि आपने इसे किन स्क्रीन के साथ आज़माया।
@@ -112,10 +119,10 @@ build/test_topology.exe       # वही टेस्ट Windows पर, build.
 `main` पर हर कमिट एक नया वर्शन है, और हर वर्शन को GitHub Actions ([`release.yml`](../../.github/workflows/release.yml))
 से अपने आप यह सब मिलता है:
 
-- **Release:** जाँचें चलती हैं, exe बनती है, टैग `vX.Y.Z` और रिलीज़ बनते हैं, जिसके नोट्स में `CHANGELOG.md` से उसी
-  वर्शन का हिस्सा होता है, साथ में exe, एक zip और उनके SHA256 चेकसम। changelog का हिस्सा न होने पर रिलीज़ फ़ेल हो जाती है।
+- **Release:** जाँचें चलती हैं, प्रोग्राम बनते हैं, टैग `vX.Y.Z` और रिलीज़ बनते हैं, जिसके नोट्स में `CHANGELOG.md` से उसी
+  वर्शन का हिस्सा होता है, साथ में सेटअप, exe, एक zip और उनके SHA256 चेकसम। changelog का हिस्सा न होने पर रिलीज़ फ़ेल हो जाती है।
 - **Package:** GitHub Packages पर npm पैकेज `@rheinwolf/display-warden` का वर्शन X.Y.Z, उस टैग के सोर्स और
-  उसकी रिलीज़ की exe के साथ। जो वर्शन वहाँ नहीं हैं वे जोड़ दिए जाते हैं, कभी कुछ हटाया नहीं जाता।
+  उसकी रिलीज़ की exe और सेटअप के साथ। जो वर्शन वहाँ नहीं हैं वे जोड़ दिए जाते हैं, कभी कुछ हटाया नहीं जाता।
 - **Deployment:** रिलीज़ रन `release` एनवायरनमेंट में एक डिप्लॉयमेंट है, जो रिलीज़ पेज से जुड़ा है, इसलिए
   रिपॉज़िटरी की *Deployments* सूची हर वर्शन दिखाती है।
 - **Project entry:** pull request GitHub प्रोजेक्ट *Display Warden* में प्रोजेक्ट के अपने

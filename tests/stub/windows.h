@@ -19,6 +19,7 @@ typedef int      BOOL;
 
 typedef struct { DWORD LowPart; LONG HighPart; } LUID;
 typedef struct { LONG x, y; } POINTL;
+typedef struct { LONG left, top, right, bottom; } RECT;
 
 #define _snwprintf swprintf
 

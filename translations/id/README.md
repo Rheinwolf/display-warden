@@ -1,4 +1,4 @@
-<!-- translation: README.md b92deb6755f372ac -->
+<!-- translation: README.md 12bc7dd512d90f90 -->
 <img src="../../res/app.ico" width="64" alt="Ikon Display Warden">
 
 # Display Warden
@@ -10,10 +10,12 @@
 > [!NOTE]
 > Terjemahan ini dibuat dengan bantuan AI. [Versi asli bahasa Inggris](../../README.md) adalah acuan yang berlaku.
 
-**Version 0.0.3** · Lisensi MIT · [Changelog](../../CHANGELOG.md) · [Keamanan](SECURITY.md) · [Berkontribusi](CONTRIBUTING.md) · [Aksesibilitas](ACCESSIBILITY.md) · [Wiki](../../wiki/id/Home-id.md)
+**Version 0.1.0** · Lisensi MIT · [Changelog](../../CHANGELOG.md) · [Keamanan](SECURITY.md) · [Berkontribusi](CONTRIBUTING.md) · [Aksesibilitas](ACCESSIBILITY.md) · [Wiki](../../wiki/id/Home-id.md)
 
 Program kecil di area pemberitahuan Windows yang mengingat tata letak layar Anda, termasuk pencerminan,
 dan mengembalikannya saat monitor atau TV yang tadi dimatikan menyala lagi.
+
+<img src="../../docs/window.png" width="480" alt="Jendela Display Warden: tata letak yang tersimpan sebagai peta kecil layar, statusnya, tiga sakelar, dan tombol Simpan ulang serta Pulihkan sekarang">
 
 > [!NOTE]
 > **Versi awal.** Logikanya sudah diuji secara otomatis, tetapi sejauh ini baru dicoba pada beberapa
@@ -34,16 +36,23 @@ sama sekali, lihat [Tanpa perangkat lunak apa pun](#tanpa-perangkat-lunak-apa-pu
 
 ## Cara memakainya
 
-1. Unduh `DisplayWarden.exe` dari [rilis terbaru](https://github.com/Rheinwolf/display-warden/releases/latest)
-   dan taruh di folder yang tidak akan berpindah, misalnya `C:\Tools`. Tanpa instalasi, tanpa .NET,
-   tanpa hak administrator.
-2. Jalankan. Windows SmartScreen mungkin memperingatkan Anda karena exe ini tidak ditandatangani kode:
-   pilih **Info selengkapnya → Tetap jalankan**. Rilis mencantumkan checksum SHA256 dari exe, sehingga Anda
+1. Unduh `DisplayWarden-setup.exe` dari [rilis terbaru](https://github.com/Rheinwolf/display-warden/releases/latest).
+   Windows SmartScreen mungkin memperingatkan Anda karena program ini tidak ditandatangani kode:
+   pilih **Info selengkapnya → Tetap jalankan**. Rilis mencantumkan checksum SHA256, sehingga Anda
    bisa memeriksa bahwa unduhan Anda memang yang dibuat dari repositori ini (lihat [SECURITY.md](SECURITY.md)).
-3. Sebuah ikon dengan dua layar muncul di area pemberitahuan di kanan bawah (mungkin di balik **^**).
+2. Setup menunjukkan di mana program akan dipasang (hanya untuk akun Windows Anda: tanpa hak administrator,
+   tanpa .NET, tanpa internet) dan tiga sakelar: **Mulai bersama Windows**, **Entri menu Start** dan
+   **Pintasan di desktop**. Klik **Instal**, lalu **Jalankan Display Warden**.
+3. Jendela Display Warden terbuka, dan sebuah ikon dengan dua layar muncul di area pemberitahuan di kanan
+   bawah (mungkin di balik **^**).
 4. Nyalakan semua layar dan atur sesuai keinginan Anda di pengaturan tampilan Windows.
-5. Klik kanan ikon → **Simpan tata letak saat ini**.
-6. Klik kanan → **Mulai bersama Windows**, jika Anda mau.
+5. Klik **Simpan tata letak** di jendela.
+
+<img src="../../docs/setup.png" width="480" alt="Setup: folder instalasi, sakelar Mulai bersama Windows, Entri menu Start dan Pintasan di desktop, serta tombol Instal">
+
+Anda juga bisa melewati setup: `DisplayWarden.exe` dari rilis yang sama adalah programnya saja. Taruh di
+folder yang tidak akan berpindah, misalnya `C:\Tools`, lalu jalankan; **Mulai bersama Windows** kemudian
+menjadi sakelar di jendela.
 
 Mulai saat itu:
 
@@ -51,10 +60,27 @@ Mulai saat itu:
 - Layar menyala lagi: sekitar 3 detik kemudian tata letak yang tersimpan dipasang lagi. Berkedip sebentar itu normal.
 - Ada hal lain yang berbeda saat semua layar ada (misalnya sebuah game mengubah tata letak): itu juga dikembalikan.
 
+## Jendela
+
+Klik pada ikon membuka jendela; menjalankan Display Warden untuk kedua kalinya melakukan hal yang sama.
+Jendela itu menampilkan:
+
+- **Tata letak yang tersimpan** sebagai peta kecil layar, dengan kapan disimpan dan **Simpan ulang**.
+- **Status:** semuanya sesuai yang tersimpan, menunggu layar, ada yang berbeda, dijeda, atau error. Pesan
+  seperti "Tata letak layar dipulihkan" muncul di sini selama jendela terbuka.
+- **Tiga sakelar:** pulihkan otomatis, tampilkan pemberitahuan, mulai bersama Windows.
+- **Buka file log**, **Pulihkan sekarang**, menu bahasa (diingat untuk lain kali) dan tautan ke halaman ini.
+
+Menutup jendela (**×**, Esc atau Alt+F4) hanya menyembunyikannya: Display Warden terus mengawasi di area
+pemberitahuan. Untuk keluar, klik kanan ikon → **Keluar**.
+
 ## Menu
+
+Klik kanan ikon (atau pilih dengan papan ketik lalu tekan Shift+F10 atau tombol menu).
 
 | Pilihan | Fungsinya |
 |---|---|
+| **Buka Display Warden** | Membuka jendela. Klik pada ikon melakukan hal yang sama. |
 | **Simpan tata letak saat ini** | Mengingat tata letak seperti sekarang dan menggantikan yang lama. |
 | **Pulihkan tata letak sekarang** | Langsung memasang tata letak yang tersimpan. Klik dua kali pada ikon melakukan hal yang sama. |
 | **Pulihkan otomatis** | Mati = dijeda. Berguna jika Anda ingin tata letak lain untuk sementara. |
@@ -82,7 +108,10 @@ dipindah ke port lain dianggap layar yang berbeda: simpan tata letak lagi setela
 |---|---|
 | `DisplayWarden.exe --save` | Menyimpan tata letak saat ini lalu keluar. |
 | `DisplayWarden.exe --restore` | Memasang tata letak yang tersimpan satu kali lalu keluar (kode keluar 0 = selesai). |
-| `DisplayWarden.exe --lang de` | Memulai dalam bahasa lain selain bahasa Windows. |
+| `DisplayWarden.exe --lang de` | Memulai dalam bahasa lain selain bahasa Windows (atau yang dipilih di jendela). |
+| `DisplayWarden.exe --autostart` | Memulai di area pemberitahuan tanpa membuka jendela. **Mulai bersama Windows** memakai ini. |
+| `DisplayWarden-setup.exe --quiet` | Memasang tanpa jendela (kode keluar 0 = selesai). Tambahkan `--dir <folder>`, `--no-startup`, `--no-menu`, `--desktop` atau `--lang <kode>` sesuai kebutuhan. |
+| `uninstall.exe --uninstall --quiet` | Di folder instalasi: menghapus Display Warden tanpa jendela. Tambahkan `--purge` untuk ikut menghapus tata letak yang tersimpan dan log. |
 
 ## Tanpa perangkat lunak apa pun
 
@@ -111,14 +140,22 @@ menjadi alasan program ini ditulis.
 
 ## Privasi
 
-Display Warden tidak mengirim apa pun ke mana pun dan tidak membuat koneksi jaringan. Program ini membaca tata
-letak layar dari Windows dan menulis dua file ke `%APPDATA%\DisplayWarden`: tata letak yang tersimpan dan sebuah
-log. Pengaturannya ada di registry pada `HKEY_CURRENT_USER\Software\DisplayWarden`, entri autostart pada
-`...\CurrentVersion\Run`.
+Display Warden tidak mengirim apa pun ke mana pun dan tidak membuat koneksi jaringan, begitu pula setup-nya.
+Program ini membaca tata letak layar dari Windows dan menulis dua file ke `%APPDATA%\DisplayWarden`: tata
+letak yang tersimpan dan sebuah log. Pengaturannya, termasuk bahasa yang dipilih di jendela, ada di registry
+pada `HKEY_CURRENT_USER\Software\DisplayWarden`, entri autostart pada `...\CurrentVersion\Run`.
+
+Setup menaruh program dan `uninstall.exe` di `%LOCALAPPDATA%\Programs\Display Warden` (atau folder yang Anda
+pilih), pintasan yang Anda pilih di menu Start dan di desktop, serta entri untuk **Pengaturan → Aplikasi**
+di `HKEY_CURRENT_USER\...\CurrentVersion\Uninstall\DisplayWarden`. Semuanya hanya milik akun Windows Anda.
 
 ## Menghapusnya
 
-Klik kanan → matikan **Mulai bersama Windows** → **Keluar**. Lalu hapus exe dan folder
+**Dipasang dengan setup:** Pengaturan → Aplikasi → Aplikasi terinstal → Display Warden → **Copot pemasangan**.
+Uninstaller menghapus program, pintasannya, dan entri autostart-nya; centang
+**Hapus juga tata letak tersimpan dan file log** agar tidak ada yang tertinggal.
+
+**Hanya exe:** klik kanan → matikan **Mulai bersama Windows** → **Keluar**. Lalu hapus exe dan folder
 `%APPDATA%\DisplayWarden`. Satu-satunya yang tersisa adalah kunci pengaturan yang disebut di atas, yang bisa
 Anda hapus dengan Registry Editor.
 

@@ -1,4 +1,4 @@
-<!-- translation: README.md b92deb6755f372ac -->
+<!-- translation: README.md 12bc7dd512d90f90 -->
 <img src="../../res/app.ico" width="64" alt="Icône de Display Warden">
 
 # Display Warden
@@ -10,10 +10,12 @@
 > [!NOTE]
 > Cette traduction a été réalisée avec l'aide de l'IA. L'[original anglais](../../README.md) fait foi.
 
-**Version 0.0.3** · Licence MIT · [Journal des modifications](../../CHANGELOG.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md) · [Accessibilité](ACCESSIBILITY.md) · [Wiki](../../wiki/fr/Home-fr.md)
+**Version 0.1.0** · Licence MIT · [Journal des modifications](../../CHANGELOG.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md) · [Accessibilité](ACCESSIBILITY.md) · [Wiki](../../wiki/fr/Home-fr.md)
 
 Un petit programme pour la zone de notification de Windows qui mémorise la disposition de vos écrans,
 duplication comprise, et la remet en place dès qu'un moniteur ou un téléviseur éteint se rallume.
+
+<img src="../../docs/window.png" width="480" alt="La fenêtre de Display Warden : la disposition enregistrée sous forme de petite carte des écrans, l'état, trois interrupteurs et les boutons Enregistrer de nouveau et Restaurer maintenant">
 
 > [!NOTE]
 > **Version préliminaire.** La logique est couverte par des tests automatiques, mais le programme n'a été
@@ -35,17 +37,25 @@ retour, il remet la disposition enregistrée. Si vous voulez que Windows ne rema
 
 ## Comment l'utiliser
 
-1. Téléchargez `DisplayWarden.exe` depuis la [dernière version](https://github.com/Rheinwolf/display-warden/releases/latest)
-   et placez-le dans un dossier qui ne bouge pas, par exemple `C:\Tools`. Pas d'installation, pas de .NET,
-   pas de droits d'administrateur.
-2. Lancez-le. Windows SmartScreen peut vous avertir, car l'exe n'est pas signé : choisissez
-   **Informations complémentaires → Exécuter quand même**. La version publiée indique la somme de contrôle
-   SHA256 de l'exe, pour que vous puissiez vérifier que votre téléchargement est bien celui construit à
+1. Téléchargez `DisplayWarden-setup.exe` depuis la [dernière version](https://github.com/Rheinwolf/display-warden/releases/latest).
+   Windows SmartScreen peut vous avertir, car le programme n'est pas signé : choisissez
+   **Informations complémentaires → Exécuter quand même**. La version publiée indique les sommes de contrôle
+   SHA256, pour que vous puissiez vérifier que votre téléchargement est bien celui construit à
    partir de ce dépôt (voir [SECURITY.md](SECURITY.md)).
-3. Une icône avec deux écrans apparaît dans la zone de notification en bas à droite (peut-être derrière **^**).
+2. L'installateur indique où il va s'installer (pour votre compte Windows uniquement : pas de droits
+   d'administrateur, pas de .NET, pas d'internet) et propose trois interrupteurs : **Démarrer avec Windows**,
+   **Entrée dans le menu Démarrer** et **Raccourci sur le Bureau**. Cliquez sur **Installer**, puis sur
+   **Lancer Display Warden**.
+3. La fenêtre de Display Warden s'ouvre, et une icône avec deux écrans apparaît dans la zone de notification
+   en bas à droite (peut-être derrière **^**).
 4. Allumez tous les écrans et réglez-les comme vous le souhaitez dans les paramètres d'affichage de Windows.
-5. Clic droit sur l'icône → **Enregistrer la disposition actuelle**.
-6. Clic droit → **Démarrer avec Windows**, si vous le souhaitez.
+5. Cliquez sur **Enregistrer la disposition** dans la fenêtre.
+
+<img src="../../docs/setup.png" width="480" alt="L'installateur : le dossier d'installation, les interrupteurs Démarrer avec Windows, Entrée dans le menu Démarrer et Raccourci sur le Bureau, et le bouton Installer">
+
+Vous pouvez aussi vous passer de l'installateur : `DisplayWarden.exe`, de la même version publiée, est le
+programme seul. Placez-le dans un dossier qui ne bouge pas, par exemple `C:\Tools`, et lancez-le ;
+**Démarrer avec Windows** est alors un interrupteur de la fenêtre.
 
 Ensuite :
 
@@ -53,10 +63,28 @@ Ensuite :
 - L'écran se rallume : environ 3 secondes plus tard, la disposition enregistrée est de nouveau appliquée. Un bref scintillement est normal.
 - Autre chose diffère alors que tous les écrans sont là (par exemple un jeu a modifié la disposition) : cela est également remis en place.
 
+## La fenêtre
+
+Un clic sur l'icône ouvre la fenêtre ; lancer Display Warden une seconde fois fait la même chose. Elle montre :
+
+- **La disposition enregistrée** sous forme de petite carte des écrans, avec la date de l'enregistrement et
+  **Enregistrer de nouveau**.
+- **L'état :** tout comme enregistré, en attente d'un écran, quelque chose diffère, en pause, ou une erreur.
+  Des messages comme « Disposition des écrans restaurée » apparaissent ici tant que la fenêtre est ouverte.
+- **Trois interrupteurs :** restaurer automatiquement, afficher les notifications, démarrer avec Windows.
+- **Ouvrir le fichier journal**, **Restaurer maintenant**, un menu de langue (mémorisée pour la prochaine
+  fois) et un lien vers cette page.
+
+Fermer la fenêtre (**×**, Échap ou Alt+F4) ne fait que la masquer : Display Warden continue de surveiller
+dans la zone de notification. Pour quitter, clic droit sur l'icône → **Quitter**.
+
 ## Le menu
+
+Clic droit sur l'icône (ou sélectionnez-la au clavier et appuyez sur Maj+F10 ou sur la touche Menu).
 
 | Entrée | Ce qu'elle fait |
 |---|---|
+| **Ouvrir Display Warden** | Ouvre la fenêtre. Un clic sur l'icône fait la même chose. |
 | **Enregistrer la disposition actuelle** | Mémorise la disposition telle qu'elle est maintenant, en remplaçant l'ancienne. |
 | **Restaurer la disposition maintenant** | Applique tout de suite la disposition enregistrée. Un double-clic sur l'icône fait la même chose. |
 | **Restaurer automatiquement** | Désactivé = pause. Pratique si vous voulez une autre disposition pendant un moment. |
@@ -85,7 +113,10 @@ disposition après avoir rebranché.
 |---|---|
 | `DisplayWarden.exe --save` | Enregistre la disposition actuelle et se ferme. |
 | `DisplayWarden.exe --restore` | Applique une fois la disposition enregistrée et se ferme (code de sortie 0 = terminé). |
-| `DisplayWarden.exe --lang de` | Démarre dans une autre langue que celle de Windows. |
+| `DisplayWarden.exe --lang de` | Démarre dans une autre langue que celle de Windows (ou que celle choisie dans la fenêtre). |
+| `DisplayWarden.exe --autostart` | Démarre dans la zone de notification sans ouvrir la fenêtre. **Démarrer avec Windows** utilise cette option. |
+| `DisplayWarden-setup.exe --quiet` | Installe sans fenêtre (code de sortie 0 = terminé). Ajoutez au besoin `--dir <dossier>`, `--no-startup`, `--no-menu`, `--desktop` ou `--lang <code>`. |
+| `uninstall.exe --uninstall --quiet` | Dans le dossier d'installation : supprime Display Warden sans fenêtre. Ajoutez `--purge` pour supprimer aussi la disposition enregistrée et le journal. |
 
 ## Sans aucun logiciel
 
@@ -114,16 +145,28 @@ Display Warden existe parce qu'aucun d'eux ne faisait les deux pour l'installati
 
 ## Confidentialité
 
-Display Warden n'envoie rien nulle part et n'établit aucune connexion réseau. Il lit la disposition des
-écrans auprès de Windows et écrit deux fichiers dans `%APPDATA%\DisplayWarden` : la disposition enregistrée
-et un journal. Ses réglages se trouvent dans le registre sous `HKEY_CURRENT_USER\Software\DisplayWarden`,
-l'entrée de démarrage automatique sous `...\CurrentVersion\Run`.
+Display Warden n'envoie rien nulle part et n'établit aucune connexion réseau, l'installateur non plus. Il lit
+la disposition des écrans auprès de Windows et écrit deux fichiers dans `%APPDATA%\DisplayWarden` : la
+disposition enregistrée et un journal. Ses réglages, y compris la langue choisie dans la fenêtre, se
+trouvent dans le registre sous `HKEY_CURRENT_USER\Software\DisplayWarden`, l'entrée de démarrage automatique
+sous `...\CurrentVersion\Run`.
+
+L'installateur place le programme et `uninstall.exe` dans `%LOCALAPPDATA%\Programs\Display Warden` (ou dans
+le dossier que vous avez choisi), les raccourcis que vous avez choisis dans votre menu Démarrer et sur votre
+Bureau, et l'entrée de **Paramètres → Applications** sous
+`HKEY_CURRENT_USER\...\CurrentVersion\Uninstall\DisplayWarden`. Tout cela appartient uniquement à votre
+compte Windows.
 
 ## Désinstallation
 
-Clic droit → désactivez **Démarrer avec Windows** → **Quitter**. Supprimez ensuite l'exe et le dossier
-`%APPDATA%\DisplayWarden`. Il ne reste que la clé de réglages mentionnée plus haut, que vous pouvez
-supprimer avec l'Éditeur du Registre.
+**Installé avec l'installateur :** Paramètres → Applications → Applications installées → Display Warden →
+**Désinstaller**. Le programme de désinstallation supprime le programme, ses raccourcis et son entrée de
+démarrage automatique ; cochez **Supprimer aussi la disposition enregistrée et le fichier journal** pour ne
+rien laisser.
+
+**Seulement l'exe :** clic droit → désactivez **Démarrer avec Windows** → **Quitter**. Supprimez ensuite
+l'exe et le dossier `%APPDATA%\DisplayWarden`. Il ne reste que la clé de réglages mentionnée plus haut, que
+vous pouvez supprimer avec l'Éditeur du Registre.
 
 ## Statistiques du projet
 

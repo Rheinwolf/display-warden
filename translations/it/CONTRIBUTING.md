@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md f89d94fe3562b865 -->
+<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
 # Contribuire
 
 <!-- languages -->
@@ -61,15 +61,19 @@ per esempio `FAQ-de.md`.
 
 ## Codice
 
-L'intero programma è C puro con l'API di Windows, senza framework e senza altre librerie:
+L'intero programma è C puro con l'API di Windows, senza framework e senza altre librerie. Le finestre sono disegnate con GDI+, che fa parte di Windows:
 
 | File | Cosa contiene |
 |---|---|
-| [`src/topology.c`](../../src/topology.c) | La disposizione come dati: confrontare, descrivere, verificare quali schermi ci sono, salvare in un file e rileggere. Nessuna chiamata a Windows, quindi testabile ovunque. |
+| [`src/topology.c`](../../src/topology.c) | La disposizione come dati: confrontare, descrivere, verificare quali schermi ci sono, salvare in un file e rileggere, e gli schermi come piccola mappa per la finestra. Nessuna chiamata a Windows, quindi testabile ovunque. |
 | [`src/display.c`](../../src/display.c) | Il dialogo con Windows: `QueryDisplayConfig`, `SetDisplayConfig`, `DisplayConfigGetDeviceInfo`. |
-| [`src/main.c`](../../src/main.c) | L'icona nell'area di notifica, il menu, gli eventi (`WM_DISPLAYCHANGE`, arrivo e rimozione di un monitor, ripresa dalla sospensione, sblocco), il log. |
-| [`src/strings.c`](../../src/strings.c) | Tutti i testi del programma, per lingua. |
+| [`src/main.c`](../../src/main.c) | L'icona nell'area di notifica, il menu, gli eventi (`WM_DISPLAYCHANGE`, arrivo e rimozione di un monitor, ripresa dalla sospensione, sblocco), il log, le impostazioni. |
+| [`src/window.c`](../../src/window.c) | La finestra di Display Warden: mostra quello che le passa `main.c` e dice a `main.c` cosa è stato cliccato. |
+| [`src/setup.c`](../../src/setup.c) | Il setup e il programma di disinstallazione (`DisplayWarden-setup.exe`, che porta dentro `DisplayWarden.exe`, vedi [`res/setup.rc`](../../res/setup.rc)). |
+| [`src/ui.c`](../../src/ui.c) | L'aspetto che le due finestre condividono: colori, caratteri, i pulsanti e gli interruttori disegnati sopra veri controlli di Windows, ridimensionamento, da destra a sinistra. |
+| [`src/strings.c`](../../src/strings.c) | Tutti i testi del programma e del setup, per lingua. |
 | [`tests/test_topology.c`](../../tests/test_topology.c) | Test per `topology.c` con disposizioni inventate. |
+| [`tests/preview.c`](../../tests/preview.c) | Disegna le due finestre in tutti i loro stati come immagini (`build/preview.exe <cartella> [scala]`), senza installare nulla. |
 
 Regole importanti:
 
@@ -83,14 +87,16 @@ Regole importanti:
 ### Compilare
 
 Con [MinGW-w64](https://www.mingw-w64.org/), su Linux (`sudo apt install gcc-mingw-w64-x86-64`) o su
-Windows in una shell MinGW64 di [MSYS2](https://www.msys2.org/) (`pacman -S mingw-w64-x86_64-gcc`):
+Windows in una shell MinGW64 di [MSYS2](https://www.msys2.org/) (`pacman -S mingw-w64-x86_64-gcc`) o con
+[WinLibs](https://winlibs.com/) (la sua cartella `bin` nel `PATH`, per esempio in Git Bash):
 
 ```sh
 sh build.sh
 ```
 
-Questo costruisce `build/DisplayWarden.exe` e `build/test_topology.exe`. Gli avvisi contano come errori. Le
-release vengono costruite allo stesso modo da GitHub Actions.
+Questo costruisce `build/DisplayWarden.exe`, poi `build/DisplayWarden-setup.exe` con quel programma dentro,
+`build/test_topology.exe` e `build/preview.exe`. Gli avvisi contano come errori. Le release vengono
+costruite allo stesso modo da GitHub Actions.
 
 ### Testare
 
@@ -100,12 +106,15 @@ Tutti i controlli, nella cartella del repository:
 python3 .github/check.py      # repository, versioni, testi, traduzioni
 sh tests/run.sh               # test della logica con AddressSanitizer (Linux o macOS)
 build/test_topology.exe       # gli stessi test su Windows, dopo build.sh
+build/preview.exe pictures    # le due finestre in tutti gli stati come file PNG, per vedere una modifica al design
 ```
 
 `check.py` finisce con «All good» oppure indica cosa è fallito. `python3 .github/check.py --fix-bars`
 riscrive le barre delle lingue quando è stata aggiunta una lingua. GitHub li esegue tutti a ogni push e a
 ogni Pull request (vedi [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), i test Windows
-su una vera macchina Windows.
+su una vera macchina Windows. Lì GitHub installa anche il setup in modo silenzioso, controlla ogni file,
+ogni valore del registro e ogni collegamento, lo disinstalla di nuovo e conserva le immagini delle
+finestre per una settimana (artefatto `pictures`).
 
 Quello che i test automatici non possono fare è spegnere e accendere schermi veri. Quindi, per una modifica
 a `display.c` o `main.c`, indica nella Pull request con quali schermi l'hai provata.
@@ -115,11 +124,11 @@ a `display.c` o `main.c`, indica nella Pull request con quali schermi l'hai prov
 Ogni commit su `main` è una nuova versione, e ogni versione riceve tutto questo automaticamente da GitHub
 Actions ([`release.yml`](../../.github/workflows/release.yml)):
 
-- **Release:** vengono eseguiti i controlli, viene costruito l'exe, vengono creati il tag `vX.Y.Z` e la
-  release con la sezione di quella versione del `CHANGELOG.md` come note, con l'exe, uno zip e i loro
+- **Release:** vengono eseguiti i controlli, vengono costruiti i programmi, vengono creati il tag `vX.Y.Z` e la
+  release con la sezione di quella versione del `CHANGELOG.md` come note, con il setup, l'exe, uno zip e i loro
   checksum SHA256. Una sezione mancante nel changelog fa fallire la release.
 - **Package:** la versione X.Y.Z del pacchetto npm `@rheinwolf/display-warden` su GitHub Packages, con il
-  sorgente di quel tag e l'exe della sua release. Le versioni mancanti vengono aggiunte, non viene mai
+  sorgente di quel tag e l'exe e il setup della sua release. Le versioni mancanti vengono aggiunte, non viene mai
   rimosso nulla.
 - **Deployment:** l'esecuzione della release è un deployment nell'ambiente `release`, collegato alla pagina
   della release, così l'elenco *Deployments* del repository mostra ogni versione.

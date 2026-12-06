@@ -21,6 +21,7 @@
 #include "strings.h"
 #include "topology.h"
 #include "version.h"
+#include "window.h"
 
 #define APP_NAME       L"Display Warden"
 #define APP_KEY        L"DisplayWarden"
@@ -33,8 +34,6 @@
 #define MAX_TRIES      3      /* attempts per hardware state, so the screen never flickers in a loop */
 #define SIG_LEN        4096
 
-enum { ID_INFO = 100, ID_SAVE, ID_RESTORE, ID_AUTO, ID_NOTIFY, ID_STARTUP, ID_LOG, ID_FOLDER, ID_EXIT };
-
 static HINSTANCE g_inst;
 static HWND g_wnd;
 static NOTIFYICONDATAW g_nid;
@@ -43,6 +42,7 @@ static HDEVNOTIFY g_devNotify;
 static wchar_t g_dir[MAX_PATH], g_layoutFile[MAX_PATH], g_logFile[MAX_PATH];
 static BOOL g_auto = TRUE, g_notify = TRUE;
 static int g_tries;
+static BOOL g_failed;          /* the last attempt did not work and the layout still differs */
 static wchar_t g_lastAvailable[SIG_LEN];
 static DwLayout g_saved;
 static BOOL g_haveSaved;
@@ -100,6 +100,32 @@ static void RegSetDword(const wchar_t *name, DWORD v)
     }
 }
 
+/* The language chosen in the window (or by the setup), as its code: "de", "zh-Hans", ... */
+static void RegGetLanguage(char *out, size_t cap)
+{
+    wchar_t v[16];
+    DWORD size = sizeof(v);
+    out[0] = 0;
+    if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\" APP_KEY, L"Language", RRF_RT_REG_SZ, NULL, v, &size) != ERROR_SUCCESS)
+        return;
+    size_t i = 0;
+    for (; i + 1 < cap && v[i] && v[i] < 128; i++) out[i] = (char)v[i];
+    out[i] = 0;
+}
+
+static void RegSetLanguage(const char *code)
+{
+    wchar_t v[16];
+    size_t i = 0;
+    for (; i < 15 && code[i]; i++) v[i] = (wchar_t)(unsigned char)code[i];
+    v[i] = 0;
+    HKEY k;
+    if (RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\" APP_KEY, 0, NULL, 0, KEY_SET_VALUE, NULL, &k, NULL) == ERROR_SUCCESS) {
+        RegSetValueExW(k, L"Language", 0, REG_SZ, (const BYTE *)v, (DWORD)((wcslen(v) + 1) * sizeof(wchar_t)));
+        RegCloseKey(k);
+    }
+}
+
 static BOOL StartupEnabled(void)
 {
     DWORD size = 0;
@@ -111,11 +137,12 @@ static void SetStartup(BOOL on)
     HKEY k;
     if (RegOpenKeyExW(HKEY_CURRENT_USER, RUN_KEY, 0, KEY_SET_VALUE, &k) != ERROR_SUCCESS) return;
     if (on) {
-        wchar_t exe[MAX_PATH], cmd[MAX_PATH + 4];
+        /* --autostart: when Windows starts it, the program goes quietly into the tray */
+        wchar_t exe[MAX_PATH], cmd[MAX_PATH + 16];
         DWORD n = GetModuleFileNameW(NULL, exe, MAX_PATH);
         if (n > 0 && n < MAX_PATH) {
-            _snwprintf(cmd, MAX_PATH + 4, L"\"%s\"", exe);
-            cmd[MAX_PATH + 3] = 0;
+            _snwprintf(cmd, MAX_PATH + 16, L"\"%s\" --autostart", exe);
+            cmd[MAX_PATH + 15] = 0;
             RegSetValueExW(k, APP_KEY, 0, REG_SZ, (const BYTE *)cmd, (DWORD)((wcslen(cmd) + 1) * sizeof(wchar_t)));
         }
     } else {
@@ -165,16 +192,102 @@ static BOOL WriteLayoutFile(const DwLayout *l)
     return ok;
 }
 
-/* ---- tray ------------------------------------------------------------------------------------- */
-static void Balloon(const wchar_t *title, const wchar_t *text, BOOL always)
+/* When the layout file was last written, in the date and time format of the user. */
+static void SavedOn(wchar_t *out, int cap)
 {
+    WIN32_FILE_ATTRIBUTE_DATA fa;
+    FILETIME local;
+    SYSTEMTIME st;
+    wchar_t date[64], time[32];
+    out[0] = 0;
+    if (!GetFileAttributesExW(g_layoutFile, GetFileExInfoStandard, &fa)) return;
+    if (!FileTimeToLocalFileTime(&fa.ftLastWriteTime, &local) || !FileTimeToSystemTime(&local, &st)) return;
+    if (!GetDateFormatW(LOCALE_USER_DEFAULT, DATE_SHORTDATE, &st, NULL, date, 64)) return;
+    if (!GetTimeFormatW(LOCALE_USER_DEFAULT, TIME_NOSECONDS, &st, NULL, time, 32)) time[0] = 0;
+    _snwprintf(out, cap, L"%s %s", date, time);
+    out[cap - 1] = 0;
+}
+
+/* ---- the window ------------------------------------------------------------------------------- */
+/* Everything the window shows, looked up fresh: what is saved, which screens are there, and whether
+ * the layout matches. */
+static void FillView(DwView *v)
+{
+    static wchar_t available[SIG_LEN], now[SIG_LEN], want[SIG_LEN];
+    memset(v, 0, sizeof(*v));
+    v->saved = g_haveSaved;
+    v->autoRestore = g_auto;
+    v->notify = g_notify;
+    v->startup = StartupEnabled();
+    v->state = DW_STATE_NONE;
+    if (!g_haveSaved) {
+        /* nothing saved yet: show what would be saved */
+        DwLayout cur;
+        if (dw_query(&cur, QDC_ONLY_ACTIVE_PATHS)) {
+            dw_describe(&cur, dw_text(S_MIRRORED), v->layout, 512);
+            v->numScreens = dw_screens(&cur, NULL, v->screens, DW_MAX_SCREENS);
+            dw_free(&cur);
+        }
+        return;
+    }
+    dw_describe(&g_saved, dw_text(S_MIRRORED), v->layout, 512);
+    SavedOn(v->savedOn, 64);
+    DwLayout all;
+    BOOL haveAll = dw_query(&all, QDC_ALL_PATHS);
+    available[0] = 0;
+    if (haveAll) {
+        dw_available(&all, available, SIG_LEN);
+        dw_free(&all);
+    }
+    v->numScreens = dw_screens(&g_saved, haveAll ? available : NULL, v->screens, DW_MAX_SCREENS);
+    if (haveAll && !dw_all_available(&g_saved, available, v->missing, 512)) {
+        v->state = DW_STATE_WAITING;
+        return;
+    }
+    DwLayout active;
+    if (!dw_query(&active, QDC_ONLY_ACTIVE_PATHS)) { v->state = DW_STATE_DIFFERS; return; }
+    dw_signature(&active, now, SIG_LEN);
+    dw_free(&active);
+    dw_signature(&g_saved, want, SIG_LEN);
+    if (wcscmp(now, want) == 0) {
+        g_failed = FALSE;
+        v->state = DW_STATE_OK;
+    } else {
+        v->state = g_failed ? DW_STATE_FAILED : DW_STATE_DIFFERS;
+    }
+}
+
+static void Refresh(void)
+{
+    if (!win_visible()) return;
+    static DwView v;
+    FillView(&v);
+    win_update(&v);
+}
+
+static void OpenWindow(void)
+{
+    static DwView v;
+    FillView(&v);
+    if (!win_open(g_inst, g_wnd, &v)) Log(L"The window could not be opened.");
+}
+
+/* ---- tray ------------------------------------------------------------------------------------- */
+/* A message: in the window while it is open, otherwise as a notification (always: even if the user
+ * turned notifications off, because they asked for it, for example with Restore now). */
+static void Notify(UiMood mood, const wchar_t *head, const wchar_t *text, BOOL always)
+{
+    if (win_visible()) {
+        win_note(mood, head, text);
+        return;
+    }
     if (!g_notify && !always) return;
     g_nid.uFlags = NIF_INFO;
-    wcsncpy(g_nid.szInfoTitle, title, 63);
+    wcsncpy(g_nid.szInfoTitle, head, 63);
     g_nid.szInfoTitle[63] = 0;
-    wcsncpy(g_nid.szInfo, text, 255);
+    wcsncpy(g_nid.szInfo, text && text[0] ? text : head, 255);
     g_nid.szInfo[255] = 0;
-    g_nid.dwInfoFlags = NIIF_INFO;
+    g_nid.dwInfoFlags = mood == UI_MOOD_BAD ? NIIF_ERROR : mood == UI_MOOD_WARN ? NIIF_WARNING : NIIF_INFO;
     Shell_NotifyIconW(NIM_MODIFY, &g_nid);
 }
 
@@ -216,6 +329,7 @@ static BOOL SaveCurrent(void)
     g_saved = l;
     g_haveSaved = TRUE;
     g_tries = 0;
+    g_failed = FALSE;
     static wchar_t sig[SIG_LEN], desc[512];
     dw_signature(&g_saved, sig, SIG_LEN);
     dw_describe(&g_saved, L"(mirrored)", desc, 512);
@@ -227,9 +341,9 @@ static BOOL SaveCurrent(void)
 
 static void Check(BOOL manual)
 {
-    static wchar_t available[SIG_LEN], missing[512], now[SIG_LEN], want[SIG_LEN], msg[768];
+    static wchar_t available[SIG_LEN], missing[512], now[SIG_LEN], want[SIG_LEN], msg[768], desc[512];
     if (!g_haveSaved) {
-        if (manual) Balloon(APP_NAME, dw_text(S_NONE_SAVED_HINT), TRUE);
+        if (manual) Notify(UI_MOOD_INFO, dw_text(S_TIP_NONE), dw_text(S_NONE_SAVED_HINT), TRUE);
         return;
     }
     if (!manual && !g_auto) return;
@@ -246,7 +360,7 @@ static void Check(BOOL manual)
         if (manual) {
             _snwprintf(msg, 768, dw_text(S_MISSING_FMT), missing);
             msg[767] = 0;
-            Balloon(APP_NAME, msg, TRUE);
+            Notify(UI_MOOD_INFO, dw_text(S_STATE_WAIT_HEAD), msg, TRUE);
         }
         return;
     }
@@ -258,7 +372,8 @@ static void Check(BOOL manual)
     dw_signature(&g_saved, want, SIG_LEN);
     if (wcscmp(now, want) == 0) {
         g_tries = 0;
-        if (manual) Balloon(APP_NAME, dw_text(S_ALREADY), TRUE);
+        g_failed = FALSE;
+        if (manual) Notify(UI_MOOD_OK, dw_text(S_STATE_OK_HEAD), dw_text(S_ALREADY), TRUE);
         return;
     }
     if (!manual && g_tries >= MAX_TRIES) return;
@@ -271,16 +386,22 @@ static void Check(BOOL manual)
     Log(L"  SetDisplayConfig: full %ld, topology %ld, retry %ld -> status %d", r.full, r.topology, r.retry, (int)r.status);
     switch (r.status) {
     case DW_APPLY_OK:
-        Balloon(APP_NAME, dw_text(S_RESTORED), manual);
+        g_failed = FALSE;
+        dw_describe(&g_saved, dw_text(S_MIRRORED), desc, 512);
+        Notify(UI_MOOD_OK, dw_text(S_RESTORED), desc, manual);
         break;
     case DW_APPLY_TOPOLOGY_ONLY:
-        Balloon(APP_NAME, dw_text(S_TOPO_ONLY), manual || g_tries >= MAX_TRIES);
+        g_failed = FALSE;
+        if (manual || g_tries >= MAX_TRIES) Notify(UI_MOOD_WARN, dw_text(S_NOTE_PARTLY), dw_text(S_TOPO_ONLY), TRUE);
         break;
     case DW_APPLY_NO_ADAPTER:
         Log(L"  A graphics card of the saved layout is not there. Save the layout again.");
         /* fall through */
     default:
-        if (manual || g_tries >= MAX_TRIES) Balloon(APP_NAME, dw_text(S_RESTORE_FAILED), TRUE);
+        if (manual || g_tries >= MAX_TRIES) {
+            g_failed = TRUE;
+            Notify(UI_MOOD_BAD, dw_text(S_STATE_FAILED_HEAD), dw_text(S_RESTORE_FAILED), TRUE);
+        }
         break;
     }
 }
@@ -298,6 +419,9 @@ static void ShowMenu(int x, int y)
     } else {
         wcsncpy(info, dw_text(S_TIP_NONE), 639);
     }
+    AppendMenuW(m, MF_STRING, ID_OPEN, dw_text(S_MENU_OPEN));
+    SetMenuDefaultItem(m, ID_OPEN, FALSE);   /* bold: what a click on the icon does */
+    AppendMenuW(m, MF_SEPARATOR, 0, NULL);
     AppendMenuW(m, MF_STRING | MF_GRAYED, ID_INFO, info);
     AppendMenuW(m, MF_SEPARATOR, 0, NULL);
     AppendMenuW(m, MF_STRING, ID_SAVE, dw_text(S_MENU_SAVE));
@@ -317,6 +441,18 @@ static void ShowMenu(int x, int y)
     DestroyMenu(m);
 }
 
+static void SetLanguage(int index)
+{
+    if (index < 0 || index >= dw_language_count) return;
+    dw_set_language(dw_languages[index].code);
+    RegSetLanguage(dw_languages[index].code);
+    ui_set_language(dw_language_code());
+    Log(L"Language: %S", dw_language_code());
+    UpdateTip();
+    win_relabel();
+    Refresh();
+}
+
 static LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
 {
     if (g_msgTaskbarCreated && msg == g_msgTaskbarCreated) { AddTray(); return 0; }   /* Explorer restarted */
@@ -324,6 +460,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
     case WM_DISPLAYCHANGE:
         Log(L"Event: display changed (%dx%d)", LOWORD(lp), HIWORD(lp));
         Kick();
+        Refresh();
         return 0;
     case WM_DEVICECHANGE:
         if (wp == DBT_DEVNODES_CHANGED || wp == DBT_DEVICEARRIVAL || wp == DBT_DEVICEREMOVECOMPLETE) Kick();
@@ -337,29 +474,41 @@ static LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
     case WM_TIMER:
         if (wp == TIMER_DEBOUNCE) KillTimer(h, TIMER_DEBOUNCE);
         Check(FALSE);
+        Refresh();
         return 0;
     case WM_TRAY:
         /* with NOTIFYICON_VERSION_4 the event is in LOWORD(lp) and the position in wp */
         switch (LOWORD(lp)) {
-        case WM_CONTEXTMENU:
-        case NIN_KEYSELECT:
+        case NIN_SELECT:          /* a click */
+        case NIN_KEYSELECT:       /* Enter or Space on the icon */
+            OpenWindow();
+            break;
+        case WM_CONTEXTMENU:      /* right click, Shift+F10, menu key */
             ShowMenu((short)LOWORD(wp), (short)HIWORD(wp));
             break;
-        case WM_LBUTTONDBLCLK:
+        case WM_LBUTTONDBLCLK:    /* as before: a double click restores at once */
             g_tries = 0;
             Check(TRUE);
+            Refresh();
             break;
         }
         return 0;
+    case WM_DW_OPEN:              /* the program was started a second time */
+        OpenWindow();
+        return 0;
+    case WM_DW_LANGUAGE:
+        SetLanguage((int)wp);
+        return 0;
     case WM_COMMAND:
         switch (LOWORD(wp)) {
+        case ID_OPEN: OpenWindow(); break;
         case ID_SAVE:
             if (SaveCurrent()) {
                 static wchar_t desc[512];
                 dw_describe(&g_saved, dw_text(S_MIRRORED), desc, 512);
-                Balloon(dw_text(S_SAVED_TITLE), desc, TRUE);
+                Notify(UI_MOOD_OK, dw_text(S_SAVED_TITLE), desc, TRUE);
             } else {
-                Balloon(APP_NAME, dw_text(S_SAVE_FAILED), TRUE);
+                Notify(UI_MOOD_BAD, dw_text(S_NOTE_NOT_SAVED), dw_text(S_SAVE_FAILED), TRUE);
             }
             break;
         case ID_RESTORE: g_tries = 0; Check(TRUE); break;
@@ -369,9 +518,18 @@ static LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
         case ID_LOG: ShellExecuteW(NULL, L"open", g_logFile, NULL, NULL, SW_SHOWNORMAL); break;
         case ID_FOLDER: ShellExecuteW(NULL, L"open", g_dir, NULL, NULL, SW_SHOWNORMAL); break;
         case ID_EXIT: DestroyWindow(h); break;
+        case ID_HIDDEN:
+            /* the first time the window goes away: say where the program is now */
+            if (!RegGetDword(L"HideHintShown", 0)) {
+                RegSetDword(L"HideHintShown", 1);
+                Notify(UI_MOOD_INFO, APP_NAME, dw_text(S_WIN_HIDDEN), TRUE);
+            }
+            break;
         }
+        Refresh();
         return 0;
     case WM_DESTROY:
+        win_destroy();
         Shell_NotifyIconW(NIM_DELETE, &g_nid);
         if (g_devNotify) UnregisterDeviceNotification(g_devNotify);
         Log(L"Stopped.");
@@ -410,10 +568,13 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, LPWSTR cmd, int show)
     SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32);
     g_inst = inst;
 
-    char lang[8] = "";
+    /* the language: --lang wins, then the one chosen in the window, then the one of Windows */
+    char lang[16] = "";
     const wchar_t *l = Arg(cmd, L"--lang ");
-    if (l) for (int i = 0; i < 7 && l[i] && l[i] != L' '; i++) lang[i] = (char)l[i];
+    if (l) for (int i = 0; i < 15 && l[i] && l[i] != L' '; i++) lang[i] = (char)l[i];
+    else RegGetLanguage(lang, sizeof(lang));
     dw_set_language(lang);
+    BOOL autostart = Arg(cmd, L"--autostart") != NULL;
 
     InitPaths();
     g_haveSaved = ReadLayoutFile(&g_saved);
@@ -429,7 +590,16 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, LPWSTR cmd, int show)
 
     HANDLE mutex = CreateMutexW(NULL, TRUE, L"Local\\" APP_KEY L"_instance");
     if (GetLastError() == ERROR_ALREADY_EXISTS) {
-        MessageBoxW(NULL, dw_text(S_RUNNING), APP_NAME, MB_ICONINFORMATION);
+        /* already running: open its window instead (from autostart: nothing to do) */
+        HWND other = FindWindowW(APP_KEY L"_window", NULL);
+        if (other) {
+            if (!autostart) {
+                AllowSetForegroundWindow(ASFW_ANY);
+                PostMessageW(other, WM_DW_OPEN, 0, 0);
+            }
+        } else if (!autostart) {
+            MessageBoxW(NULL, dw_text(S_RUNNING), APP_NAME, MB_ICONINFORMATION);
+        }
         return 0;
     }
 
@@ -467,14 +637,17 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, LPWSTR cmd, int show)
 
     AddTray();
     SetTimer(g_wnd, TIMER_POLL, POLL_MS, NULL);
-    Log(L"Started %s (language %S). Layout saved: %s, automatic: %s", DW_VERSION_W, dw_language_code(),
-        g_haveSaved ? L"yes" : L"no", g_auto ? L"on" : L"off");
+    Log(L"Started %s (language %S%s). Layout saved: %s, automatic: %s", DW_VERSION_W, dw_language_code(),
+        autostart ? L", autostart" : L"", g_haveSaved ? L"yes" : L"no", g_auto ? L"on" : L"off");
 
-    if (!g_haveSaved) Balloon(APP_NAME, dw_text(S_WELCOME), TRUE);
-    else Kick();
+    /* started by hand: show the window; started with Windows: quietly into the tray */
+    if (!autostart) OpenWindow();
+    else if (!g_haveSaved) Notify(UI_MOOD_INFO, APP_NAME, dw_text(S_WELCOME), TRUE);
+    if (g_haveSaved) Kick();
 
     MSG m;
     while (GetMessageW(&m, NULL, 0, 0) > 0) {
+        if (win_dialog_message(&m)) continue;
         TranslateMessage(&m);
         DispatchMessageW(&m);
     }

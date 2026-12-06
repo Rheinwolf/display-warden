@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md f89d94fe3562b865 -->
+<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
 # Colaborar
 
 <!-- languages -->
@@ -62,15 +62,20 @@ en inglés. Las páginas del wiki de un idioma están en `wiki/<code>/` y termin
 
 ## Código
 
-Todo el programa es C puro con la API de Windows, sin frameworks y sin otras bibliotecas:
+Todo el programa es C puro con la API de Windows, sin frameworks y sin otras bibliotecas. Las ventanas se
+dibujan con GDI+, que forma parte de Windows:
 
 | Archivo | Qué contiene |
 |---|---|
-| [`src/topology.c`](../../src/topology.c) | La distribución como datos: comparar, describir, comprobar qué pantallas están, guardar en un archivo y volver a leer. Sin llamadas a Windows, así que se puede probar en cualquier sitio. |
+| [`src/topology.c`](../../src/topology.c) | La distribución como datos: comparar, describir, comprobar qué pantallas están, guardar en un archivo y volver a leer, y las pantallas como un pequeño mapa para la ventana. Sin llamadas a Windows, así que se puede probar en cualquier sitio. |
 | [`src/display.c`](../../src/display.c) | La conversación con Windows: `QueryDisplayConfig`, `SetDisplayConfig`, `DisplayConfigGetDeviceInfo`. |
-| [`src/main.c`](../../src/main.c) | El icono de la bandeja, el menú, los eventos (`WM_DISPLAYCHANGE`, llegada y retirada de monitores, reanudación, desbloqueo), el registro. |
-| [`src/strings.c`](../../src/strings.c) | Todos los textos del programa, por idioma. |
+| [`src/main.c`](../../src/main.c) | El icono de la bandeja, el menú, los eventos (`WM_DISPLAYCHANGE`, llegada y retirada de monitores, reanudación, desbloqueo), el registro, la configuración. |
+| [`src/window.c`](../../src/window.c) | La ventana de Display Warden: muestra lo que le pasa `main.c` y le dice a `main.c` en qué se hizo clic. |
+| [`src/setup.c`](../../src/setup.c) | El instalador y desinstalador (`DisplayWarden-setup.exe`, que lleva `DisplayWarden.exe` dentro; consulta [`res/setup.rc`](../../res/setup.rc)). |
+| [`src/ui.c`](../../src/ui.c) | El aspecto que comparten las dos ventanas: colores, fuentes, los botones e interruptores dibujados sobre controles reales de Windows, escalado, de derecha a izquierda. |
+| [`src/strings.c`](../../src/strings.c) | Todos los textos del programa y del instalador, por idioma. |
 | [`tests/test_topology.c`](../../tests/test_topology.c) | Pruebas de `topology.c` con distribuciones inventadas. |
+| [`tests/preview.c`](../../tests/preview.c) | Dibuja las dos ventanas en todos sus estados como imágenes (`build/preview.exe <carpeta> [escala]`), sin instalar nada. |
 
 Reglas importantes:
 
@@ -84,14 +89,16 @@ Reglas importantes:
 ### Compilar
 
 Con [MinGW-w64](https://www.mingw-w64.org/), en Linux (`sudo apt install gcc-mingw-w64-x86-64`) o en
-Windows en una consola MinGW64 de [MSYS2](https://www.msys2.org/) (`pacman -S mingw-w64-x86_64-gcc`):
+Windows en una consola MinGW64 de [MSYS2](https://www.msys2.org/) (`pacman -S mingw-w64-x86_64-gcc`) o con
+[WinLibs](https://winlibs.com/) (su carpeta `bin` en el `PATH`, por ejemplo en Git Bash):
 
 ```sh
 sh build.sh
 ```
 
-Esto compila `build/DisplayWarden.exe` y `build/test_topology.exe`. Las advertencias cuentan como errores.
-Los releases se compilan de la misma manera con GitHub Actions.
+Esto compila `build/DisplayWarden.exe`, después `build/DisplayWarden-setup.exe` con ese programa dentro,
+`build/test_topology.exe` y `build/preview.exe`. Las advertencias cuentan como errores. Los releases se
+compilan de la misma manera con GitHub Actions.
 
 ### Pruebas
 
@@ -101,12 +108,15 @@ Todas las comprobaciones, en la carpeta del repositorio:
 python3 .github/check.py      # repository, versions, texts, translations
 sh tests/run.sh               # logic tests with AddressSanitizer (Linux or macOS)
 build/test_topology.exe       # the same tests on Windows, after build.sh
+build/preview.exe pictures    # both windows in all states as PNG files, to look at a design change
 ```
 
 `check.py` termina con «All good» o indica lo que falló. `python3 .github/check.py --fix-bars` reescribe
 las barras de idiomas cuando se añadió un idioma. GitHub ejecuta todas en cada push y pull request
 (consulta [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), las pruebas de Windows en una
-máquina Windows de verdad.
+máquina Windows de verdad. Allí GitHub también instala el instalador en silencio, comprueba cada archivo,
+valor del registro y acceso directo, lo desinstala de nuevo y guarda las imágenes de las ventanas durante una
+semana (artefacto `pictures`).
 
 Lo que las pruebas automáticas no pueden hacer es apagar y encender pantallas reales. Por eso, en un cambio
 en `display.c` o `main.c`, indica en el pull request con qué pantallas lo probaste.
@@ -116,11 +126,11 @@ en `display.c` o `main.c`, indica en el pull request con qué pantallas lo proba
 Cada commit en `main` es una versión nueva, y cada versión recibe todo esto automáticamente de GitHub
 Actions ([`release.yml`](../../.github/workflows/release.yml)):
 
-- **Release:** se ejecutan las comprobaciones, se compila el exe, se crean la etiqueta `vX.Y.Z` y el release
-  con la sección de esa versión de `CHANGELOG.md` como notas, con el exe, un zip y sus sumas de comprobación
-  SHA256. Si falta la sección del changelog, el release falla.
+- **Release:** se ejecutan las comprobaciones, se compilan los programas, se crean la etiqueta `vX.Y.Z` y el release
+  con la sección de esa versión de `CHANGELOG.md` como notas, con el instalador, el exe, un zip y sus sumas de
+  comprobación SHA256. Si falta la sección del changelog, el release falla.
 - **Package:** la versión X.Y.Z del paquete npm `@rheinwolf/display-warden` en GitHub Packages, con el código
-  fuente de esa etiqueta y el exe de su release. Las versiones que faltan allí se añaden; nunca se elimina
+  fuente de esa etiqueta y el exe y el instalador de su release. Las versiones que faltan allí se añaden; nunca se elimina
   nada.
 - **Deployment:** la ejecución del release es un deployment en el entorno `release`, enlazado a la página del
   release, así que la lista *Deployments* del repositorio muestra cada versión.

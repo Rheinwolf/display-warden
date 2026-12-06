@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md f89d94fe3562b865 -->
+<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
 # Berkontribusi
 
 <!-- languages -->
@@ -60,15 +60,20 @@ Halaman wiki suatu bahasa ada di `wiki/<code>/` dan berakhiran kode bahasanya, m
 
 ## Kode
 
-Seluruh programnya adalah C polos dengan API Windows, tanpa framework dan tanpa pustaka lain:
+Seluruh programnya adalah C polos dengan API Windows, tanpa framework dan tanpa pustaka lain. Jendelanya
+digambar dengan GDI+, yang merupakan bagian dari Windows:
 
 | File | Isinya |
 |---|---|
-| [`src/topology.c`](../../src/topology.c) | Tata letak sebagai data: membandingkan, mendeskripsikan, memeriksa layar mana yang ada, menyimpan ke file dan membacanya kembali. Tanpa panggilan Windows, sehingga bisa diuji di mana saja. |
+| [`src/topology.c`](../../src/topology.c) | Tata letak sebagai data: membandingkan, mendeskripsikan, memeriksa layar mana yang ada, menyimpan ke file dan membacanya kembali, serta layar sebagai peta kecil untuk jendela. Tanpa panggilan Windows, sehingga bisa diuji di mana saja. |
 | [`src/display.c`](../../src/display.c) | Berbicara dengan Windows: `QueryDisplayConfig`, `SetDisplayConfig`, `DisplayConfigGetDeviceInfo`. |
-| [`src/main.c`](../../src/main.c) | Ikon di area pemberitahuan, menu, peristiwa (`WM_DISPLAYCHANGE`, monitor tersambung dan terlepas, bangun dari tidur, buka kunci), log. |
-| [`src/strings.c`](../../src/strings.c) | Semua teks program, per bahasa. |
+| [`src/main.c`](../../src/main.c) | Ikon di area pemberitahuan, menu, peristiwa (`WM_DISPLAYCHANGE`, monitor tersambung dan terlepas, bangun dari tidur, buka kunci), log, pengaturan. |
+| [`src/window.c`](../../src/window.c) | Jendela Display Warden: menampilkan apa yang diberikan `main.c` dan memberi tahu `main.c` apa yang diklik. |
+| [`src/setup.c`](../../src/setup.c) | Setup dan uninstaller (`DisplayWarden-setup.exe`, yang membawa `DisplayWarden.exe` di dalamnya, lihat [`res/setup.rc`](../../res/setup.rc)). |
+| [`src/ui.c`](../../src/ui.c) | Tampilan yang dipakai bersama kedua jendela: warna, font, tombol dan sakelar gambar di atas kontrol Windows sungguhan, skala, kanan-ke-kiri. |
+| [`src/strings.c`](../../src/strings.c) | Semua teks program dan setup, per bahasa. |
 | [`tests/test_topology.c`](../../tests/test_topology.c) | Tes untuk `topology.c` dengan tata letak karangan. |
+| [`tests/preview.c`](../../tests/preview.c) | Menggambar kedua jendela dalam semua statusnya sebagai gambar (`build/preview.exe <folder> [skala]`), tanpa memasang apa pun. |
 
 Aturan yang penting:
 
@@ -82,14 +87,16 @@ Aturan yang penting:
 ### Membangun
 
 Dengan [MinGW-w64](https://www.mingw-w64.org/), di Linux (`sudo apt install gcc-mingw-w64-x86-64`) atau di
-Windows dalam shell [MSYS2](https://www.msys2.org/) MinGW64 (`pacman -S mingw-w64-x86_64-gcc`):
+Windows dalam shell [MSYS2](https://www.msys2.org/) MinGW64 (`pacman -S mingw-w64-x86_64-gcc`) atau dengan
+[WinLibs](https://winlibs.com/) (folder `bin`-nya di `PATH`, misalnya di Git Bash):
 
 ```sh
 sh build.sh
 ```
 
-Ini membangun `build/DisplayWarden.exe` dan `build/test_topology.exe`. Peringatan dihitung sebagai error.
-Rilis dibangun dengan cara yang sama oleh GitHub Actions.
+Ini membangun `build/DisplayWarden.exe`, lalu `build/DisplayWarden-setup.exe` dengan program itu di dalamnya,
+`build/test_topology.exe` dan `build/preview.exe`. Peringatan dihitung sebagai error. Rilis dibangun dengan
+cara yang sama oleh GitHub Actions.
 
 ### Menguji
 
@@ -99,12 +106,14 @@ Semua pemeriksaan, di folder repositori:
 python3 .github/check.py      # repositori, versi, teks, terjemahan
 sh tests/run.sh               # tes logika dengan AddressSanitizer (Linux atau macOS)
 build/test_topology.exe       # tes yang sama di Windows, setelah build.sh
+build/preview.exe pictures    # kedua jendela dalam semua status sebagai file PNG, untuk melihat perubahan desain
 ```
 
 `check.py` berakhir dengan "All good" atau menyebutkan apa yang gagal. `python3 .github/check.py --fix-bars`
 menulis ulang bilah bahasa saat ada bahasa yang ditambahkan. GitHub menjalankan semuanya pada setiap push
 dan pull request (lihat [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), tes Windows
-di mesin Windows sungguhan.
+di mesin Windows sungguhan. Di sana GitHub juga memasang setup secara senyap, memeriksa setiap file, nilai
+registry, dan pintasan, mencopotnya lagi, dan menyimpan gambar jendela selama seminggu (artefak `pictures`).
 
 Yang tidak bisa dilakukan tes otomatis adalah menyalakan dan mematikan layar sungguhan. Karena itu, untuk
 perubahan di `display.c` atau `main.c`, sebutkan di pull request layar apa saja yang Anda pakai untuk mencobanya.
@@ -114,11 +123,11 @@ perubahan di `display.c` atau `main.c`, sebutkan di pull request layar apa saja 
 Setiap commit di `main` adalah versi baru, dan setiap versi mendapatkan semua ini secara otomatis dari
 GitHub Actions ([`release.yml`](../../.github/workflows/release.yml)):
 
-- **Release:** pemeriksaan dijalankan, exe dibangun, tag `vX.Y.Z` dan rilis dibuat dengan bagian versi itu
-  dari `CHANGELOG.md` sebagai catatan, lengkap dengan exe, sebuah zip, dan checksum SHA256 keduanya. Bagian
-  changelog yang hilang membuat rilis gagal.
+- **Release:** pemeriksaan dijalankan, program dibangun, tag `vX.Y.Z` dan rilis dibuat dengan bagian versi
+  itu dari `CHANGELOG.md` sebagai catatan, lengkap dengan setup, exe, sebuah zip, dan checksum SHA256 semuanya.
+  Bagian changelog yang hilang membuat rilis gagal.
 - **Package:** versi X.Y.Z dari paket npm `@rheinwolf/display-warden` di GitHub Packages, dengan
-  sumber dari tag itu dan exe dari rilisnya. Versi yang belum ada di sana ditambahkan, tidak ada yang
+  sumber dari tag itu serta exe dan setup dari rilisnya. Versi yang belum ada di sana ditambahkan, tidak ada yang
   pernah dihapus.
 - **Deployment:** proses rilis adalah deployment ke lingkungan `release`, ditautkan ke halaman
   rilis, sehingga daftar *Deployments* repositori menampilkan setiap versi.

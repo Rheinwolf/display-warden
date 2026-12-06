@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 81516e1f855e91f8 -->
+<!-- translation: SECURITY.md 8e9d35b655372292 -->
 # Politique de sécurité
 
 <!-- languages -->
@@ -14,7 +14,7 @@ Seule la dernière version publiée reçoit des corrections.
 
 | Version | Prise en charge |
 |---|---|
-| 0.0.x | oui |
+| 0.1.x | oui |
 | plus anciennes | non, merci de mettre à jour |
 
 ## Signaler un problème
@@ -25,7 +25,8 @@ Security. Vous recevez une réponse dès que possible ; c'est un projet de loisi
 
 ## Ce que Display Warden fait sur votre PC
 
-C'est un seul exe qui s'exécute avec vos droits d'utilisateur normaux. Il ne demande jamais de droits d'administrateur.
+C'est un seul exe qui s'exécute avec vos droits d'utilisateur normaux. Il ne demande jamais de droits d'administrateur, et l'installateur
+non plus.
 
 - Il lit et applique la disposition des écrans avec les fonctions Windows `QueryDisplayConfig`,
   `SetDisplayConfig` et `DisplayConfigGetDeviceInfo`, les mêmes que celles des paramètres d'affichage de Windows.
@@ -35,12 +36,35 @@ C'est un seul exe qui s'exécute avec vos droits d'utilisateur normaux. Il ne de
   l'activez, une entrée de démarrage automatique sous `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`.
 - Il n'établit **aucune connexion réseau** et ne lance aucun autre programme, sauf que **Ouvrir le fichier journal**
   et **Ouvrir le dossier de données** demandent à Windows d'ouvrir le fichier ou le dossier avec votre
-  programme habituel.
+  programme habituel, et que le lien dans la fenêtre ouvre la page de ce projet dans votre navigateur.
+
+## Ce que fait l'installateur
+
+`DisplayWarden-setup.exe` embarque le programme et l'installe pour votre compte Windows uniquement :
+
+- Il copie `DisplayWarden.exe` et lui-même sous le nom `uninstall.exe` dans
+  `%LOCALAPPDATA%\Programs\Display Warden` ou dans le dossier que vous choisissez (un dossier sur un lecteur
+  avec une lettre ; les chemins réseau, `..` et les caractères bizarres sont refusés). Un Display Warden en
+  cours d'exécution est fermé d'abord, et le nouveau programme est écrit à côté de l'ancien puis prend son
+  nom, de sorte qu'une mise à jour ratée ne laisse jamais la moitié d'un programme.
+- Il écrit l'entrée de **Paramètres → Applications** sous
+  `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\DisplayWarden`, l'entrée de
+  démarrage automatique si vous le souhaitez, et les raccourcis que vous avez choisis. Rien en dehors de vos
+  propres dossiers d'utilisateur et de votre registre.
+- Le programme de désinstallation ne supprime que les fichiers que l'installateur y a mis, et l'entrée de
+  démarrage automatique seulement si elle pointe dans le dossier d'installation. Avec **Supprimer aussi la
+  disposition enregistrée et le fichier journal**, il supprime aussi `%APPDATA%\DisplayWarden` et les
+  réglages. Comme un programme en cours d'exécution ne peut pas se supprimer lui-même, un `cmd.exe` masqué
+  supprime `uninstall.exe` et le dossier vide deux secondes plus tard.
+- Il n'établit aucune connexion réseau et ne télécharge rien.
 
 ## Comment il se protège
 
 - **Pas d'injection de DLL :** les DLL de Windows ne sont chargées que depuis `System32`, jamais depuis le
-  dossier dans lequel l'exe a été téléchargé.
+  dossier dans lequel l'exe a été téléchargé. Les programmes n'importent que des DLL que Windows prend
+  toujours dans `System32` (les « DLL connues ») et les contrôles communs, que le manifeste prend dans le
+  magasin côte à côte (side-by-side) de Windows ; toute autre DLL est chargée plus tard et uniquement depuis
+  `System32`. GitHub vérifie la liste des imports des deux programmes à chaque push.
 - **La disposition enregistrée est vérifiée avant utilisation :** `layout.dat` n'est lu que si sa taille,
   sa version et la taille de ses structures sont exactement les bonnes, si chaque référence qu'il contient
   pointe vers un emplacement valide et si chaque nom a une fin. Un fichier abîmé ou glissé là par un
@@ -52,21 +76,25 @@ C'est un seul exe qui s'exécute avec vos droits d'utilisateur normaux. Il ne de
   Display Warden attend que les écrans connectés changent.
 - **Enregistrement sûr :** une nouvelle disposition est écrite dans un nouveau fichier qui prend ensuite le
   nom, de sorte qu'un plantage pendant l'enregistrement ne laisse jamais de disposition à moitié écrite.
-- **Compilation durcie :** l'exe est construit avec ASLR (aussi à haute entropie), DEP, protection de la
-  pile et `_FORTIFY_SOURCE`, les avertissements comptent comme des erreurs, et les GitHub Actions sont
-  épinglées sur des commits complets.
+- **Installation testée :** à chaque push, GitHub installe l'installateur en silence sur une vraie machine
+  Windows, vérifie chaque fichier, valeur de registre et raccourci, le désinstalle et vérifie qu'il ne reste rien.
+- **Compilation durcie :** les deux programmes sont construits avec ASLR (aussi à haute entropie), DEP,
+  protection de la pile et `_FORTIFY_SOURCE`, les avertissements comptent comme des erreurs, et les GitHub
+  Actions sont épinglées sur des commits complets.
 
-## L'exe n'est pas signé
+## Les programmes ne sont pas signés
 
-La signature de code coûte de l'argent chaque année, donc l'exe n'est pas signé et Windows SmartScreen peut
-vous avertir. Chaque version publiée indique la somme de contrôle SHA256 de l'exe et du zip, construits par
-GitHub Actions à partir du code de ce dépôt. Pour vérifier votre téléchargement, dans PowerShell :
+La signature de code coûte de l'argent chaque année, donc ni l'installateur ni l'exe ne sont signés et
+Windows SmartScreen peut vous avertir. Chaque version publiée indique les sommes de contrôle SHA256 de
+l'installateur, de l'exe et du zip, construits par GitHub Actions à partir du code de ce dépôt. Pour vérifier
+votre téléchargement, dans PowerShell :
 
 ```powershell
-Get-FileHash .\DisplayWarden.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
 ```
 
-Le résultat doit être identique à la ligne de `DisplayWarden.exe` dans la release.
+Le résultat doit être identique à la ligne de `DisplayWarden-setup.exe` dans la release (pour l'exe seul :
+`DisplayWarden.exe`).
 
 ## Ce que contient le journal
 

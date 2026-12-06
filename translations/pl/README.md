@@ -1,4 +1,4 @@
-<!-- translation: README.md b92deb6755f372ac -->
+<!-- translation: README.md 12bc7dd512d90f90 -->
 <img src="../../res/app.ico" width="64" alt="Ikona Display Warden">
 
 # Display Warden
@@ -10,10 +10,12 @@
 > [!NOTE]
 > To tłumaczenie powstało z pomocą AI. Obowiązujący jest [angielski oryginał](../../README.md).
 
-**Version 0.0.3** · licencja MIT · [Dziennik zmian](../../CHANGELOG.md) · [Bezpieczeństwo](SECURITY.md) · [Współpraca](CONTRIBUTING.md) · [Dostępność](ACCESSIBILITY.md) · [Wiki](../../wiki/pl/Home-pl.md)
+**Version 0.1.0** · licencja MIT · [Dziennik zmian](../../CHANGELOG.md) · [Bezpieczeństwo](SECURITY.md) · [Współpraca](CONTRIBUTING.md) · [Dostępność](ACCESSIBILITY.md) · [Wiki](../../wiki/pl/Home-pl.md)
 
 Mały program dla obszaru powiadomień Windows, który zapamiętuje układ twoich ekranów, razem z duplikowaniem,
 i przywraca go, gdy wyłączony wcześniej monitor lub telewizor znów się włączy.
+
+<img src="../../docs/window.png" width="480" alt="Okno Display Warden: zapisany układ jako mała mapa ekranów, stan, trzy przełączniki oraz przyciski Zapisz jeszcze raz i Przywróć teraz">
 
 > [!NOTE]
 > **Wczesna wersja.** Logika jest objęta automatycznymi testami, ale na prawdziwych zestawach sprzętu
@@ -34,16 +36,23 @@ ponownie. Jeśli chcesz, żeby Windows w ogóle niczego nie zauważył, zobacz
 
 ## Jak z tego korzystać
 
-1. Pobierz `DisplayWarden.exe` z [najnowszego wydania](https://github.com/Rheinwolf/display-warden/releases/latest)
-   i umieść go w folderze, który zostanie na miejscu, na przykład `C:\Tools`. Bez instalacji, bez .NET,
-   bez uprawnień administratora.
-2. Uruchom go. Windows SmartScreen może ostrzec, bo plik exe nie ma podpisu kodu: wybierz
-   **Więcej informacji → Uruchom mimo to**. W wydaniu podana jest suma kontrolna SHA256 pliku exe, więc możesz
+1. Pobierz `DisplayWarden-setup.exe` z [najnowszego wydania](https://github.com/Rheinwolf/display-warden/releases/latest).
+   Windows SmartScreen może ostrzec, bo program nie ma podpisu kodu: wybierz
+   **Więcej informacji → Uruchom mimo to**. W wydaniu podane są sumy kontrolne SHA256, więc możesz
    sprawdzić, że pobrany plik jest tym zbudowanym z tego repozytorium (zobacz [SECURITY.md](SECURITY.md)).
-3. W obszarze powiadomień w prawym dolnym rogu pojawi się ikona z dwoma ekranami (być może za przyciskiem **^**).
+2. Instalator pokazuje, gdzie się zainstaluje (tylko dla twojego konta Windows: bez uprawnień
+   administratora, bez .NET, bez internetu) i trzy przełączniki: **Uruchamiaj z Windows**,
+   **Skrót w menu Start** i **Skrót na pulpicie**. Kliknij **Instaluj**, potem **Uruchom Display Warden**.
+3. Otworzy się okno Display Warden, a w obszarze powiadomień w prawym dolnym rogu pojawi się ikona z dwoma
+   ekranami (być może za przyciskiem **^**).
 4. Włącz wszystkie ekrany i ustaw je w ustawieniach ekranu Windows tak, jak chcesz.
-5. Kliknij ikonę prawym przyciskiem myszy → **Zapisz bieżący układ**.
-6. Prawy przycisk → **Uruchamiaj z Windows**, jeśli tego chcesz.
+5. Kliknij w oknie **Zapisz układ**.
+
+<img src="../../docs/setup.png" width="480" alt="Instalator: folder instalacji, przełączniki Uruchamiaj z Windows, Skrót w menu Start i Skrót na pulpicie oraz przycisk Instaluj">
+
+Możesz też pominąć instalator: `DisplayWarden.exe` z tego samego wydania to sam program. Umieść go w
+folderze, który zostanie na miejscu, na przykład `C:\Tools`, i uruchom; **Uruchamiaj z Windows** jest
+wtedy przełącznikiem w oknie.
 
 Od tej chwili:
 
@@ -51,10 +60,28 @@ Od tej chwili:
 - Ekran znów się włącza: po około 3 sekundach zapisany układ jest ustawiany ponownie. Krótkie mignięcie jest normalne.
 - Coś innego się różni, gdy wszystkie ekrany są na miejscu (na przykład gra zmieniła układ): to też zostaje przywrócone.
 
+## Okno
+
+Kliknięcie ikony otwiera okno; ponowne uruchomienie Display Warden robi to samo. Okno pokazuje:
+
+- **Zapisany układ** jako małą mapę ekranów, z informacją, kiedy został zapisany, oraz przycisk
+  **Zapisz jeszcze raz**.
+- **Stan:** wszystko jak zapisano, czekanie na ekran, coś się różni, pauza albo błąd. Komunikaty takie jak
+  „Układ ekranów został przywrócony” pojawiają się tutaj, dopóki okno jest otwarte.
+- **Trzy przełączniki:** przywracaj automatycznie, pokazuj powiadomienia, uruchamiaj z Windows.
+- **Otwórz plik dziennika**, **Przywróć teraz**, menu języków (zapamiętywane na następny raz) i link do
+  tej strony.
+
+Zamknięcie okna (**×**, Esc lub Alt+F4) tylko je ukrywa: Display Warden nadal czuwa w obszarze
+powiadomień. Aby zakończyć: kliknij ikonę prawym przyciskiem myszy → **Zakończ**.
+
 ## Menu
+
+Kliknij ikonę prawym przyciskiem myszy (albo zaznacz ją klawiaturą i naciśnij Shift+F10 lub klawisz menu).
 
 | Pozycja | Co robi |
 |---|---|
+| **Otwórz Display Warden** | Otwiera okno. Kliknięcie ikony robi to samo. |
 | **Zapisz bieżący układ** | Zapamiętuje układ taki, jaki jest teraz, i zastępuje stary. |
 | **Przywróć układ teraz** | Od razu ustawia zapisany układ. Dwukrotne kliknięcie ikony robi to samo. |
 | **Przywracaj automatycznie** | Wyłączone = pauza. Przydatne, gdy chcesz przez jakiś czas mieć inny układ. |
@@ -82,7 +109,10 @@ przełożony do innego portu liczy się jako inny ekran: po przepięciu kabli za
 |---|---|
 | `DisplayWarden.exe --save` | Zapisuje bieżący układ i kończy działanie. |
 | `DisplayWarden.exe --restore` | Raz ustawia zapisany układ i kończy działanie (kod wyjścia 0 = gotowe). |
-| `DisplayWarden.exe --lang de` | Uruchamia się w innym języku niż język Windows. |
+| `DisplayWarden.exe --lang de` | Uruchamia się w innym języku niż język Windows (lub wybrany w oknie). |
+| `DisplayWarden.exe --autostart` | Uruchamia się w obszarze powiadomień bez otwierania okna. Używa tego **Uruchamiaj z Windows**. |
+| `DisplayWarden-setup.exe --quiet` | Instaluje bez okna (kod wyjścia 0 = gotowe). W razie potrzeby dodaj `--dir <folder>`, `--no-startup`, `--no-menu`, `--desktop` lub `--lang <kod>`. |
+| `uninstall.exe --uninstall --quiet` | W folderze instalacji: usuwa Display Warden bez okna. Dodaj `--purge`, aby usunąć także zapisany układ i dziennik. |
 
 ## Zupełnie bez oprogramowania
 
@@ -111,15 +141,25 @@ Display Warden powstał, bo żadne z nich nie potrafiło jednego i drugiego dla 
 
 ## Prywatność
 
-Display Warden niczego nigdzie nie wysyła i nie nawiązuje połączeń sieciowych. Odczytuje układ ekranów
-z Windows i zapisuje dwa pliki w `%APPDATA%\DisplayWarden`: zapisany układ i dziennik. Jego ustawienia
-są w rejestrze w `HKEY_CURRENT_USER\Software\DisplayWarden`, wpis autostartu w `...\CurrentVersion\Run`.
+Display Warden niczego nigdzie nie wysyła i nie nawiązuje połączeń sieciowych, instalator też nie.
+Odczytuje układ ekranów z Windows i zapisuje dwa pliki w `%APPDATA%\DisplayWarden`: zapisany układ i
+dziennik. Jego ustawienia, także język wybrany w oknie, są w rejestrze w
+`HKEY_CURRENT_USER\Software\DisplayWarden`, wpis autostartu w `...\CurrentVersion\Run`.
+
+Instalator umieszcza program i `uninstall.exe` w `%LOCALAPPDATA%\Programs\Display Warden` (lub w
+wybranym przez ciebie folderze), wybrane skróty w twoim menu Start i na pulpicie oraz wpis dla
+**Ustawienia → Aplikacje** w `HKEY_CURRENT_USER\...\CurrentVersion\Uninstall\DisplayWarden`. Wszystko
+należy tylko do twojego konta Windows.
 
 ## Usuwanie
 
-Kliknij prawym przyciskiem myszy → wyłącz **Uruchamiaj z Windows** → **Zakończ**. Potem usuń plik exe i
-folder `%APPDATA%\DisplayWarden`. Zostanie tylko klucz ustawień wspomniany wyżej, który możesz usunąć
-w Edytorze rejestru.
+**Zainstalowano instalatorem:** Ustawienia → Aplikacje → Zainstalowane aplikacje → Display Warden →
+**Odinstaluj**. Program odinstalowujący usuwa program, jego skróty i wpis autostartu; zaznacz **Usuń też
+zapisany układ i plik dziennika**, aby nic nie zostało.
+
+**Tylko plik exe:** kliknij prawym przyciskiem myszy → wyłącz **Uruchamiaj z Windows** → **Zakończ**.
+Potem usuń plik exe i folder `%APPDATA%\DisplayWarden`. Zostanie tylko klucz ustawień wspomniany wyżej,
+który możesz usunąć w Edytorze rejestru.
 
 ## Statystyki projektu
 

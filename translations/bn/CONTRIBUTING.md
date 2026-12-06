@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md f89d94fe3562b865 -->
+<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
 # অবদান রাখা
 
 <!-- languages -->
@@ -60,15 +60,20 @@ AI-এর সাহায্যে তৈরি, আর ইংরেজিই �
 
 ## কোড
 
-পুরো প্রোগ্রামটি Windows API সহ সাদামাটা C, কোনো ফ্রেমওয়ার্ক নেই, অন্য কোনো লাইব্রেরিও নেই:
+পুরো প্রোগ্রামটি Windows API সহ সাদামাটা C, কোনো ফ্রেমওয়ার্ক নেই, অন্য কোনো লাইব্রেরিও নেই। উইন্ডোগুলো GDI+ দিয়ে আঁকা হয়,
+যা Windows-এরই অংশ:
 
 | ফাইল | ভেতরে কী আছে |
 |---|---|
-| [`src/topology.c`](../../src/topology.c) | ডেটা হিসেবে লেআউট: তুলনা করা, বর্ণনা করা, কোন স্ক্রিন আছে তা যাচাই করা, ফাইলে সেভ করা ও আবার পড়া। কোনো Windows কল নেই, তাই যেকোনো জায়গায় টেস্ট করা যায়। |
+| [`src/topology.c`](../../src/topology.c) | ডেটা হিসেবে লেআউট: তুলনা করা, বর্ণনা করা, কোন স্ক্রিন আছে তা যাচাই করা, ফাইলে সেভ করা ও আবার পড়া, এবং উইন্ডোর জন্য স্ক্রিনগুলো একটি ছোট মানচিত্র হিসেবে। কোনো Windows কল নেই, তাই যেকোনো জায়গায় টেস্ট করা যায়। |
 | [`src/display.c`](../../src/display.c) | Windows-এর সঙ্গে কথা বলা: `QueryDisplayConfig`, `SetDisplayConfig`, `DisplayConfigGetDeviceInfo`। |
-| [`src/main.c`](../../src/main.c) | ট্রে আইকন, মেনু, ইভেন্ট (`WM_DISPLAYCHANGE`, মনিটর যুক্ত ও বিচ্ছিন্ন হওয়া, ঘুম থেকে জাগা, আনলক), লগ। |
-| [`src/strings.c`](../../src/strings.c) | প্রোগ্রামের সব লেখা, ভাষা অনুযায়ী। |
+| [`src/main.c`](../../src/main.c) | ট্রে আইকন, মেনু, ইভেন্ট (`WM_DISPLAYCHANGE`, মনিটর যুক্ত ও বিচ্ছিন্ন হওয়া, ঘুম থেকে জাগা, আনলক), লগ, সেটিংস। |
+| [`src/window.c`](../../src/window.c) | Display Warden উইন্ডো: `main.c` যা দেয় তা দেখায় এবং কিসে ক্লিক হয়েছে তা `main.c`-কে জানায়। |
+| [`src/setup.c`](../../src/setup.c) | সেটআপ ও আনইনস্টলার (`DisplayWarden-setup.exe`, যার ভেতরে `DisplayWarden.exe` থাকে, দেখুন [`res/setup.rc`](../../res/setup.rc))। |
+| [`src/ui.c`](../../src/ui.c) | দুটি উইন্ডোর যৌথ চেহারা: রং, ফন্ট, আসল Windows কন্ট্রোলের উপর আঁকা বোতাম ও সুইচ, স্কেলিং, ডান থেকে বামে লেখা। |
+| [`src/strings.c`](../../src/strings.c) | প্রোগ্রাম ও সেটআপের সব লেখা, ভাষা অনুযায়ী। |
 | [`tests/test_topology.c`](../../tests/test_topology.c) | বানানো লেআউট দিয়ে `topology.c`-র টেস্ট। |
+| [`tests/preview.c`](../../tests/preview.c) | কিছু ইনস্টল না করেই দুটি উইন্ডোকে সব অবস্থায় ছবি হিসেবে আঁকে (`build/preview.exe <ফোল্ডার> [স্কেল]`)। |
 
 গুরুত্বপূর্ণ নিয়ম:
 
@@ -81,14 +86,16 @@ AI-এর সাহায্যে তৈরি, আর ইংরেজিই �
 ### বিল্ড করা
 
 [MinGW-w64](https://www.mingw-w64.org/) দিয়ে, Linux-এ (`sudo apt install gcc-mingw-w64-x86-64`) অথবা
-Windows-এ [MSYS2](https://www.msys2.org/) MinGW64 শেলে (`pacman -S mingw-w64-x86_64-gcc`):
+Windows-এ [MSYS2](https://www.msys2.org/) MinGW64 শেলে (`pacman -S mingw-w64-x86_64-gcc`) অথবা
+[WinLibs](https://winlibs.com/) দিয়ে (এর `bin` ফোল্ডার `PATH`-এ, যেমন Git Bash-এ):
 
 ```sh
 sh build.sh
 ```
 
-এতে `build/DisplayWarden.exe` এবং `build/test_topology.exe` তৈরি হয়। সতর্কবার্তা ত্রুটি হিসেবে গণ্য হয়।
-রিলিজও GitHub Actions ঠিক একইভাবে বিল্ড করে।
+এতে `build/DisplayWarden.exe` তৈরি হয়, তারপর সেই প্রোগ্রাম ভেতরে নিয়ে `build/DisplayWarden-setup.exe`,
+`build/test_topology.exe` এবং `build/preview.exe`। সতর্কবার্তা ত্রুটি হিসেবে গণ্য হয়। রিলিজও GitHub Actions
+ঠিক একইভাবে বিল্ড করে।
 
 ### টেস্ট করা
 
@@ -98,11 +105,13 @@ sh build.sh
 python3 .github/check.py      # রিপোজিটরি, ভার্সন, লেখা, অনুবাদ
 sh tests/run.sh               # AddressSanitizer সহ লজিক টেস্ট (Linux বা macOS)
 build/test_topology.exe       # একই টেস্ট Windows-এ, build.sh-এর পর
+build/preview.exe pictures    # দুটি উইন্ডো সব অবস্থায় PNG ফাইল হিসেবে, ডিজাইনের পরিবর্তন দেখতে
 ```
 
 `check.py` "All good" দিয়ে শেষ হয় অথবা কী ব্যর্থ হয়েছে তা জানায়। কোনো ভাষা যোগ হলে `python3 .github/check.py --fix-bars`
 ভাষার বারগুলো নতুন করে লেখে। GitHub প্রতিটি push ও pull request-এ এগুলো সব চালায়
-(দেখুন [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), Windows টেস্ট চলে একটি আসল Windows মেশিনে।
+(দেখুন [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), Windows টেস্ট চলে একটি আসল Windows মেশিনে। সেখানে GitHub সেটআপও নীরবে ইনস্টল করে, প্রতিটি ফাইল, রেজিস্ট্রি মান ও শর্টকাট
+যাচাই করে, আবার আনইনস্টল করে, এবং উইন্ডোগুলোর ছবি এক সপ্তাহ রেখে দেয় (আর্টিফ্যাক্ট `pictures`)।
 
 স্বয়ংক্রিয় টেস্ট যা পারে না, তা হলো আসল স্ক্রিন বন্ধ ও চালু করা। তাই `display.c` বা `main.c`-তে পরিবর্তন করলে
 pull request-এ জানান আপনি কোন স্ক্রিন দিয়ে এটি চেষ্টা করেছেন।
@@ -112,10 +121,10 @@ pull request-এ জানান আপনি কোন স্ক্রিন �
 `main`-এ প্রতিটি কমিট একটি নতুন ভার্সন, আর প্রতিটি ভার্সন GitHub Actions ([`release.yml`](../../.github/workflows/release.yml))
 থেকে নিজে থেকেই এ সবকিছু পায়:
 
-- **Release:** যাচাই চলে, exe বিল্ড হয়, `vX.Y.Z` ট্যাগ ও রিলিজ তৈরি হয় যার নোট হিসেবে `CHANGELOG.md` থেকে সেই
-  ভার্সনের অংশ থাকে, সঙ্গে exe, একটি zip এবং তাদের SHA256 চেকসাম। changelog-এ অংশ না থাকলে রিলিজ ব্যর্থ হয়।
+- **Release:** যাচাই চলে, প্রোগ্রামগুলো বিল্ড হয়, `vX.Y.Z` ট্যাগ ও রিলিজ তৈরি হয় যার নোট হিসেবে `CHANGELOG.md` থেকে সেই
+  ভার্সনের অংশ থাকে, সঙ্গে সেটআপ, exe, একটি zip এবং তাদের SHA256 চেকসাম। changelog-এ অংশ না থাকলে রিলিজ ব্যর্থ হয়।
 - **Package:** GitHub Packages-এ npm প্যাকেজ `@rheinwolf/display-warden`-এর ভার্সন X.Y.Z, সেই ট্যাগের সোর্স এবং
-  তার রিলিজের exe সহ। সেখানে যে ভার্সন নেই তা যোগ করা হয়, কখনও কিছু সরানো হয় না।
+  তার রিলিজের exe ও সেটআপ সহ। সেখানে যে ভার্সন নেই তা যোগ করা হয়, কখনও কিছু সরানো হয় না।
 - **Deployment:** রিলিজ রান হলো `release` এনভায়রনমেন্টে একটি ডিপ্লয়মেন্ট, যা রিলিজ পেজের সঙ্গে যুক্ত, ফলে
   রিপোজিটরির *Deployments* তালিকায় প্রতিটি ভার্সন দেখা যায়।
 - **Project entry:** pull request প্রজেক্টের নিজস্ব *Auto-add to project* ওয়ার্কফ্লোর মাধ্যমে

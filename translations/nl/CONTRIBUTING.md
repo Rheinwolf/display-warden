@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md f89d94fe3562b865 -->
+<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
 # Meewerken
 
 <!-- languages -->
@@ -60,15 +60,19 @@ De wikipagina's van een taal staan in `wiki/<code>/` en eindigen op de code erva
 
 ## Code
 
-Het hele programma is gewone C met de Windows-API, zonder frameworks en zonder andere bibliotheken:
+Het hele programma is gewone C met de Windows-API, zonder frameworks en zonder andere bibliotheken. De vensters worden getekend met GDI+, dat bij Windows hoort:
 
 | Bestand | Wat erin staat |
 |---|---|
-| [`src/topology.c`](../../src/topology.c) | De indeling als gegevens: vergelijken, beschrijven, nagaan welke schermen er zijn, opslaan in een bestand en weer inlezen. Geen Windows-aanroepen, dus overal te testen. |
+| [`src/topology.c`](../../src/topology.c) | De indeling als gegevens: vergelijken, beschrijven, nagaan welke schermen er zijn, opslaan in een bestand en weer inlezen, en de schermen als kleine kaart voor het venster. Geen Windows-aanroepen, dus overal te testen. |
 | [`src/display.c`](../../src/display.c) | Het gesprek met Windows: `QueryDisplayConfig`, `SetDisplayConfig`, `DisplayConfigGetDeviceInfo`. |
-| [`src/main.c`](../../src/main.c) | Het pictogram in het systeemvak, het menu, de gebeurtenissen (`WM_DISPLAYCHANGE`, monitor erbij en eraf, ontwaken, ontgrendelen), het log. |
-| [`src/strings.c`](../../src/strings.c) | Alle teksten van het programma, per taal. |
+| [`src/main.c`](../../src/main.c) | Het pictogram in het systeemvak, het menu, de gebeurtenissen (`WM_DISPLAYCHANGE`, monitor erbij en eraf, ontwaken, ontgrendelen), het log, de instellingen. |
+| [`src/window.c`](../../src/window.c) | Het venster van Display Warden: toont wat `main.c` het geeft en vertelt `main.c` waarop is geklikt. |
+| [`src/setup.c`](../../src/setup.c) | De setup en het verwijderprogramma (`DisplayWarden-setup.exe`, dat `DisplayWarden.exe` in zich draagt, zie [`res/setup.rc`](../../res/setup.rc)). |
+| [`src/ui.c`](../../src/ui.c) | Het uiterlijk dat beide vensters delen: kleuren, lettertypen, de getekende knoppen en schakelaars bovenop echte Windows-besturingselementen, schaling, van rechts naar links. |
+| [`src/strings.c`](../../src/strings.c) | Alle teksten van het programma en de setup, per taal. |
 | [`tests/test_topology.c`](../../tests/test_topology.c) | Tests voor `topology.c` met verzonnen indelingen. |
+| [`tests/preview.c`](../../tests/preview.c) | Tekent beide vensters in al hun toestanden als plaatjes (`build/preview.exe <map> [schaal]`), zonder iets te installeren. |
 
 Regels die ertoe doen:
 
@@ -82,14 +86,16 @@ Regels die ertoe doen:
 ### Bouwen
 
 Met [MinGW-w64](https://www.mingw-w64.org/), op Linux (`sudo apt install gcc-mingw-w64-x86-64`) of op
-Windows in een [MSYS2](https://www.msys2.org/)-MinGW64-shell (`pacman -S mingw-w64-x86_64-gcc`):
+Windows in een [MSYS2](https://www.msys2.org/)-MinGW64-shell (`pacman -S mingw-w64-x86_64-gcc`) of met
+[WinLibs](https://winlibs.com/) (de map `bin` ervan in `PATH`, bijvoorbeeld in Git Bash):
 
 ```sh
 sh build.sh
 ```
 
-Dit bouwt `build/DisplayWarden.exe` en `build/test_topology.exe`. Waarschuwingen tellen als fouten. De
-releases worden op dezelfde manier door GitHub Actions gebouwd.
+Dit bouwt `build/DisplayWarden.exe`, daarna `build/DisplayWarden-setup.exe` met dat programma erin,
+`build/test_topology.exe` en `build/preview.exe`. Waarschuwingen tellen als fouten. De releases worden op
+dezelfde manier door GitHub Actions gebouwd.
 
 ### Testen
 
@@ -99,12 +105,15 @@ Alle controles, in de map van de repository:
 python3 .github/check.py      # repository, versies, teksten, vertalingen
 sh tests/run.sh               # logicatests met AddressSanitizer (Linux of macOS)
 build/test_topology.exe       # dezelfde tests op Windows, na build.sh
+build/preview.exe pictures    # beide vensters in alle toestanden als PNG-bestanden, om een ontwerpwijziging te bekijken
 ```
 
 `check.py` eindigt met "All good" of noemt wat is mislukt. `python3 .github/check.py --fix-bars`
 schrijft de taalbalken opnieuw als er een taal bij is gekomen. GitHub voert ze allemaal uit bij elke push
 en pull request (zie [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), de Windows-tests
-op een echte Windows-machine.
+op een echte Windows-machine. Daar installeert GitHub ook de setup op de achtergrond, controleert elk
+bestand, elke registerwaarde en elke snelkoppeling, verwijdert hem weer en bewaart de plaatjes van de
+vensters een week (artefact `pictures`).
 
 Wat de automatische tests niet kunnen, is echte schermen uit- en aanzetten. Zeg daarom bij een wijziging in
 `display.c` of `main.c` in de pull request met welke schermen je het hebt uitgeprobeerd.
@@ -114,11 +123,11 @@ Wat de automatische tests niet kunnen, is echte schermen uit- en aanzetten. Zeg 
 Elke commit op `main` is een nieuwe versie, en elke versie krijgt dit allemaal automatisch van GitHub
 Actions ([`release.yml`](../../.github/workflows/release.yml)):
 
-- **Release:** de controles draaien, de exe wordt gebouwd, de tag `vX.Y.Z` en de release worden aangemaakt
-  met het onderdeel van die versie uit `CHANGELOG.md` als notities, met de exe, een zip en hun
+- **Release:** de controles draaien, de programma's worden gebouwd, de tag `vX.Y.Z` en de release worden aangemaakt
+  met het onderdeel van die versie uit `CHANGELOG.md` als notities, met de setup, de exe, een zip en hun
   SHA256-controlesommen. Een ontbrekend changelog-onderdeel laat de release mislukken.
 - **Package:** versie X.Y.Z van het npm-pakket `@rheinwolf/display-warden` op GitHub Packages, met de
-  broncode van die tag en de exe van de bijbehorende release. Ontbrekende versies worden aangevuld, er wordt
+  broncode van die tag en de exe en de setup van de bijbehorende release. Ontbrekende versies worden aangevuld, er wordt
   nooit iets verwijderd.
 - **Deployment:** de release-run is een deployment naar de omgeving `release`, gekoppeld aan de
   releasepagina, zodat de lijst *Deployments* van de repository elke versie toont.

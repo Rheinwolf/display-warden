@@ -125,30 +125,103 @@ void dw_available(const DwLayout *l, wchar_t *out, size_t cap)
     }
 }
 
+/* Is the target of p in the available list? Whole entries only: "...#1;" must not match in "...#11;". */
+static BOOL is_available(const DwLayout *l, const DISPLAYCONFIG_PATH_INFO *p, const wchar_t *available)
+{
+    wchar_t k[DW_PATH_LEN + 20];
+    target_key(l, p, k, DW_PATH_LEN + 16);
+    wcscat(k, L";");
+    size_t klen = wcslen(k);
+    for (const wchar_t *s = available; *s; ) {
+        const wchar_t *end = wcschr(s, L';');
+        size_t len = end ? (size_t)(end - s + 1) : wcslen(s);
+        if (len == klen && wcsncmp(s, k, len) == 0) return TRUE;
+        s += len;
+    }
+    return FALSE;
+}
+
 BOOL dw_all_available(const DwLayout *saved, const wchar_t *available, wchar_t *missing, size_t cap)
 {
     BOOL ok = TRUE;
     missing[0] = 0;
     for (UINT32 i = 0; i < saved->numPaths; i++) {
         if (!ACTIVE(&saved->paths[i])) continue;
-        wchar_t k[DW_PATH_LEN + 20];
-        target_key(saved, &saved->paths[i], k, DW_PATH_LEN + 16);
-        wcscat(k, L";");
-        /* match whole entries only: "...#1;" must not match inside "...#11;" */
-        BOOL found = FALSE;
-        for (const wchar_t *s = available; *s && !found; ) {
-            const wchar_t *end = wcschr(s, L';');
-            size_t len = end ? (size_t)(end - s + 1) : wcslen(s);
-            if (len == wcslen(k) && wcsncmp(s, k, len) == 0) found = TRUE;
-            s += len;
-        }
-        if (!found) {
+        if (!is_available(saved, &saved->paths[i], available)) {
             ok = FALSE;
             if (missing[0]) append(missing, cap, L", ");
             append(missing, cap, saved->names && saved->names[i][0] ? saved->names[i] : L"?");
         }
     }
     return ok;
+}
+
+int dw_screens(const DwLayout *l, const wchar_t *available, DwScreen *out, int max)
+{
+    int n = 0;
+    BOOL *done = calloc(l->numPaths ? l->numPaths : 1, sizeof(BOOL));
+    if (!done) return 0;
+    for (UINT32 i = 0; i < l->numPaths && n < max; i++) {
+        if (done[i] || !ACTIVE(&l->paths[i])) continue;
+        DwScreen *s = &out[n++];
+        memset(s, 0, sizeof(*s));
+        s->present = TRUE;
+        UINT32 mi = l->paths[i].sourceInfo.modeInfoIdx;
+        if (mi != DISPLAYCONFIG_PATH_MODE_IDX_INVALID && mi < l->numModes &&
+            l->modes[mi].infoType == DISPLAYCONFIG_MODE_INFO_TYPE_SOURCE) {
+            const DISPLAYCONFIG_SOURCE_MODE *sm = &l->modes[mi].sourceMode;
+            s->x = sm->position.x; s->y = sm->position.y; s->w = (int)sm->width; s->h = (int)sm->height;
+        }
+        for (UINT32 j = i; j < l->numPaths; j++) {
+            if (done[j] || !ACTIVE(&l->paths[j]) || !same_source(&l->paths[i], &l->paths[j])) continue;
+            done[j] = TRUE;
+            if (s->members++) append(s->name, DW_NAME_LEN * 2, L" = ");
+            if (l->names && l->names[j][0]) append(s->name, DW_NAME_LEN * 2, l->names[j]);
+            else { wchar_t d[32]; _snwprintf(d, 32, L"#%u", l->paths[j].targetInfo.id); d[31] = 0; append(s->name, DW_NAME_LEN * 2, d); }
+            if (available && !is_available(l, &l->paths[j], available)) s->present = FALSE;
+        }
+    }
+    free(done);
+    /* a picture without a source mode (should not happen): put it to the right of the others */
+    int right = 0;
+    for (int i = 0; i < n; i++)
+        if (out[i].w > 0 && out[i].h > 0 && out[i].x + out[i].w > right) right = out[i].x + out[i].w;
+    for (int i = 0; i < n; i++)
+        if (out[i].w <= 0 || out[i].h <= 0) {
+            out[i].x = right; out[i].y = 0; out[i].w = 1920; out[i].h = 1080;
+            right += 1920;
+        }
+    for (int i = 0; i < n; i++) out[i].primary = out[i].x == 0 && out[i].y == 0;
+    return n;
+}
+
+void dw_fit(const DwScreen *s, int n, int w, int h, int gap, RECT *out)
+{
+    if (n <= 0) return;
+    long long minx = s[0].x, miny = s[0].y, maxx = (long long)s[0].x + s[0].w, maxy = (long long)s[0].y + s[0].h;
+    for (int i = 1; i < n; i++) {
+        if (s[i].x < minx) minx = s[i].x;
+        if (s[i].y < miny) miny = s[i].y;
+        if ((long long)s[i].x + s[i].w > maxx) maxx = (long long)s[i].x + s[i].w;
+        if ((long long)s[i].y + s[i].h > maxy) maxy = (long long)s[i].y + s[i].h;
+    }
+    double bw = (double)(maxx - minx), bh = (double)(maxy - miny);
+    if (bw < 1) bw = 1;
+    if (bh < 1) bh = 1;
+    double k = (double)w / bw < (double)h / bh ? (double)w / bw : (double)h / bh;
+    double ox = (w - bw * k) / 2, oy = (h - bh * k) / 2;
+    int half = gap / 2;
+    for (int i = 0; i < n; i++) {
+        RECT r;
+        r.left = (LONG)(ox + (s[i].x - minx) * k + 0.5);
+        r.top = (LONG)(oy + (s[i].y - miny) * k + 0.5);
+        r.right = (LONG)(ox + (s[i].x - minx + s[i].w) * k + 0.5);
+        r.bottom = (LONG)(oy + (s[i].y - miny + s[i].h) * k + 0.5);
+        /* the gap only where there is room for it: a tiny screen keeps at least 4 pixels */
+        if (r.right - r.left > 2 * half + 4) { r.left += half; r.right -= half; }
+        if (r.bottom - r.top > 2 * half + 4) { r.top += half; r.bottom -= half; }
+        out[i] = r;
+    }
 }
 
 static BOOL map_luid(const DwLayout *saved, const DwLayout *current, LUID *luid)

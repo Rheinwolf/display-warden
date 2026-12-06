@@ -1,4 +1,4 @@
-<!-- translation: SECURITY.md 81516e1f855e91f8 -->
+<!-- translation: SECURITY.md 8e9d35b655372292 -->
 # Polityka bezpieczeństwa
 
 <!-- languages -->
@@ -14,7 +14,7 @@ Poprawki dostaje tylko najnowsze wydanie.
 
 | Wersja | Obsługiwana |
 |---|---|
-| 0.0.x | tak |
+| 0.1.x | tak |
 | starsze | nie, zaktualizuj proszę |
 
 ## Zgłaszanie problemu
@@ -25,7 +25,7 @@ Security. Odpowiedź dostaniesz jak najszybciej; to projekt hobbystyczny, więc 
 
 ## Co Display Warden robi na twoim komputerze
 
-To jeden plik exe, który działa z twoimi zwykłymi uprawnieniami użytkownika. Nigdy nie prosi o uprawnienia administratora.
+To jeden plik exe, który działa z twoimi zwykłymi uprawnieniami użytkownika. Nigdy nie prosi o uprawnienia administratora, instalator też nie.
 
 - Odczytuje i ustawia układ ekranów funkcjami Windows `QueryDisplayConfig`,
   `SetDisplayConfig` i `DisplayConfigGetDeviceInfo`, tymi samymi, których używają ustawienia ekranu Windows.
@@ -35,12 +35,33 @@ To jeden plik exe, który działa z twoimi zwykłymi uprawnieniami użytkownika.
   wpis autostartu w `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`.
 - **Nie nawiązuje żadnych połączeń sieciowych** i nie uruchamia innych programów, poza tym, że
   **Otwórz plik dziennika** i **Otwórz folder danych** proszą Windows o otwarcie pliku lub folderu twoim
-  zwykłym programem.
+  zwykłym programem, a link w oknie otwiera w przeglądarce stronę tego projektu.
+
+## Co robi instalator
+
+`DisplayWarden-setup.exe` nosi program w sobie i instaluje go tylko dla twojego konta Windows:
+
+- Kopiuje `DisplayWarden.exe` oraz siebie jako `uninstall.exe` do `%LOCALAPPDATA%\Programs\Display Warden`
+  lub do wybranego przez ciebie folderu (folder na dysku z literą; ścieżki sieciowe, `..` i dziwne znaki
+  są odrzucane). Uruchomiony Display Warden jest najpierw zamykany, a nowy program jest zapisywany obok
+  starego i dopiero potem przejmuje jego nazwę, więc nieudana aktualizacja nigdy nie zostawia połowy
+  programu.
+- Zapisuje wpis dla **Ustawienia → Aplikacje** w
+  `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\DisplayWarden`, wpis autostartu,
+  jeśli tego chcesz, i wybrane skróty. Nic poza twoimi własnymi folderami użytkownika i rejestrem.
+- Program odinstalowujący usuwa tylko pliki, które tam umieścił instalator, a wpis autostartu tylko wtedy,
+  gdy wskazuje na folder instalacji. Z opcją **Usuń też zapisany układ i plik dziennika** usuwa także
+  `%APPDATA%\DisplayWarden` i ustawienia. Ponieważ działający program nie może usunąć sam siebie, ukryty
+  `cmd.exe` usuwa `uninstall.exe` i pusty folder dwie sekundy później.
+- Nie nawiązuje połączeń sieciowych i niczego nie pobiera.
 
 ## Jak chroni samego siebie
 
 - **Żadnego podkładania DLL:** biblioteki DLL Windows są ładowane tylko z `System32`, nigdy z folderu, do
-  którego pobrano plik exe.
+  którego pobrano plik exe. Programy importują tylko biblioteki DLL, które Windows zawsze bierze z
+  `System32` („known DLLs”), oraz common controls, które manifest bierze z magazynu side-by-side
+  Windows; każda inna biblioteka DLL jest ładowana później i tylko z `System32`. GitHub sprawdza przy
+  każdym pushu listę importów obu programów.
 - **Zapisany układ jest sprawdzany przed użyciem:** `layout.dat` jest odczytywany tylko wtedy, gdy jego
   rozmiar, wersja i rozmiary struktur dokładnie się zgadzają, każde odwołanie w nim wskazuje poprawne
   miejsce, a każda nazwa ma koniec. Uszkodzony lub podrzucony plik jest ignorowany, nigdy używany do połowy.
@@ -52,20 +73,24 @@ To jeden plik exe, który działa z twoimi zwykłymi uprawnieniami użytkownika.
   Display Warden czeka, aż zmienią się podłączone ekrany.
 - **Bezpieczny zapis:** nowy układ jest zapisywany do nowego pliku, który dopiero potem przejmuje nazwę,
   więc awaria w trakcie zapisu nigdy nie zostawia na wpół zapisanego układu.
-- **Utwardzona kompilacja:** plik exe jest budowany z ASLR (także high entropy), DEP, ochroną stosu i
+- **Przetestowana instalacja:** przy każdym pushu GitHub instaluje po cichu instalator na prawdziwej
+  maszynie z Windows, sprawdza każdy plik, każdą wartość rejestru i każdy skrót, odinstalowuje go i
+  sprawdza, że nic nie zostało.
+- **Utwardzona kompilacja:** oba programy są budowane z ASLR (także high entropy), DEP, ochroną stosu i
   `_FORTIFY_SOURCE`, ostrzeżenia traktowane są jak błędy, a GitHub Actions są przypięte do pełnych commitów.
 
-## Plik exe nie ma podpisu kodu
+## Programy nie mają podpisu kodu
 
-Podpisywanie kodu kosztuje co roku pieniądze, więc plik exe nie jest podpisany i Windows SmartScreen może
-ostrzegać. Każde wydanie podaje sumę kontrolną SHA256 pliku exe i archiwum zip, zbudowanych przez GitHub
-Actions z kodu w tym repozytorium. Aby sprawdzić swoje pobranie, w PowerShell:
+Podpisywanie kodu kosztuje co roku pieniądze, więc ani instalator, ani plik exe nie są podpisane i Windows
+SmartScreen może ostrzegać. Każde wydanie podaje sumy kontrolne SHA256 instalatora, pliku exe i archiwum
+zip, zbudowanych przez GitHub Actions z kodu w tym repozytorium. Aby sprawdzić swoje pobranie, w PowerShell:
 
 ```powershell
-Get-FileHash .\DisplayWarden.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
 ```
 
-Wynik musi być taki sam jak linijka dla `DisplayWarden.exe` w wydaniu.
+Wynik musi być taki sam jak linijka dla `DisplayWarden-setup.exe` w wydaniu (dla samego pliku exe:
+`DisplayWarden.exe`).
 
 ## Co zawiera dziennik
 

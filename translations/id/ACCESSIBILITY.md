@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md 05662709cde6a27b -->
+<!-- translation: ACCESSIBILITY.md aa57179b2ffeab7f -->
 # Aksesibilitas
 
 <!-- languages -->
@@ -13,25 +13,44 @@ didukungnya saat ini, apa saja batasannya yang sudah diketahui, dan cara melapor
 
 ## Yang sudah didukung
 
+- **Jendela dan setup bisa dipakai dengan papan ketik:** **Tab** dan **Shift + Tab** menelusuri setiap
+  tombol, sakelar, dan tautan dalam urutan tetap, **Spasi** atau **Enter** menekan atau mengalihkan,
+  **Alt** plus huruf bergaris bawah bekerja seperti di dialog Windows mana pun, dan **Esc** menutup. Bingkai
+  kuningan menunjukkan posisi Anda begitu Anda memakai papan ketik.
+- **Pembaca layar:** tombol, sakelar, dan teks di jendela dan setup adalah kontrol Windows sungguhan di
+  bawah gambarnya, sehingga Narator atau NVDA membacakan namanya, apakah sebuah sakelar hidup atau mati,
+  dan teks statusnya.
 - **Menu dan pemberitahuan bawaan Windows:** menu di area pemberitahuan dan pesannya adalah
-  kontrol standar Windows, sehingga pembaca layar seperti Narator atau NVDA membacakannya, dan semuanya mengikuti
-  ukuran teks Windows serta tema kontras. (Menu tetap terang di mode gelap, seperti banyak menu Windows
-  klasik.)
-- **Papan ketik:** setiap pilihan menu punya huruf bergaris bawah. Untuk menjangkau ikon tanpa mouse, tekan
-  **Win + B**, pilih ikon dengan tombol panah (buka ikon yang tersembunyi dengan **Enter** jika perlu) dan
-  tekan **Enter**, **Shift + F10** atau tombol menu.
-- **Teks, bukan hanya simbol:** menu menyebutkan dengan kata-kata apa yang tersimpan ("Tersimpan: Monitor = TV
-  (dicerminkan)"), dan tanda centang di samping pilihan juga dibacakan sebagai "dicentang".
+  kontrol standar Windows, sehingga pembaca layar membacakannya, dan semuanya mengikuti ukuran teks Windows
+  serta tema kontras. (Menu ikon tetap terang di mode gelap, seperti banyak menu Windows klasik.)
+- **Menjangkau ikon:** tekan **Win + B**, pilih ikon dengan tombol panah (buka ikon yang tersembunyi dengan
+  **Enter** jika perlu), lalu **Enter** membuka jendela, **Shift + F10** atau tombol menu membuka menu.
+  Setiap pilihan menu punya huruf bergaris bawah.
+- **Teks, bukan hanya warna:** status di jendela selalu punya judul berupa kata-kata ("Menunggu layar"),
+  warna lencananya hanya mengulanginya. Menu menyebutkan dengan kata-kata apa yang tersimpan ("Tersimpan:
+  Monitor = TV (dicerminkan)"), dan tanda centang juga dibacakan sebagai "dicentang".
+- **Tajam di setiap ukuran:** jendela dan setup mengikuti skala setiap monitor (100 % hingga 300 % dan
+  lebih) dan tetap tajam saat dipindahkan ke monitor dengan skala lain.
+- **Kanan-ke-kiri:** dalam bahasa Arab dan Urdu, jendela dan setup dicerminkan, seperti yang dilakukan Windows.
+- **Tanpa gerakan jika Anda tidak mau:** dengan **Efek animasi** dimatikan di pengaturan Windows
+  (Aksesibilitas → Efek visual), jendela muncul tanpa memudar.
 - **Tanpa tekanan waktu:** tidak ada yang butuh reaksi cepat. Pesan menghilang sendiri, tetapi apa yang
   dilakukan Display Warden juga ditulis ke file log.
 - **Lebih sedikit kejutan:** dengan **Tampilkan pemberitahuan** dimatikan, Display Warden bekerja diam-diam dan hanya
   bersuara jika ada yang salah.
 - **Baris perintah:** `--save` dan `--restore` bisa dipasang pada pintasan, tombol pintas, atau tombol makro,
   sehingga ikon di area pemberitahuan tidak diperlukan sama sekali.
-- **Bahasa:** program mengikuti bahasa tampilan Windows; `--lang` memilih bahasa lain.
+- **Bahasa:** program mengikuti bahasa tampilan Windows; menu bahasa di jendela atau `--lang` memilih
+  bahasa lain.
+- **Memasang tanpa jendela:** `DisplayWarden-setup.exe --quiet` memasang dengan pengaturan bawaan,
+  `uninstall.exe --uninstall --quiet` menghapusnya (lihat README).
 
 ## Batasan yang diketahui
 
+- Jendela dan setup punya warna gelapnya sendiri: keduanya **tidak** beralih ke tema kontras Windows, dan
+  teksnya membesar mengikuti skala monitor tetapi tidak mengikuti pengaturan **Ukuran teks** Windows yang
+  terpisah. Menu di area pemberitahuan dan pesannya mengikuti keduanya, dan semua yang bisa dilakukan jendela
+  juga bisa dilakukan di sana, kecuali memilih bahasa (untuk itu ada `--lang`).
 - Ikon di area pemberitahuan itu sendiri kecil dan hanya menampilkan gambar; arahkan kursor ke atasnya untuk melihat nama dan statusnya.
 - Memulihkan tata letak membuat layar menjadi hitam sesaat, seperti setiap perubahan di pengaturan
   tampilan. Ini tidak bisa dihindari; matikan **Pulihkan otomatis** jika mengganggu Anda dan gunakan

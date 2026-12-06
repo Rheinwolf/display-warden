@@ -10,7 +10,7 @@ Only the latest release gets fixes.
 
 | Version | Supported |
 |---|---|
-| 0.0.x | yes |
+| 0.1.x | yes |
 | older | no, please update |
 
 ## Reporting a problem
@@ -21,7 +21,8 @@ Security tab. You get an answer as soon as possible; this is a hobby project, so
 
 ## What Display Warden does on your PC
 
-It is one exe that runs with your normal user rights. It never asks for admin rights.
+It is one exe that runs with your normal user rights. It never asks for admin rights, and neither does
+the setup.
 
 - It reads and sets the display layout with the Windows functions `QueryDisplayConfig`,
   `SetDisplayConfig` and `DisplayConfigGetDeviceInfo`, the same ones the Windows display settings use.
@@ -30,12 +31,33 @@ It is one exe that runs with your normal user rights. It never asks for admin ri
 - It keeps its settings under `HKEY_CURRENT_USER\Software\DisplayWarden` and, only if you turn it on,
   an autostart entry under `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`.
 - It makes **no network connections** and starts no other programs, except that **Open log file** and
-  **Open data folder** ask Windows to open the file or folder with your usual program.
+  **Open data folder** ask Windows to open the file or folder with your usual program, and the link in
+  the window opens this project's page in your browser.
+
+## What the setup does
+
+`DisplayWarden-setup.exe` carries the program inside and installs it for your Windows account only:
+
+- It copies `DisplayWarden.exe` and itself as `uninstall.exe` into `%LOCALAPPDATA%\Programs\Display Warden`
+  or the folder you choose (a folder on a drive with a letter; network paths, `..` and odd characters are
+  refused). A running Display Warden is closed first, and the new program is written next to the old one
+  and then takes its name, so a failed update never leaves half a program behind.
+- It writes the entry for **Settings → Apps** under
+  `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\DisplayWarden`, the autostart
+  entry if you want it, and the shortcuts you chose. Nothing outside your own user folders and registry.
+- The uninstaller deletes only the files the setup put there, and the autostart entry only if it points
+  into the install folder. With **Also delete the saved layout and the log file** it also deletes
+  `%APPDATA%\DisplayWarden` and the settings. Because a running program cannot delete itself, a hidden
+  `cmd.exe` deletes `uninstall.exe` and the empty folder two seconds later.
+- It makes no network connections and downloads nothing.
 
 ## How it protects itself
 
 - **No DLL planting:** Windows DLLs are loaded only from `System32`, never from the folder the exe was
-  downloaded to.
+  downloaded to. The programs import only DLLs that Windows always takes from `System32` (the "known
+  DLLs") and the common controls, which the manifest takes from the Windows side-by-side store; every
+  other DLL is loaded later and from `System32` only. GitHub checks the import list of both programs on
+  every push.
 - **The saved layout is checked before use:** `layout.dat` is read only if its size, version and
   structure sizes are exactly right, every reference inside it points to a valid place, and every name
   has an end. A broken or planted file is ignored, never half used. The tests in `tests/` feed it
@@ -46,20 +68,23 @@ It is one exe that runs with your normal user rights. It never asks for admin ri
   until the connected screens change.
 - **Safe saving:** a new layout is written to a new file that then takes the name, so a crash while
   saving never leaves a half-written layout behind.
-- **Hardened build:** the exe is built with ASLR (also high entropy), DEP, stack protection and
+- **Tested installation:** on every push GitHub installs the setup quietly on a real Windows machine,
+  checks every file, registry value and shortcut, uninstalls it and checks that nothing is left.
+- **Hardened build:** both programs are built with ASLR (also high entropy), DEP, stack protection and
   `_FORTIFY_SOURCE`, warnings count as errors, and the GitHub Actions are pinned to full commits.
 
-## The exe is not code-signed
+## The programs are not code-signed
 
-Code signing costs money every year, so the exe is not signed and Windows SmartScreen may warn you.
-Every release lists the SHA256 checksum of the exe and of the zip, built by GitHub Actions from the code
-in this repository. To check your download, in PowerShell:
+Code signing costs money every year, so neither the setup nor the exe is signed and Windows SmartScreen
+may warn you. Every release lists the SHA256 checksums of the setup, the exe and the zip, built by GitHub
+Actions from the code in this repository. To check your download, in PowerShell:
 
 ```powershell
-Get-FileHash .\DisplayWarden.exe -Algorithm SHA256
+Get-FileHash .\DisplayWarden-setup.exe -Algorithm SHA256
 ```
 
-The result must be the same as the line for `DisplayWarden.exe` in the release.
+The result must be the same as the line for `DisplayWarden-setup.exe` in the release (for the exe on its
+own: `DisplayWarden.exe`).
 
 ## What the log contains
 

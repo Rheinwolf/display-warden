@@ -4,8 +4,9 @@ name: Release
 # pull request), and every version gets:
 # - a release (job release): when the version in src/version.h has no release yet, run all checks, build
 #   the exe, create the annotated tag vX.Y.Z and the GitHub release, with the notes taken from that
-#   version's section in CHANGELOG.md (a missing section fails the release). The release carries the exe,
-#   a zip with the exe and the docs, and the SHA256 checksums of both, because the exe is not code-signed.
+#   version's section in CHANGELOG.md (a missing section fails the release). The release carries the
+#   setup, the exe on its own, a zip with the exe and the docs, and the SHA256 checksums of all three,
+#   because nothing is code-signed.
 # - a deployment: the job release runs in the environment "release", linked to the release page.
 # - a package (job packages): every version missing on GitHub Packages is published as the npm package
 #   @rheinwolf/display-warden.
@@ -68,11 +69,11 @@ jobs:
           VERSION: ${{ steps.v.outputs.version }}
         run: |
           mkdir -p dist/DisplayWarden
-          cp build/DisplayWarden.exe dist/
+          cp build/DisplayWarden.exe build/DisplayWarden-setup.exe dist/
           cp build/DisplayWarden.exe README.md LICENSE CHANGELOG.md SECURITY.md dist/DisplayWarden/
           mkdir -p dist/DisplayWarden/translations && cp -r translations/* dist/DisplayWarden/translations/
           (cd dist && zip -qr "DisplayWarden-$VERSION.zip" DisplayWarden)
-          (cd dist && sha256sum DisplayWarden.exe "DisplayWarden-$VERSION.zip" > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          (cd dist && sha256sum DisplayWarden-setup.exe DisplayWarden.exe "DisplayWarden-$VERSION.zip" > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
       - name: Release notes from CHANGELOG.md
         if: steps.v.outputs.new == 'true'
@@ -109,7 +110,7 @@ jobs:
           VERSION: ${{ steps.v.outputs.version }}
         run: |
           gh release create "v$VERSION" --title "Display Warden $VERSION" --notes-file notes.md --verify-tag \
-            dist/DisplayWarden.exe "dist/DisplayWarden-$VERSION.zip" dist/SHA256SUMS.txt
+            dist/DisplayWarden-setup.exe dist/DisplayWarden.exe "dist/DisplayWarden-$VERSION.zip" dist/SHA256SUMS.txt
 
       # The wiki only exists once it has a first page (made in the browser) and, for a private
       # repository, on a paid plan. Until then this step just says so.
@@ -127,8 +128,8 @@ jobs:
 
   packages:
     # Every release tag vX.Y.Z becomes version X.Y.Z of the npm package @rheinwolf/display-warden on
-    # GitHub Packages: the files of that tag without .github, tests and wiki, the exe and SHA256SUMS.txt
-    # of its release in bin/, and a package.json made here. Versions published already are skipped and
+    # GitHub Packages: the files of that tag without .github, tests and wiki, the exe, the setup (from
+    # 0.1.0 on) and SHA256SUMS.txt of its release in bin/, and a package.json made here. Versions published already are skipped and
     # nothing is ever unpublished, so a run also adds every older release that is missing. The newest
     # version gets the npm tag latest, older ones the tag archive. The package is an archive: the exe
     # is downloaded from the release page as before.
@@ -175,6 +176,10 @@ jobs:
             mkdir -p "$dir/bin"
             git archive "$tag" -- . ':(exclude).github' ':(exclude)tests' ':(exclude)wiki' | tar -x -C "$dir"
             gh release download "$tag" --dir "$dir/bin" --pattern DisplayWarden.exe --pattern SHA256SUMS.txt
+            # releases before 0.1.0 have no setup
+            if gh release view "$tag" --json assets --jq '.assets[].name' | grep -qx DisplayWarden-setup.exe; then
+              gh release download "$tag" --dir "$dir/bin" --pattern DisplayWarden-setup.exe
+            fi
             DIR="$dir" V="$v" node -e '
               const fs = require("fs"), path = require("path")
               const pkg = {
