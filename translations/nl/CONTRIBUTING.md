@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
+<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
 # Meewerken
 
 <!-- languages -->
@@ -18,11 +18,16 @@ Houd je in issues, discussies en pull requests aan de [Gedragscode](CODE_OF_COND
 Open een [issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) met het formulier
 **Bug report** en vermeld:
 
-- de versie van Display Warden (houd de muis boven het pictogram in het systeemvak),
+- de versie van Display Warden (naast de titel in het venster, of houd de muis boven het pictogram in het systeemvak),
+- of je het met de setup hebt geïnstalleerd of `DisplayWarden.exe` los gebruikt,
 - je Windows-versie en grafische kaart,
 - je schermen en hoe ze zijn aangesloten (bijvoorbeeld "4K-monitor via DisplayPort, tv via een AV-receiver over HDMI"),
-- wat je deed, wat er gebeurde en wat je verwachtte,
-- de regels uit het logbestand (rechtsklik op het pictogram → **Logbestand openen**).
+- wat je deed, wat er gebeurde en wat je verwachtte; een screenshot helpt als iets er verkeerd uitziet,
+- de regels uit het logbestand (**Logbestand openen** in het venster, of rechtsklik op het pictogram → **Logbestand openen**).
+
+Iets wat moeilijk of onmogelijk te gebruiken is, bijvoorbeeld met het toetsenbord of een schermlezer, hoort
+in het formulier **Accessibility barrier** (barrière melden); zie [ACCESSIBILITY.md](ACCESSIBILITY.md). Alle
+formulieren mogen in je eigen taal worden ingevuld.
 
 > [!NOTE]
 > Het log bevat de namen van je schermen en de apparaatpaden van je grafische kaart, niets
@@ -106,17 +111,19 @@ python3 .github/check.py      # repository, versies, teksten, vertalingen
 sh tests/run.sh               # logicatests met AddressSanitizer (Linux of macOS)
 build/test_topology.exe       # dezelfde tests op Windows, na build.sh
 build/preview.exe pictures    # beide vensters in alle toestanden als PNG-bestanden, om een ontwerpwijziging te bekijken
+build/preview.exe --live      # de echte vensters, getekend door Windows, moeten eruitzien als die plaatjes
 ```
 
 `check.py` eindigt met "All good" of noemt wat is mislukt. `python3 .github/check.py --fix-bars`
 schrijft de taalbalken opnieuw als er een taal bij is gekomen. GitHub voert ze allemaal uit bij elke push
 en pull request (zie [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), de Windows-tests
 op een echte Windows-machine. Daar installeert GitHub ook de setup op de achtergrond, controleert elk
-bestand, elke registerwaarde en elke snelkoppeling, verwijdert hem weer en bewaart de plaatjes van de
-vensters een week (artefact `pictures`).
+bestand, elke registerwaarde en elke snelkoppeling, verwijdert hem weer, vergelijkt de echte vensters met de
+plaatjes en bewaart alle plaatjes een week (artefact `pictures`).
 
 Wat de automatische tests niet kunnen, is echte schermen uit- en aanzetten. Zeg daarom bij een wijziging in
-`display.c` of `main.c` in de pull request met welke schermen je het hebt uitgeprobeerd.
+`display.c` of `main.c` in de pull request met welke schermen je het hebt uitgeprobeerd. Doe bij een
+wijziging aan het venster of de setup alsjeblieft de controles in [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ### Versies
 

@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md aa57179b2ffeab7f -->
+<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
 # Accesibilidad
 
 <!-- languages -->
@@ -8,8 +8,30 @@
 > [!NOTE]
 > Esta traducción se hizo con ayuda de IA. El [original en inglés](../../ACCESSIBILITY.md) es el que vale.
 
-Display Warden debería poder ser usado por el mayor número posible de personas. Esta página describe qué
-admite hoy, cuáles son sus límites conocidos y cómo informar de una barrera.
+Display Warden debería poder ser usado por todo el mundo, también solo con el teclado, con un lector de
+pantalla, con un escalado alto o en un idioma de derecha a izquierda. Esta página dice qué admite hoy, dónde
+están sus límites, cómo informar de una barrera y qué ocurre después.
+
+## Nuestro compromiso
+
+- Todo lo que hace Display Warden se puede hacer solo con el teclado, y siempre ves dónde estás.
+- Cada botón, interruptor y texto tiene un nombre que los lectores de pantalla pueden leer, y cada estado se
+  dice con palabras, nunca solo con color.
+- Una barrera es un error. Las barreras que te impiden usar Display Warden se corrigen antes que las
+  funciones nuevas.
+- Quien informa de una barrera no tiene que explicar un diagnóstico ni nada personal.
+
+Como guía usamos WCAG 2.2 Level AA en lo que se aplica a un programa de escritorio. Es nuestro objetivo, no
+una declaración de conformidad comprobada.
+
+## Entornos admitidos
+
+- **Windows 10 y Windows 11**, de 64 bits. Display Warden se desarrolla y se prueba en Windows 11.
+- **Escalado** del 100 % al 300 % y más, por monitor.
+- **Lectores de pantalla:** Narrador y NVDA deberían funcionar, porque todos los controles son controles
+  estándar de Windows bajo su dibujo. Aún no se prueban con regularidad; JAWS no se prueba. Los informes
+  ayudan mucho.
+- **Idiomas:** los 16 idiomas del programa; árabe y urdu de derecha a izquierda.
 
 ## Qué hace
 
@@ -59,6 +81,37 @@ admite hoy, cuáles son sus límites conocidos y cómo informar de una barrera.
 
 ## Informar de una barrera
 
-Si algo te resulta difícil o imposible de usar, abre por favor un
-[issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) y describe lo que intentaste y qué
-tecnología de apoyo usas. Los informes de accesibilidad se tratan como errores.
+Si algo te resulta difícil o imposible de usar, abre por favor un issue con el formulario
+[Accessibility barrier](https://github.com/Rheinwolf/display-warden/issues/new?template=accessibility.yml)
+(informar de una barrera). Puedes escribir en tu propio idioma. Si puedes, cuéntanos:
+
+- qué querías hacer, qué intentaste y qué pasó,
+- qué parte: el icono de la bandeja y su menú, la ventana, el instalador o el desinstalador,
+- tu versión de Windows, tu escalado y tu tecnología de apoyo con su versión,
+- qué gravedad tiene para ti:
+  - **Critical (crítica):** no puedes usar Display Warden para su función principal (guardar o restaurar la
+    distribución, instalarlo o quitarlo).
+  - **Serious (grave):** funciona, pero solo con mucho esfuerzo o con un rodeo.
+  - **Moderate (moderada):** resulta molesta o funciona de otra manera en distintos sitios.
+  - **Minor (leve):** apenas tiene efecto.
+
+## Qué ocurre después
+
+- Recibes una respuesta en unos pocos días. Display Warden es un proyecto de aficionados, así que no pueden
+  ser horas.
+- Las barreras críticas y graves se corrigen antes que las funciones nuevas, por regla general en la
+  siguiente versión. Si eso no es posible, recibes el motivo y un rodeo (a menudo el menú de la bandeja o la
+  línea de comandos).
+- Es posible que te pidan probar la corrección antes de cerrar el issue.
+- Se te da las gracias, no se te interroga: los informes sobre barreras son experiencia, no quejas.
+
+## Para quien contribuye
+
+Antes de fusionar un cambio en la ventana o en el instalador:
+
+- una pasada solo con el teclado: se puede llegar a cada control con **Tab** en un orden razonable, el marco
+  de foco se ve y **Esc** cierra;
+- cada control tiene un texto que dice lo que hace, en todos los idiomas de [`src/strings.c`](../../src/strings.c);
+- ningún estado se muestra solo con color;
+- las imágenes se ven bien al 100 % y al 200 % (`build/preview.exe build\preview 2`), y las ventanas reales
+  se ven como las imágenes (`build/preview.exe --live`, que GitHub también ejecuta en cada push).

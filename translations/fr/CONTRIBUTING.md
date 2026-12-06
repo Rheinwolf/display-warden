@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
+<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
 # Contribuer
 
 <!-- languages -->
@@ -18,11 +18,16 @@ Merci de respecter le [Code de conduite](CODE_OF_CONDUCT.md) dans les tickets, l
 Ouvrez un [ticket](https://github.com/Rheinwolf/display-warden/issues/new/choose) (Issue) avec le formulaire
 **Bug report** et indiquez :
 
-- la version de Display Warden (survolez l'icône de la zone de notification),
+- la version de Display Warden (à côté du titre dans la fenêtre, ou survolez l'icône de la zone de notification),
+- si vous l'avez installé avec l'installateur ou si vous utilisez `DisplayWarden.exe` seul,
 - votre version de Windows et votre carte graphique,
 - vos écrans et la façon dont ils sont branchés (par exemple « moniteur 4K en DisplayPort, téléviseur via un récepteur AV en HDMI »),
-- ce que vous avez fait, ce qui s'est passé et ce que vous attendiez,
-- les lignes du fichier journal (clic droit sur l'icône → **Ouvrir le fichier journal**).
+- ce que vous avez fait, ce qui s'est passé et ce que vous attendiez ; une capture d'écran aide quand quelque chose s'affiche mal,
+- les lignes du fichier journal (**Ouvrir le fichier journal** dans la fenêtre, ou clic droit sur l'icône → **Ouvrir le fichier journal**).
+
+Ce qui est difficile ou impossible à utiliser, par exemple au clavier ou avec un lecteur d'écran, va dans le
+formulaire **Accessibility barrier** (signaler un obstacle) ; voir [ACCESSIBILITY.md](ACCESSIBILITY.md).
+Tous les formulaires peuvent être remplis dans votre propre langue.
 
 > [!NOTE]
 > Le journal contient les noms de vos écrans et les chemins de périphérique de votre carte graphique, rien
@@ -109,17 +114,19 @@ python3 .github/check.py      # dépôt, versions, textes, traductions
 sh tests/run.sh               # tests de logique avec AddressSanitizer (Linux ou macOS)
 build/test_topology.exe       # les mêmes tests sous Windows, après build.sh
 build/preview.exe pictures    # les deux fenêtres dans tous leurs états en fichiers PNG, pour voir un changement de design
+build/preview.exe --live      # les vraies fenêtres, dessinées par Windows, doivent ressembler à ces images
 ```
 
 `check.py` se termine par « All good » ou indique ce qui a échoué. `python3 .github/check.py --fix-bars`
 réécrit les barres de langues quand une langue a été ajoutée. GitHub les exécute toutes à chaque push et à
 chaque Pull request (voir [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), les tests
 Windows sur une vraie machine Windows. GitHub y installe aussi l'installateur en silence, vérifie chaque
-fichier, valeur de registre et raccourci, le désinstalle de nouveau et garde les images des fenêtres pendant
+fichier, valeur de registre et raccourci, le désinstalle de nouveau, compare les vraies fenêtres avec les images et garde toutes les images pendant
 une semaine (artefact `pictures`).
 
 Ce que les tests automatiques ne peuvent pas faire, c'est éteindre et rallumer de vrais écrans. Pour une
-modification dans `display.c` ou `main.c`, indiquez donc dans la Pull request avec quels écrans vous l'avez essayée.
+modification dans `display.c` ou `main.c`, indiquez donc dans la Pull request avec quels écrans vous l'avez essayée. Pour une modification de la fenêtre ou de l'installateur, faites
+s'il vous plaît les vérifications de [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ### Versions
 

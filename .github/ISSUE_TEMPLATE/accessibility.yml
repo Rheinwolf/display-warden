@@ -1,0 +1,60 @@
+name: Accessibility barrier
+description: Something is hard or impossible to use, for example with the keyboard, a screen reader, high scaling or a contrast theme
+labels: [accessibility]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for telling us. You don't have to explain a diagnosis or anything else personal. What happens next is in [ACCESSIBILITY.md](https://github.com/Rheinwolf/display-warden/blob/main/ACCESSIBILITY.md#what-happens-then).\n\n**You can write in your own language.** \u4f60\u53ef\u4ee5\u7528\u81ea\u5df1\u7684\u8bed\u8a00\u4e66\u5199\u3002 \u00b7 \u0906\u092a \u0905\u092a\u0928\u0940 \u092d\u093e\u0937\u093e \u092e\u0947\u0902 \u0932\u093f\u0916 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964 \u00b7 Puedes escribir en tu idioma. \u00b7 \u064a\u0645\u0643\u0646\u0643 \u0627\u0644\u0643\u062a\u0627\u0628\u0629 \u0628\u0644\u063a\u062a\u0643. \u00b7 Vous pouvez \u00e9crire dans votre langue. \u00b7 \u0986\u09aa\u09a8\u09bf \u09a8\u09bf\u099c\u09c7\u09b0 \u09ad\u09be\u09b7\u09be\u09af\u09bc \u09b2\u09bf\u0996\u09a4\u09c7 \u09aa\u09be\u09b0\u09c7\u09a8\u0964 \u00b7 Voc\u00ea pode escrever no seu idioma. \u00b7 \u041c\u043e\u0436\u043d\u043e \u043f\u0438\u0441\u0430\u0442\u044c \u043d\u0430 \u0441\u0432\u043e\u0451\u043c \u044f\u0437\u044b\u043a\u0435. \u00b7 Anda boleh menulis dalam bahasa Anda sendiri. \u00b7 \u0622\u067e \u0627\u067e\u0646\u06cc \u0632\u0628\u0627\u0646 \u0645\u06cc\u06ba \u0644\u06a9\u06be \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4 \u00b7 Du kannst in deiner Sprache schreiben. \u00b7 \u3054\u81ea\u5206\u306e\u8a00\u8a9e\u3067\u66f8\u3044\u3066\u304b\u307e\u3044\u307e\u305b\u3093\u3002 \u00b7 Puoi scrivere nella tua lingua. \u00b7 Mo\u017cesz pisa\u0107 w swoim j\u0119zyku. \u00b7 Je mag in je eigen taal schrijven."
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you want to do, and what happened?
+      placeholder: |
+        I wanted to turn on "Start with Windows" in the window with the keyboard.
+        Tab never reaches the switch.
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      multiple: true
+      options:
+        - Saving or restoring the layout
+        - The window
+        - The tray icon or its menu
+        - The setup or the uninstaller
+        - The documentation
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: assistive
+    attributes:
+      label: Assistive technology and settings
+      description: Everything that matters, with versions if you know them.
+      placeholder: "NVDA 2025.3, keyboard only, 200 % scaling, a contrast theme, Animation effects off"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and Display Warden version
+      placeholder: "Windows 11 24H2, Display Warden x.y.z"
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: How serious is it for you?
+      options:
+        - "Critical: I can't use Display Warden for its main job (saving or restoring the layout, installing or removing it)"
+        - "Serious: it works, but only with a lot of effort or a workaround"
+        - "Moderate: it is annoying or works differently in different places"
+        - "Minor: it has little effect"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Do you have an idea how it could work better?

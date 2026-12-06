@@ -10,7 +10,7 @@
 > [!NOTE]
 > Esta tradução foi feita com ajuda de IA. O [original em inglês](../../README.md) é o que vale.
 
-**Version 0.1.1** · Licença MIT · [Changelog](../../CHANGELOG.md) · [Segurança](SECURITY.md) · [Contribuindo](CONTRIBUTING.md) · [Acessibilidade](ACCESSIBILITY.md) · [Wiki](../../wiki/pt/Home-pt.md)
+**Version 0.1.2** · Licença MIT · [Changelog](../../CHANGELOG.md) · [Segurança](SECURITY.md) · [Contribuindo](CONTRIBUTING.md) · [Acessibilidade](ACCESSIBILITY.md) · [Wiki](../../wiki/pt/Home-pt.md)
 
 Um pequeno programa da área de notificação do Windows que lembra o layout das suas telas, espelhamento
 incluído, e o coloca de volta quando um monitor ou uma TV que estava desligado volta a ser ligado.

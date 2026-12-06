@@ -10,7 +10,7 @@
 > [!NOTE]
 > Terjemahan ini dibuat dengan bantuan AI. [Versi asli bahasa Inggris](../../README.md) adalah acuan yang berlaku.
 
-**Version 0.1.1** · Lisensi MIT · [Changelog](../../CHANGELOG.md) · [Keamanan](SECURITY.md) · [Berkontribusi](CONTRIBUTING.md) · [Aksesibilitas](ACCESSIBILITY.md) · [Wiki](../../wiki/id/Home-id.md)
+**Version 0.1.2** · Lisensi MIT · [Changelog](../../CHANGELOG.md) · [Keamanan](SECURITY.md) · [Berkontribusi](CONTRIBUTING.md) · [Aksesibilitas](ACCESSIBILITY.md) · [Wiki](../../wiki/id/Home-id.md)
 
 Program kecil di area pemberitahuan Windows yang mengingat tata letak layar Anda, termasuk pencerminan,
 dan mengembalikannya saat monitor atau TV yang tadi dimatikan menyala lagi.

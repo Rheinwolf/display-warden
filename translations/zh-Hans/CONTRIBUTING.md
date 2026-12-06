@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
+<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
 # 参与贡献
 
 <!-- languages -->
@@ -16,11 +16,14 @@
 
 用 **Bug report** 表单提交一个 [Issue](https://github.com/Rheinwolf/display-warden/issues/new/choose)，并写明：
 
-- Display Warden 的版本（把鼠标悬停在托盘图标上），
+- Display Warden 的版本（在窗口标题旁边，或把鼠标悬停在托盘图标上），
+- 你是用安装程序安装的，还是单独使用 `DisplayWarden.exe`，
 - 你的 Windows 版本和显卡，
 - 你的屏幕以及它们是怎么连接的（例如“4K 显示器通过 DisplayPort，电视通过 AV 功放用 HDMI 连接”），
-- 你做了什么、发生了什么、你原本期望什么，
-- 日志文件中的相关行（右键单击图标 → **打开日志文件**）。
+- 你做了什么、发生了什么、你原本期望什么；如果显示不对，附上截图会有帮助，
+- 日志文件中的相关行（窗口中的 **打开日志文件**，或右键单击图标 → **打开日志文件**）。
+
+如果有什么东西很难用或根本用不了，例如用键盘或屏幕阅读器时，请用 **Accessibility barrier**（报告障碍）表单提交，见 [ACCESSIBILITY.md](ACCESSIBILITY.md)。所有表单都可以用你自己的语言填写。
 
 > [!NOTE]
 > 日志中包含你的屏幕名称和显卡的设备路径，没有任何个人信息。不过在发布之前，还是请你先看一眼。
@@ -88,11 +91,12 @@ python3 .github/check.py      # repository, versions, texts, translations
 sh tests/run.sh               # logic tests with AddressSanitizer (Linux or macOS)
 build/test_topology.exe       # the same tests on Windows, after build.sh
 build/preview.exe pictures    # both windows in all states as PNG files, to look at a design change
+build/preview.exe --live      # the real windows, painted by Windows, must look like those pictures
 ```
 
-`check.py` 以“All good”结束，或者指出哪里失败了。`python3 .github/check.py --fix-bars` 会在新增语言时重写语言栏。GitHub 在每次推送和 Pull request 时都会运行所有这些检查（见 [`.github/workflows/check.yml`](../../.github/workflows/check.yml)），其中 Windows 测试运行在真正的 Windows 机器上。在那里 GitHub 还会静默安装安装程序，检查每个文件、注册表值和快捷方式，再把它卸载，并把窗口的图片保留一周（构件 `pictures`）。
+`check.py` 以“All good”结束，或者指出哪里失败了。`python3 .github/check.py --fix-bars` 会在新增语言时重写语言栏。GitHub 在每次推送和 Pull request 时都会运行所有这些检查（见 [`.github/workflows/check.yml`](../../.github/workflows/check.yml)），其中 Windows 测试运行在真正的 Windows 机器上。在那里 GitHub 还会静默安装安装程序，检查每个文件、注册表值和快捷方式，再把它卸载，把真实的窗口与图片做比较，并把所有图片保留一周（构件 `pictures`）。
 
-自动测试做不到的，是真正地把屏幕关掉再打开。所以如果你改动了 `display.c` 或 `main.c`，请在 Pull request 中说明你用哪些屏幕试过。
+自动测试做不到的，是真正地把屏幕关掉再打开。所以如果你改动了 `display.c` 或 `main.c`，请在 Pull request 中说明你用哪些屏幕试过。如果你改动了窗口或安装程序，请完成 [ACCESSIBILITY.md](ACCESSIBILITY.md) 中的检查。
 
 ### 版本
 

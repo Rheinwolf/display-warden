@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md aa57179b2ffeab7f -->
+<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
 # Toegankelijkheid
 
 <!-- languages -->
@@ -8,8 +8,30 @@
 > [!NOTE]
 > Deze vertaling is met behulp van AI gemaakt. Het [Engelse origineel](../../ACCESSIBILITY.md) is leidend.
 
-Display Warden moet door zo veel mogelijk mensen te gebruiken zijn. Deze pagina beschrijft wat het nu
-ondersteunt, wat de bekende beperkingen zijn en hoe je een barrière meldt.
+Display Warden moet door iedereen te gebruiken zijn, ook met alleen het toetsenbord, met een schermlezer,
+bij hoge schaling of in een taal die van rechts naar links wordt geschreven. Deze pagina zegt wat het nu
+ondersteunt, waar de beperkingen liggen, hoe je een barrière meldt en wat er dan gebeurt.
+
+## Onze belofte
+
+- Alles wat Display Warden doet, kan met alleen het toetsenbord, en je ziet altijd waar je bent.
+- Elke knop, schakelaar en tekst heeft een naam die schermlezers kunnen voorlezen, en elke status wordt in
+  woorden gezegd, nooit alleen met kleur.
+- Een barrière is een bug. Barrières die je beletten Display Warden te gebruiken, worden opgelost vóór
+  nieuwe functies.
+- Wie een barrière meldt, hoeft geen diagnose of iets anders persoonlijks uit te leggen.
+
+Als richtlijn gebruiken we WCAG 2.2 Level AA, voor zover dat voor een desktopprogramma geldt. Dat is ons
+doel, geen gecontroleerde verklaring van conformiteit.
+
+## Ondersteunde omgevingen
+
+- **Windows 10 en Windows 11**, 64-bits. Display Warden wordt ontwikkeld en getest op Windows 11.
+- **Schaling** van 100 % tot 300 % en meer, per beeldscherm.
+- **Schermlezers:** Verteller en NVDA zouden moeten werken, omdat alle besturingselementen onder hun
+  tekening standaard Windows-besturingselementen zijn. Ze worden nog niet regelmatig getest; JAWS wordt
+  niet getest. Meldingen helpen enorm.
+- **Talen:** alle 16 talen van het programma; Arabisch en Urdu van rechts naar links.
 
 ## Wat het doet
 
@@ -59,6 +81,37 @@ ondersteunt, wat de bekende beperkingen zijn en hoe je een barrière meldt.
 
 ## Een barrière melden
 
-Als iets voor jou moeilijk of onmogelijk te gebruiken is, open dan een
-[issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) en beschrijf wat je hebt geprobeerd en
-welke hulptechnologie je gebruikt. Meldingen over toegankelijkheid worden behandeld als fouten.
+Als iets voor jou moeilijk of onmogelijk te gebruiken is, open dan een issue met het formulier
+[Accessibility barrier](https://github.com/Rheinwolf/display-warden/issues/new?template=accessibility.yml)
+(barrière melden). Je mag in je eigen taal schrijven. Vertel ons als je kunt:
+
+- wat je wilde doen, wat je hebt geprobeerd en wat er gebeurde,
+- welk onderdeel: het pictogram in het systeemvak en zijn menu, het venster, de setup of het
+  verwijderprogramma,
+- je Windows-versie, je schaling en je hulptechnologie met haar versie,
+- hoe ernstig het voor je is:
+  - **Critical (kritiek):** je kunt Display Warden niet gebruiken voor zijn hoofdtaak (de indeling opslaan
+    of herstellen, het installeren of verwijderen).
+  - **Serious (ernstig):** het werkt, maar alleen met veel moeite of een omweg.
+  - **Moderate (matig):** het is vervelend of werkt op verschillende plekken anders.
+  - **Minor (klein):** het heeft weinig effect.
+
+## Wat er dan gebeurt
+
+- Je krijgt binnen een paar dagen antwoord. Display Warden is een hobbyproject, dus het kunnen geen uren
+  zijn.
+- Kritieke en ernstige barrières worden vóór nieuwe functies opgelost, in de regel in de volgende versie.
+  Lukt dat niet, dan krijg je de reden en een omweg (vaak het menu van het pictogram of de opdrachtregel).
+- Je wordt misschien gevraagd de oplossing uit te proberen voordat het issue wordt gesloten.
+- Je wordt bedankt, niet ondervraagd: meldingen over barrières zijn expertise, geen klachten.
+
+## Voor bijdragers
+
+Voordat een wijziging aan het venster of de setup wordt samengevoegd:
+
+- één ronde met alleen het toetsenbord: elk besturingselement is met **Tab** in een zinnige volgorde te
+  bereiken, het focuskader is zichtbaar, **Esc** sluit;
+- elk besturingselement heeft een tekst die zegt wat het doet, in alle talen van [`src/strings.c`](../../src/strings.c);
+- geen enkele status wordt alleen met kleur getoond;
+- de plaatjes zien er goed uit bij 100 % en bij 200 % (`build/preview.exe build\preview 2`), en de echte
+  vensters zien eruit als de plaatjes (`build/preview.exe --live`, ook door GitHub uitgevoerd bij elke push).

@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md aa57179b2ffeab7f -->
+<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
 # Accessibilité
 
 <!-- languages -->
@@ -8,8 +8,30 @@
 > [!NOTE]
 > Cette traduction a été réalisée avec l'aide de l'IA. L'[original anglais](../../ACCESSIBILITY.md) fait foi.
 
-Display Warden doit pouvoir être utilisé par le plus grand nombre de personnes possible. Cette page décrit
-ce qu'il prend en charge aujourd'hui, quelles sont ses limites connues et comment signaler un obstacle.
+Display Warden doit pouvoir être utilisé par tout le monde, aussi au clavier seul, avec un lecteur d'écran,
+avec une mise à l'échelle élevée ou dans une langue qui s'écrit de droite à gauche. Cette page dit ce qu'il
+prend en charge aujourd'hui, où sont ses limites, comment signaler un obstacle et ce qui se passe ensuite.
+
+## Notre engagement
+
+- Tout ce que fait Display Warden peut se faire au clavier seul, et vous voyez toujours où vous êtes.
+- Chaque bouton, interrupteur et texte a un nom que les lecteurs d'écran peuvent lire, et chaque état est dit
+  avec des mots, jamais seulement par la couleur.
+- Un obstacle est un bogue. Les obstacles qui vous empêchent d'utiliser Display Warden sont corrigés avant
+  les nouvelles fonctions.
+- Qui signale un obstacle n'a pas à expliquer un diagnostic ni quoi que ce soit de personnel.
+
+Comme guide, nous utilisons WCAG 2.2 Level AA dans ce qui s'applique à un programme de bureau. C'est notre
+objectif, pas une déclaration de conformité vérifiée.
+
+## Environnements pris en charge
+
+- **Windows 10 et Windows 11**, en 64 bits. Display Warden est développé et testé sous Windows 11.
+- **Mise à l'échelle** de 100 % à 300 % et plus, par moniteur.
+- **Lecteurs d'écran :** le Narrateur et NVDA devraient fonctionner, car tous les contrôles sont des
+  contrôles Windows standard sous leur dessin. Ils ne sont pas encore testés régulièrement ; JAWS n'est pas
+  testé. Les retours aident beaucoup.
+- **Langues :** les 16 langues du programme ; arabe et ourdou de droite à gauche.
 
 ## Ce qu'il fait
 
@@ -60,6 +82,37 @@ ce qu'il prend en charge aujourd'hui, quelles sont ses limites connues et commen
 
 ## Signaler un obstacle
 
-Si quelque chose est difficile ou impossible à utiliser pour vous, ouvrez s'il vous plaît un
-[ticket](https://github.com/Rheinwolf/display-warden/issues/new/choose) et décrivez ce que vous avez essayé
-et quelle technologie d'assistance vous utilisez. Les signalements d'accessibilité sont traités comme des bogues.
+Si quelque chose est difficile ou impossible à utiliser pour vous, ouvrez s'il vous plaît un ticket avec le
+formulaire [Accessibility barrier](https://github.com/Rheinwolf/display-warden/issues/new?template=accessibility.yml)
+(signaler un obstacle). Vous pouvez écrire dans votre propre langue. Si vous le pouvez, dites-nous :
+
+- ce que vous vouliez faire, ce que vous avez essayé et ce qui s'est passé,
+- quelle partie : l'icône de la zone de notification et son menu, la fenêtre, l'installateur ou le désinstallateur,
+- votre version de Windows, votre mise à l'échelle et votre technologie d'assistance avec sa version,
+- la gravité pour vous :
+  - **Critical (critique) :** vous ne pouvez pas utiliser Display Warden pour sa tâche principale
+    (enregistrer ou restaurer la disposition, l'installer ou le supprimer).
+  - **Serious (grave) :** cela fonctionne, mais seulement avec beaucoup d'efforts ou une solution de contournement.
+  - **Moderate (modérée) :** c'est gênant ou cela fonctionne différemment selon les endroits.
+  - **Minor (mineure) :** l'effet est faible.
+
+## Que se passe-t-il ensuite
+
+- Vous recevez une réponse en quelques jours. Display Warden est un projet de loisir, ce ne peut donc pas être
+  une question d'heures.
+- Les obstacles critiques et graves sont corrigés avant les nouvelles fonctions, en règle générale dans la
+  version suivante. Si ce n'est pas possible, vous recevez la raison et une solution de contournement (souvent
+  le menu de la zone de notification ou la ligne de commande).
+- On peut vous demander d'essayer la correction avant la fermeture du ticket.
+- On vous remercie, on ne vous interroge pas : les signalements d'obstacles sont de l'expertise, pas des plaintes.
+
+## Pour les contributeurs
+
+Avant qu'une modification de la fenêtre ou de l'installateur soit fusionnée :
+
+- un passage au clavier seul : chaque contrôle est accessible avec **Tab** dans un ordre sensé, le cadre de
+  focus est visible, **Échap** ferme ;
+- chaque contrôle a un texte qui dit ce qu'il fait, dans toutes les langues de [`src/strings.c`](../../src/strings.c) ;
+- aucun état n'est montré uniquement par la couleur ;
+- les images sont correctes à 100 % et à 200 % (`build/preview.exe build\preview 2`), et les vraies fenêtres
+  ressemblent aux images (`build/preview.exe --live`, aussi exécuté par GitHub à chaque push).

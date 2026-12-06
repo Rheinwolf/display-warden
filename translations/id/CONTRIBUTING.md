@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
+<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
 # Berkontribusi
 
 <!-- languages -->
@@ -18,11 +18,16 @@ Mohon patuhi [Kode Etik](CODE_OF_CONDUCT.md) di issue, diskusi, dan pull request
 Buka [issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) dengan formulir
 **Bug report** dan sertakan:
 
-- versi Display Warden (arahkan kursor ke ikon di area pemberitahuan),
+- versi Display Warden (di sebelah judul di jendela, atau arahkan kursor ke ikon di area pemberitahuan),
+- apakah Anda memasangnya dengan setup atau memakai `DisplayWarden.exe` secara terpisah,
 - versi Windows dan kartu grafis Anda,
 - layar Anda dan cara menyambungkannya (misalnya "monitor 4K lewat DisplayPort, TV lewat receiver AV dengan HDMI"),
-- apa yang Anda lakukan, apa yang terjadi, dan apa yang Anda harapkan,
-- baris-baris dari file log (klik kanan ikon → **Buka file log**).
+- apa yang Anda lakukan, apa yang terjadi, dan apa yang Anda harapkan; tangkapan layar membantu bila ada yang tampak salah,
+- baris-baris dari file log (**Buka file log** di jendela, atau klik kanan ikon → **Buka file log**).
+
+Sesuatu yang sulit atau tidak mungkin digunakan, misalnya dengan papan ketik atau pembaca layar, masuk ke
+formulir **Accessibility barrier** (laporan hambatan); lihat [ACCESSIBILITY.md](ACCESSIBILITY.md). Semua
+formulir boleh diisi dalam bahasa Anda sendiri.
 
 > [!NOTE]
 > Log berisi nama layar Anda dan path perangkat kartu grafis Anda, tidak ada yang bersifat
@@ -107,16 +112,19 @@ python3 .github/check.py      # repositori, versi, teks, terjemahan
 sh tests/run.sh               # tes logika dengan AddressSanitizer (Linux atau macOS)
 build/test_topology.exe       # tes yang sama di Windows, setelah build.sh
 build/preview.exe pictures    # kedua jendela dalam semua status sebagai file PNG, untuk melihat perubahan desain
+build/preview.exe --live      # jendela sungguhan, digambar oleh Windows, harus tampak seperti gambar-gambar itu
 ```
 
 `check.py` berakhir dengan "All good" atau menyebutkan apa yang gagal. `python3 .github/check.py --fix-bars`
 menulis ulang bilah bahasa saat ada bahasa yang ditambahkan. GitHub menjalankan semuanya pada setiap push
 dan pull request (lihat [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), tes Windows
 di mesin Windows sungguhan. Di sana GitHub juga memasang setup secara senyap, memeriksa setiap file, nilai
-registry, dan pintasan, mencopotnya lagi, dan menyimpan gambar jendela selama seminggu (artefak `pictures`).
+registry, dan pintasan, mencopotnya lagi, membandingkan jendela sungguhan dengan gambar-gambarnya, dan menyimpan semua gambar selama
+seminggu (artefak `pictures`).
 
 Yang tidak bisa dilakukan tes otomatis adalah menyalakan dan mematikan layar sungguhan. Karena itu, untuk
-perubahan di `display.c` atau `main.c`, sebutkan di pull request layar apa saja yang Anda pakai untuk mencobanya.
+perubahan di `display.c` atau `main.c`, sebutkan di pull request layar apa saja yang Anda pakai untuk mencobanya. Untuk perubahan pada jendela atau setup, lakukan
+pemeriksaan di [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ### Versi
 

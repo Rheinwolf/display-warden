@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md aa57179b2ffeab7f -->
+<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
 # Aksesibilitas
 
 <!-- languages -->
@@ -8,8 +8,29 @@
 > [!NOTE]
 > Terjemahan ini dibuat dengan bantuan AI. [Versi asli bahasa Inggris](../../ACCESSIBILITY.md) adalah acuan yang berlaku.
 
-Display Warden sebaiknya bisa dipakai oleh sebanyak mungkin orang. Halaman ini menjelaskan apa yang
-didukungnya saat ini, apa saja batasannya yang sudah diketahui, dan cara melaporkan hambatan.
+Display Warden sebaiknya bisa dipakai oleh semua orang, juga hanya dengan papan ketik, dengan pembaca layar,
+pada skala tinggi, atau dalam bahasa kanan-ke-kiri. Halaman ini menjelaskan apa yang didukungnya saat ini,
+di mana batasannya, cara melaporkan hambatan, dan apa yang terjadi sesudahnya.
+
+## Komitmen kami
+
+- Semua yang dilakukan Display Warden bisa dilakukan hanya dengan papan ketik, dan Anda selalu melihat posisi
+  Anda.
+- Setiap tombol, sakelar, dan teks punya nama yang bisa dibaca pembaca layar, dan setiap status dikatakan
+  dengan kata-kata, tidak pernah hanya dengan warna.
+- Hambatan adalah bug. Hambatan yang menghalangi Anda memakai Display Warden diperbaiki sebelum fitur baru.
+- Siapa pun yang melaporkan hambatan tidak perlu menjelaskan diagnosis atau hal pribadi apa pun.
+
+Sebagai pedoman kami memakai WCAG 2.2 Level AA sejauh berlaku untuk program desktop. Itu tujuan kami, bukan
+klaim kesesuaian yang sudah diperiksa.
+
+## Lingkungan yang didukung
+
+- **Windows 10 dan Windows 11**, 64-bit. Display Warden dikembangkan dan diuji di Windows 11.
+- **Skala** dari 100 % hingga 300 % dan lebih, per monitor.
+- **Pembaca layar:** Narator dan NVDA seharusnya berfungsi, karena semua kontrol adalah kontrol standar
+  Windows di bawah gambarnya. Belum diuji secara rutin; JAWS tidak diuji. Laporan sangat membantu.
+- **Bahasa:** semua 16 bahasa program; Arab dan Urdu kanan-ke-kiri.
 
 ## Yang sudah didukung
 
@@ -58,6 +79,39 @@ didukungnya saat ini, apa saja batasannya yang sudah diketahui, dan cara melapor
 
 ## Melaporkan hambatan
 
-Jika ada yang sulit atau tidak mungkin Anda gunakan, silakan buka
-[issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) dan jelaskan apa yang Anda coba serta
-teknologi bantu apa yang Anda pakai. Laporan aksesibilitas ditangani seperti bug.
+Jika ada yang sulit atau tidak mungkin Anda gunakan, silakan buka issue dengan formulir
+**[Accessibility barrier](https://github.com/Rheinwolf/display-warden/issues/new?template=accessibility.yml)**
+(laporan hambatan). Anda boleh menulis dalam bahasa Anda sendiri. Jika bisa, ceritakan:
+
+- apa yang ingin Anda lakukan, apa yang Anda coba, dan apa yang terjadi,
+- bagian mana: ikon di area pemberitahuan dan menunya, jendela, setup, atau uninstaller,
+- versi Windows Anda, skala Anda, dan teknologi bantu Anda beserta versinya,
+- seberapa serius bagi Anda:
+  - **Kritis:** Anda tidak bisa memakai Display Warden untuk tugas utamanya (menyimpan atau memulihkan tata
+    letak, memasang atau menghapusnya).
+  - **Serius:** berfungsi, tetapi hanya dengan usaha besar atau solusi sementara.
+  - **Sedang:** mengganggu atau berfungsi berbeda di tempat yang berbeda.
+  - **Ringan:** pengaruhnya kecil.
+
+## Apa yang terjadi kemudian
+
+- Anda mendapat jawaban dalam beberapa hari. Display Warden adalah proyek hobi, jadi tidak bisa dalam
+  hitungan jam.
+- Hambatan kritis dan serius diperbaiki sebelum fitur baru, biasanya di versi berikutnya. Jika itu tidak
+  mungkin, Anda mendapat alasannya dan solusi sementara (sering lewat menu di area pemberitahuan atau baris
+  perintah).
+- Anda mungkin diminta mencoba perbaikannya sebelum issue ditutup.
+- Anda diberi ucapan terima kasih, bukan diinterogasi: laporan tentang hambatan adalah keahlian, bukan
+  keluhan.
+
+## Untuk kontributor
+
+Sebelum perubahan pada jendela atau setup digabungkan:
+
+- satu putaran hanya dengan papan ketik: setiap kontrol bisa dijangkau dengan **Tab** dalam urutan yang masuk
+  akal, bingkai fokus terlihat, **Esc** menutup;
+- setiap kontrol punya teks yang menyebutkan fungsinya, dalam semua bahasa di
+  [`src/strings.c`](../../src/strings.c);
+- tidak ada status yang ditunjukkan hanya dengan warna;
+- gambarnya tampak benar pada 100 % dan 200 % (`build/preview.exe build\preview 2`), dan jendela sungguhan
+  tampak seperti gambarnya (`build/preview.exe --live`, juga dijalankan GitHub pada setiap push).

@@ -4,8 +4,28 @@
 **English** · [简体中文](translations/zh-Hans/ACCESSIBILITY.md) · [हिन्दी](translations/hi/ACCESSIBILITY.md) · [Español](translations/es/ACCESSIBILITY.md) · [العربية](translations/ar/ACCESSIBILITY.md) · [Français](translations/fr/ACCESSIBILITY.md) · [বাংলা](translations/bn/ACCESSIBILITY.md) · [Português](translations/pt/ACCESSIBILITY.md) · [Русский](translations/ru/ACCESSIBILITY.md) · [Bahasa Indonesia](translations/id/ACCESSIBILITY.md) · [اردو](translations/ur/ACCESSIBILITY.md) · [Deutsch](translations/de/ACCESSIBILITY.md) · [日本語](translations/ja/ACCESSIBILITY.md) · [Italiano](translations/it/ACCESSIBILITY.md) · [Polski](translations/pl/ACCESSIBILITY.md) · [Nederlands](translations/nl/ACCESSIBILITY.md)
 <!-- /languages -->
 
-Display Warden should be usable by as many people as possible. This page describes what it supports
-today, what its known limits are and how to report a barrier.
+Display Warden should be usable by everyone, also with the keyboard alone, with a screen reader, at high
+scaling or in a right-to-left language. This page says what it supports today, where its limits are,
+how to report a barrier and what happens then.
+
+## Our commitment
+
+- Everything Display Warden does can be done with the keyboard alone, and you always see where you are.
+- Every button, switch and text has a name that screen readers can read, and every state is said in
+  words, never only by colour.
+- A barrier is a bug. Barriers that keep you from using Display Warden are fixed before new features.
+- Nobody who reports a barrier has to explain a diagnosis or anything else personal.
+
+As a guide we use WCAG 2.2 Level AA where it applies to a desktop program. That is our goal, not a
+checked claim of conformance.
+
+## Supported environments
+
+- **Windows 10 and Windows 11**, 64-bit. Display Warden is developed and tested on Windows 11.
+- **Scaling** from 100 % to 300 % and more, per monitor.
+- **Screen readers:** Narrator and NVDA should work, because all controls are standard Windows controls
+  under their drawing. They are not yet tested regularly; JAWS is not tested. Reports help a lot.
+- **Languages:** all 16 languages of the program; Arabic and Urdu right-to-left.
 
 ## What it does
 
@@ -54,6 +74,35 @@ today, what its known limits are and how to report a barrier.
 
 ## Reporting a barrier
 
-If something is hard or impossible to use for you, please open an
-[issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) and describe what you tried and
-what assistive technology you use. Accessibility reports are treated like bugs.
+If something is hard or impossible to use for you, please open an issue with the
+[Accessibility barrier](https://github.com/Rheinwolf/display-warden/issues/new?template=accessibility.yml)
+form. You can write in your own language. If you can, tell us:
+
+- what you wanted to do, what you tried and what happened,
+- which part: the tray icon and its menu, the window, the setup or the uninstaller,
+- your Windows version, your scaling and your assistive technology with its version,
+- how serious it is for you:
+  - **Critical:** you can't use Display Warden for its main job (saving or restoring the layout,
+    installing or removing it).
+  - **Serious:** it works, but only with a lot of effort or a workaround.
+  - **Moderate:** it is annoying or works differently in different places.
+  - **Minor:** it has little effect.
+
+## What happens then
+
+- You get an answer within a few days. Display Warden is a hobby project, so it can't be hours.
+- Critical and serious barriers are fixed before new features, as a rule in the next version. If that
+  is not possible, you get the reason and a workaround (often the tray menu or the command line).
+- You may be asked to try the fix before the issue is closed.
+- You are thanked, not questioned: reports about barriers are expertise, not complaints.
+
+## For contributors
+
+Before a change to the window or the setup is merged:
+
+- one pass with the keyboard alone: every control can be reached with **Tab** in a sensible order, the
+  focus frame is visible, **Esc** closes;
+- every control has a text that says what it does, in all languages of [`src/strings.c`](src/strings.c);
+- no state is shown by colour only;
+- the pictures look right at 100 % and at 200 % (`build/preview.exe build\preview 2`), and the real
+  windows look like the pictures (`build/preview.exe --live`, also run by GitHub on every push).

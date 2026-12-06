@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md aa57179b2ffeab7f -->
+<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
 # Dostępność
 
 <!-- languages -->
@@ -8,8 +8,30 @@
 > [!NOTE]
 > To tłumaczenie powstało z pomocą AI. Obowiązujący jest [angielski oryginał](../../ACCESSIBILITY.md).
 
-Display Warden ma być dostępny dla jak największej liczby osób. Ta strona opisuje, co obsługuje dziś, jakie
-ma znane ograniczenia i jak zgłosić barierę.
+Display Warden ma być dostępny dla wszystkich, także tylko z klawiaturą, z czytnikiem ekranu, przy dużym
+skalowaniu lub w języku pisanym od prawej do lewej. Ta strona mówi, co obsługuje dziś, gdzie są jego
+ograniczenia, jak zgłosić barierę i co dzieje się potem.
+
+## Nasze zobowiązanie
+
+- Wszystko, co robi Display Warden, można zrobić samą klawiaturą i zawsze widać, gdzie jesteś.
+- Każdy przycisk, przełącznik i tekst ma nazwę, którą czytniki ekranu mogą odczytać, a każdy stan jest
+  podany słowami, nigdy tylko kolorem.
+- Bariera to błąd. Bariery, które uniemożliwiają korzystanie z Display Warden, naprawiamy przed nowymi
+  funkcjami.
+- Nikt, kto zgłasza barierę, nie musi tłumaczyć diagnozy ani niczego innego osobistego.
+
+Jako wskazówki używamy WCAG 2.2 Level AA, w zakresie, w jakim dotyczy programu na komputer. To nasz cel, a
+nie sprawdzone oświadczenie o zgodności.
+
+## Obsługiwane środowiska
+
+- **Windows 10 i Windows 11**, 64-bitowe. Display Warden jest tworzony i testowany w Windows 11.
+- **Skalowanie** od 100 % do 300 % i więcej, osobno dla każdego monitora.
+- **Czytniki ekranu:** Narrator i NVDA powinny działać, bo wszystkie kontrolki pod swoim rysunkiem są
+  standardowymi kontrolkami Windows. Nie są jeszcze regularnie testowane; JAWS nie jest testowany.
+  Zgłoszenia bardzo pomagają.
+- **Języki:** wszystkie 16 języków programu; arabski i urdu od prawej do lewej.
 
 ## Co potrafi
 
@@ -59,6 +81,37 @@ ma znane ograniczenia i jak zgłosić barierę.
 
 ## Zgłaszanie bariery
 
-Jeśli coś jest dla ciebie trudne lub niemożliwe w obsłudze, otwórz proszę
-[issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) i opisz, co próbujesz zrobić i jakiej
-technologii wspomagającej używasz. Zgłoszenia dotyczące dostępności traktujemy jak błędy.
+Jeśli coś jest dla ciebie trudne lub niemożliwe w obsłudze, otwórz proszę issue z formularzem
+[Accessibility barrier](https://github.com/Rheinwolf/display-warden/issues/new?template=accessibility.yml)
+(zgłoś barierę). Możesz pisać w swoim języku. Jeśli możesz, napisz nam:
+
+- co chciałeś zrobić, co próbowałeś i co się stało,
+- której części to dotyczy: ikony w obszarze powiadomień i jej menu, okna, instalatora czy programu
+  odinstalowującego,
+- wersję Windows, swoje skalowanie i używaną technologię wspomagającą wraz z jej wersją,
+- jak poważne jest to dla ciebie:
+  - **Critical (krytyczna):** nie możesz używać Display Warden do jego głównego zadania (zapisywanie lub
+    przywracanie układu, instalowanie lub usuwanie).
+  - **Serious (poważna):** działa, ale tylko z dużym wysiłkiem lub obejściem.
+  - **Moderate (umiarkowana):** jest irytujące albo działa inaczej w różnych miejscach.
+  - **Minor (drobna):** ma niewielki wpływ.
+
+## Co dzieje się potem
+
+- Odpowiedź dostajesz w ciągu kilku dni. Display Warden to projekt hobbystyczny, więc nie mogą to być
+  godziny.
+- Bariery krytyczne i poważne naprawiamy przed nowymi funkcjami, z reguły w następnej wersji. Jeśli to
+  niemożliwe, dostajesz powód i obejście (często menu ikony lub wiersz polecenia).
+- Możemy cię poprosić o wypróbowanie poprawki, zanim issue zostanie zamknięte.
+- Dziękujemy ci, nie przesłuchujemy: zgłoszenia o barierach to fachowa wiedza, a nie skargi.
+
+## Dla współtwórców
+
+Zanim zmiana w oknie lub instalatorze zostanie włączona:
+
+- jeden przebieg samą klawiaturą: do każdej kontrolki można dotrzeć klawiszem **Tab** w sensownej
+  kolejności, ramka fokusu jest widoczna, **Esc** zamyka;
+- każda kontrolka ma tekst mówiący, co robi, we wszystkich językach z [`src/strings.c`](../../src/strings.c);
+- żaden stan nie jest pokazywany samym kolorem;
+- obrazy wyglądają dobrze przy 100 % i przy 200 % (`build/preview.exe build\preview 2`), a prawdziwe okna
+  wyglądają jak obrazy (`build/preview.exe --live`, uruchamiane też przez GitHub przy każdym pushu).

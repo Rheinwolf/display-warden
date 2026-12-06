@@ -1,4 +1,4 @@
-<!-- translation: ACCESSIBILITY.md aa57179b2ffeab7f -->
+<!-- translation: ACCESSIBILITY.md 70fab76c4748e435 -->
 # Barrierefreiheit
 
 <!-- languages -->
@@ -8,8 +8,30 @@
 > [!NOTE]
 > Diese Übersetzung wurde mit Hilfe von KI erstellt. Maßgeblich ist das [englische Original](../../ACCESSIBILITY.md).
 
-Display Warden soll von möglichst vielen Menschen benutzt werden können. Diese Seite beschreibt, was es
-heute unterstützt, wo seine bekannten Grenzen liegen und wie du eine Barriere meldest.
+Display Warden soll von allen benutzt werden können, auch nur mit der Tastatur, mit einem Bildschirmleser,
+bei hoher Skalierung oder in einer Sprache, die von rechts nach links geschrieben wird. Diese Seite sagt,
+was es heute unterstützt, wo seine Grenzen liegen, wie du eine Barriere meldest und was dann passiert.
+
+## Unser Versprechen
+
+- Alles, was Display Warden tut, geht auch nur mit der Tastatur, und du siehst immer, wo du bist.
+- Jeder Knopf, jeder Schalter und jeder Text hat einen Namen, den Bildschirmleser vorlesen können, und
+  jeder Zustand wird in Worten gesagt, nie nur durch Farbe.
+- Eine Barriere ist ein Fehler. Barrieren, die dich daran hindern, Display Warden zu benutzen, werden vor
+  neuen Funktionen behoben.
+- Niemand, der eine Barriere meldet, muss eine Diagnose oder sonst etwas Persönliches erklären.
+
+Als Richtschnur nehmen wir WCAG 2.2 Level AA, soweit es für ein Desktop-Programm gilt. Das ist unser Ziel,
+keine geprüfte Konformitätserklärung.
+
+## Unterstützte Umgebungen
+
+- **Windows 10 und Windows 11**, 64 Bit. Display Warden wird unter Windows 11 entwickelt und getestet.
+- **Skalierung** von 100 % bis 300 % und mehr, pro Monitor.
+- **Bildschirmleser:** Sprachausgabe (Narrator) und NVDA sollten funktionieren, weil alle Elemente unter
+  ihrer Zeichnung normale Windows-Elemente sind. Sie werden noch nicht regelmäßig getestet; JAWS wird nicht
+  getestet. Rückmeldungen helfen sehr.
+- **Sprachen:** alle 16 Sprachen des Programms; Arabisch und Urdu von rechts nach links.
 
 ## Was es tut
 
@@ -58,6 +80,40 @@ heute unterstützt, wo seine bekannten Grenzen liegen und wie du eine Barriere m
 
 ## Eine Barriere melden
 
-Wenn etwas für dich schwer oder gar nicht zu benutzen ist, öffne bitte ein
-[Issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) und beschreib, was du versucht hast
-und welche Hilfstechnik du benutzt. Meldungen zur Barrierefreiheit werden wie Fehler behandelt.
+Wenn etwas für dich schwer oder gar nicht zu benutzen ist, öffne bitte ein Issue mit dem Formular
+[Accessibility barrier](https://github.com/Rheinwolf/display-warden/issues/new?template=accessibility.yml)
+(Barriere melden). Du kannst in deiner eigenen Sprache schreiben. Wenn du kannst, sag uns:
+
+- was du tun wolltest, was du versucht hast und was passiert ist,
+- welcher Teil: das Symbol im Infobereich und sein Menü, das Fenster, das Setup oder das
+  Deinstallationsprogramm,
+- deine Windows-Version, deine Skalierung und deine Hilfstechnik mit ihrer Version,
+- wie schwer es für dich wiegt:
+  - **Critical (kritisch):** Du kannst Display Warden nicht für seine Hauptaufgabe benutzen (Layout
+    speichern oder wiederherstellen, installieren oder entfernen).
+  - **Serious (schwerwiegend):** Es geht, aber nur mit viel Mühe oder einem Umweg.
+  - **Moderate (mittel):** Es nervt oder funktioniert an verschiedenen Stellen unterschiedlich.
+  - **Minor (gering):** Es hat kaum Auswirkungen.
+
+## Was dann passiert
+
+- Du bekommst innerhalb weniger Tage eine Antwort. Display Warden ist ein Hobbyprojekt, es können also
+  keine Stunden sein.
+- Kritische und schwerwiegende Barrieren werden vor neuen Funktionen behoben, in der Regel in der nächsten
+  Version. Geht das nicht, bekommst du den Grund und einen Umweg (oft das Menü des Symbols oder die
+  Kommandozeile).
+- Du wirst vielleicht gebeten, die Korrektur auszuprobieren, bevor das Issue geschlossen wird.
+- Dir wird gedankt, du wirst nicht ausgefragt: Meldungen über Barrieren sind Expertenwissen, keine
+  Beschwerden.
+
+## Für Mitwirkende
+
+Bevor eine Änderung am Fenster oder am Setup zusammengeführt wird:
+
+- ein Durchgang nur mit der Tastatur: Jedes Element ist mit **Tab** in sinnvoller Reihenfolge erreichbar,
+  der Fokusrahmen ist sichtbar, **Esc** schließt;
+- jedes Element hat einen Text, der sagt, was es tut, in allen Sprachen von [`src/strings.c`](../../src/strings.c);
+- kein Zustand wird nur durch Farbe gezeigt;
+- die Bilder sehen bei 100 % und bei 200 % richtig aus (`build/preview.exe build\preview 2`), und die
+  echten Fenster sehen aus wie die Bilder (`build/preview.exe --live`, das GitHub bei jedem Push auch
+  ausführt).

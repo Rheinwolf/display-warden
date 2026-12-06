@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
+<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
 # Współpraca
 
 <!-- languages -->
@@ -18,11 +18,16 @@ Przestrzegaj proszę [Kodeksu postępowania](CODE_OF_CONDUCT.md) w issues, dysku
 Otwórz [issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) z formularzem
 **Bug report** i podaj:
 
-- wersję Display Warden (najedź myszą na ikonę w obszarze powiadomień),
+- wersję Display Warden (obok tytułu w oknie albo najedź myszą na ikonę w obszarze powiadomień),
+- czy zainstalowano go instalatorem, czy używasz samego `DisplayWarden.exe`,
 - wersję Windows i kartę graficzną,
 - swoje ekrany i sposób ich podłączenia (na przykład „monitor 4K przez DisplayPort, telewizor przez amplituner AV po HDMI”),
-- co zostało zrobione, co się stało i czego oczekiwano,
-- linijki z pliku dziennika (kliknij ikonę prawym przyciskiem myszy → **Otwórz plik dziennika**).
+- co zostało zrobione, co się stało i czego oczekiwano; zrzut ekranu pomaga, gdy coś źle wygląda,
+- linijki z pliku dziennika (**Otwórz plik dziennika** w oknie albo kliknij ikonę prawym przyciskiem myszy → **Otwórz plik dziennika**).
+
+Coś, co jest trudne lub niemożliwe w obsłudze, na przykład z klawiaturą lub czytnikiem ekranu, trafia do
+formularza **Accessibility barrier** (zgłoś barierę); zobacz [ACCESSIBILITY.md](ACCESSIBILITY.md). Wszystkie
+formularze można wypełniać w swoim języku.
 
 > [!NOTE]
 > Dziennik zawiera nazwy twoich ekranów i ścieżki urządzeń twojej karty graficznej, nic osobistego.
@@ -107,17 +112,19 @@ python3 .github/check.py      # repozytorium, wersje, teksty, tłumaczenia
 sh tests/run.sh               # testy logiki z AddressSanitizer (Linux lub macOS)
 build/test_topology.exe       # te same testy w Windows, po build.sh
 build/preview.exe pictures    # oba okna we wszystkich stanach jako pliki PNG, żeby obejrzeć zmianę wyglądu
+build/preview.exe --live      # prawdziwe okna, narysowane przez Windows, muszą wyglądać jak te obrazy
 ```
 
 `check.py` kończy się komunikatem „All good” albo wskazuje, co się nie powiodło. `python3 .github/check.py --fix-bars`
 przepisuje paski języków, gdy doda się nowy język. GitHub uruchamia wszystkie przy każdym pushu i
 pull requeście (zobacz [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), testy dla Windows
 na prawdziwej maszynie z Windows. GitHub instaluje tam też po cichu instalator, sprawdza każdy plik,
-każdą wartość rejestru i każdy skrót, odinstalowuje go z powrotem i przechowuje obrazy okien przez tydzień
-(artefakt `pictures`).
+każdą wartość rejestru i każdy skrót, odinstalowuje go z powrotem, porównuje prawdziwe okna z obrazami i przechowuje wszystkie obrazy przez
+tydzień (artefakt `pictures`).
 
 Czego automatyczne testy nie potrafią, to wyłączać i włączać prawdziwych ekranów. Dlatego przy zmianie w
-`display.c` lub `main.c` napisz w pull requeście, na jakich ekranach to wypróbowano.
+`display.c` lub `main.c` napisz w pull requeście, na jakich ekranach to wypróbowano. Przy zmianie okna lub
+instalatora wykonaj proszę kontrole z [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ### Wersje
 

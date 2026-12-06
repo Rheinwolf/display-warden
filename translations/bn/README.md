@@ -10,7 +10,7 @@
 > [!NOTE]
 > এই অনুবাদ AI-এর সাহায্যে তৈরি। নির্ভরযোগ্য সংস্করণ হলো [ইংরেজি মূল](../../README.md)।
 
-**Version 0.1.1** · MIT লাইসেন্স · [Changelog](../../CHANGELOG.md) · [নিরাপত্তা](SECURITY.md) · [অবদান](CONTRIBUTING.md) · [অ্যাক্সেসিবিলিটি](ACCESSIBILITY.md) · [উইকি](../../wiki/bn/Home-bn.md)
+**Version 0.1.2** · MIT লাইসেন্স · [Changelog](../../CHANGELOG.md) · [নিরাপত্তা](SECURITY.md) · [অবদান](CONTRIBUTING.md) · [অ্যাক্সেসিবিলিটি](ACCESSIBILITY.md) · [উইকি](../../wiki/bn/Home-bn.md)
 
 Windows-এর জন্য একটি ছোট ট্রে প্রোগ্রাম, যা আপনার ডিসপ্লে লেআউট (মিররিং সহ) মনে রাখে এবং বন্ধ করে রাখা
 মনিটর বা টিভি আবার চালু হলেই সেটি আগের মতো সাজিয়ে দেয়।

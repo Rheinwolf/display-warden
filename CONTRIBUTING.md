@@ -14,11 +14,16 @@ Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) in issues, discussions a
 Open an [issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) with the **Bug report**
 form and include:
 
-- the Display Warden version (hover over the tray icon),
+- the Display Warden version (next to the title in the window, or hover over the tray icon),
+- whether you installed it with the setup or use `DisplayWarden.exe` on its own,
 - your Windows version and graphics card,
 - your screens and how they are connected (for example "4K monitor via DisplayPort, TV via an AV receiver over HDMI"),
-- what you did, what happened and what you expected,
-- the lines from the log file (right-click the icon → **Open log file**).
+- what you did, what happened and what you expected; a screenshot helps when something looks wrong,
+- the lines from the log file (**Open log file** in the window, or right-click the icon → **Open log file**).
+
+Something that is hard or impossible to use, for example with the keyboard or a screen reader, goes into
+the **Accessibility barrier** form; see [ACCESSIBILITY.md](ACCESSIBILITY.md#reporting-a-barrier). All
+forms may be filled in in your own language.
 
 > [!NOTE]
 > The log contains the names of your screens and the device paths of your graphics card, nothing
@@ -102,16 +107,19 @@ python3 .github/check.py      # repository, versions, texts, translations
 sh tests/run.sh               # logic tests with AddressSanitizer (Linux or macOS)
 build/test_topology.exe       # the same tests on Windows, after build.sh
 build/preview.exe pictures    # both windows in all states as PNG files, to look at a design change
+build/preview.exe --live      # the real windows, painted by Windows, must look like those pictures
 ```
 
 `check.py` ends with "All good" or names what failed. `python3 .github/check.py --fix-bars` rewrites
 the language bars when a language was added. GitHub runs all of them for every push and pull request
 (see [`.github/workflows/check.yml`](.github/workflows/check.yml)), the Windows tests on a real Windows
 machine. There GitHub also installs the setup quietly, checks every file, registry value and shortcut,
-uninstalls it again, and keeps the pictures of the windows for a week (artifact `pictures`).
+uninstalls it again, compares the real windows with the pictures, and keeps all the pictures for a week
+(artifact `pictures`).
 
 What the automatic tests can't do is switch real screens off and on. So for a change in `display.c` or
-`main.c`, please say in the pull request which screens you tried it with.
+`main.c`, please say in the pull request which screens you tried it with. For a change to the window or
+the setup, please do the checks in [ACCESSIBILITY.md](ACCESSIBILITY.md#for-contributors).
 
 ### Versions
 

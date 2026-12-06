@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
+<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
 # コントリビュート
 
 <!-- languages -->
@@ -16,11 +16,14 @@ Issue、ディスカッション、Pull request では、[行動規範](CODE_OF_
 
 **Bug report** フォームで [Issue](https://github.com/Rheinwolf/display-warden/issues/new/choose) を作成し、次の内容を書いてください。
 
-- Display Warden のバージョン (タスクトレイのアイコンにマウスを重ねると表示されます)、
+- Display Warden のバージョン (ウィンドウのタイトルの横に表示されます。またはタスクトレイのアイコンにマウスを重ねても表示されます)、
+- セットアップでインストールしたか、`DisplayWarden.exe` を単体で使っているか、
 - Windows のバージョンとグラフィックスカード、
 - ディスプレイの構成と接続方法 (たとえば「4K モニターは DisplayPort、テレビは AV レシーバー経由で HDMI」)、
-- 何をしたか、何が起きたか、何を期待していたか、
-- ログファイルの該当行 (アイコンを右クリック → **ログファイルを開く**)。
+- 何をしたか、何が起きたか、何を期待していたか。見た目がおかしい場合はスクリーンショットがあると助かります、
+- ログファイルの該当行 (ウィンドウの **ログファイルを開く**、またはアイコンを右クリック → **ログファイルを開く**)。
+
+キーボードやスクリーン リーダーなどで使いにくい、または使えない場合は、**Accessibility barrier** (障壁の報告) フォームを使ってください。[ACCESSIBILITY.md](ACCESSIBILITY.md) を参照してください。すべてのフォームは、ご自身の言語で記入してかまいません。
 
 > [!NOTE]
 > ログには、ディスプレイの名前とグラフィックスカードのデバイスパスが含まれますが、個人情報は含まれません。それでも、投稿する前に一度目を通してください。
@@ -88,11 +91,12 @@ python3 .github/check.py      # repository, versions, texts, translations
 sh tests/run.sh               # logic tests with AddressSanitizer (Linux or macOS)
 build/test_topology.exe       # the same tests on Windows, after build.sh
 build/preview.exe pictures    # both windows in all states as PNG files, to look at a design change
+build/preview.exe --live      # the real windows, painted by Windows, must look like those pictures
 ```
 
-`check.py` は「All good」で終わるか、失敗した項目を知らせます。`python3 .github/check.py --fix-bars` は、言語が追加されたときに言語バーを書き換えます。GitHub は、プッシュと Pull request のたびにこれらをすべて実行します ([`.github/workflows/check.yml`](../../.github/workflows/check.yml) を参照)。Windows のテストは本物の Windows マシンで実行されます。そこで GitHub はセットアップもサイレントでインストールし、すべてのファイル、レジストリ値、ショートカットを確認し、もう一度アンインストールして、ウィンドウの画像を 1 週間保存します (アーティファクト `pictures`)。
+`check.py` は「All good」で終わるか、失敗した項目を知らせます。`python3 .github/check.py --fix-bars` は、言語が追加されたときに言語バーを書き換えます。GitHub は、プッシュと Pull request のたびにこれらをすべて実行します ([`.github/workflows/check.yml`](../../.github/workflows/check.yml) を参照)。Windows のテストは本物の Windows マシンで実行されます。そこで GitHub はセットアップもサイレントでインストールし、すべてのファイル、レジストリ値、ショートカットを確認し、もう一度アンインストールし、本物のウィンドウと画像を比較して、すべての画像を 1 週間保存します (アーティファクト `pictures`)。
 
-自動テストにできないのは、本物のディスプレイの電源を切ったり入れたりすることです。そのため `display.c` や `main.c` を変更する場合は、どのディスプレイで試したかを Pull request に書いてください。
+自動テストにできないのは、本物のディスプレイの電源を切ったり入れたりすることです。そのため `display.c` や `main.c` を変更する場合は、どのディスプレイで試したかを Pull request に書いてください。ウィンドウやセットアップを変更する場合は、[ACCESSIBILITY.md](ACCESSIBILITY.md) のチェックも行ってください。
 
 ### バージョン
 

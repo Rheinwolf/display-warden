@@ -1,4 +1,4 @@
-<!-- translation: CONTRIBUTING.md 46cddc2e51c737d5 -->
+<!-- translation: CONTRIBUTING.md 6f91783ab55e671d -->
 # Contribuire
 
 <!-- languages -->
@@ -18,11 +18,16 @@ Rispetta il [Codice di condotta](CODE_OF_CONDUCT.md) nelle segnalazioni (Issues)
 Apri una [segnalazione](https://github.com/Rheinwolf/display-warden/issues/new/choose) (Issue) con il modulo
 **Bug report** e indica:
 
-- la versione di Display Warden (tieni il mouse sull'icona nell'area di notifica),
+- la versione di Display Warden (accanto al titolo nella finestra, oppure tieni il mouse sull'icona nell'area di notifica),
+- se l'hai installato con il setup o usi `DisplayWarden.exe` da solo,
 - la tua versione di Windows e la scheda grafica,
 - i tuoi schermi e come sono collegati (per esempio «monitor 4K via DisplayPort, TV tramite un ricevitore AV via HDMI»),
-- cosa hai fatto, cosa è successo e cosa ti aspettavi,
-- le righe del file di log (clic destro sull'icona → **Apri il file di log**).
+- cosa hai fatto, cosa è successo e cosa ti aspettavi; uno screenshot aiuta quando qualcosa sembra sbagliato,
+- le righe del file di log (**Apri il file di log** nella finestra, oppure clic destro sull'icona → **Apri il file di log**).
+
+Qualcosa di difficile o impossibile da usare, per esempio con la tastiera o con uno screen reader, va nel
+modulo **Accessibility barrier** (segnala una barriera); vedi [ACCESSIBILITY.md](ACCESSIBILITY.md). Tutti i
+moduli si possono compilare nella tua lingua.
 
 > [!NOTE]
 > Il log contiene i nomi dei tuoi schermi e i percorsi del dispositivo della tua scheda grafica, niente di
@@ -107,17 +112,19 @@ python3 .github/check.py      # repository, versioni, testi, traduzioni
 sh tests/run.sh               # test della logica con AddressSanitizer (Linux o macOS)
 build/test_topology.exe       # gli stessi test su Windows, dopo build.sh
 build/preview.exe pictures    # le due finestre in tutti gli stati come file PNG, per vedere una modifica al design
+build/preview.exe --live      # le finestre vere, disegnate da Windows, devono essere uguali a quelle immagini
 ```
 
 `check.py` finisce con «All good» oppure indica cosa è fallito. `python3 .github/check.py --fix-bars`
 riscrive le barre delle lingue quando è stata aggiunta una lingua. GitHub li esegue tutti a ogni push e a
 ogni Pull request (vedi [`.github/workflows/check.yml`](../../.github/workflows/check.yml)), i test Windows
 su una vera macchina Windows. Lì GitHub installa anche il setup in modo silenzioso, controlla ogni file,
-ogni valore del registro e ogni collegamento, lo disinstalla di nuovo e conserva le immagini delle
-finestre per una settimana (artefatto `pictures`).
+ogni valore del registro e ogni collegamento, lo disinstalla di nuovo, confronta le finestre vere con le
+immagini e conserva tutte le immagini per una settimana (artefatto `pictures`).
 
 Quello che i test automatici non possono fare è spegnere e accendere schermi veri. Quindi, per una modifica
-a `display.c` o `main.c`, indica nella Pull request con quali schermi l'hai provata.
+a `display.c` o `main.c`, indica nella Pull request con quali schermi l'hai provata. Per una modifica alla
+finestra o al setup, fai per favore i controlli in [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ### Versioni
 

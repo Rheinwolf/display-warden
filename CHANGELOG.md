@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.1.2
+- **Accessibility statement** in [ACCESSIBILITY.md](ACCESSIBILITY.md), laid out as GitHub recommends it:
+  a commitment, the supported environments (Windows 10 and 11, scaling, screen readers, languages),
+  what Display Warden does, its known limits, how to report a barrier with a severity, what happens
+  then, and checks for contributors. Honest about screen readers: they should work, but are not yet
+  tested regularly
+- **New issue form "Accessibility barrier"**, with the part of the program, the assistive technology
+  and how serious it is
+- **The other issue forms know the window and the setup:** the bug report asks how Display Warden is
+  used (setup or exe on its own) and where the problem is, finds the version and the log in the window,
+  and asks for a screenshot when something looks wrong; the translation form names the window and the
+  setup
+- **Every form says in all 16 languages that you can write in your own language**
+- The issue chooser links to Discussions for questions and ideas
+- CONTRIBUTING: how to report bugs with the window and the setup, where barriers go, `preview.exe --live`
+  in the tests; the pull request template asks for the accessibility checks for changes to the windows
+- All of it translated into the 15 other languages
+
 ## 0.1.1
 - **Fixed: the buttons and switches were invisible.** In 0.1.0 the window and the setup showed only
   their background where the buttons, switches and the link should be; they worked when clicked, but
